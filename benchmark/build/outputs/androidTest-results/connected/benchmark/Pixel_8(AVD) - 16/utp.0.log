@@ -12,437 +12,106 @@ INFO: Configuring Android Instrumentation driver: android_instrumentation_runtim
     }
     args_map {
       key: "androidx.benchmark.enabledRules"
-      value: "BaselineProfile"
+      value: "baselineprofile,macrobenchmark,microbenchmark"
     }
     args_map {
       key: "androidx.benchmark.suppressErrors"
       value: "EMULATOR"
+    }
+    args_map {
+      key: "class"
+      value: "com.notes.benchmark.StartupBenchmark"
     }
   }
 }
 am_instrument_timeout: 31536000
 
 INFO: Configuring AndroidTestApkInstallerPlugin: apks_to_install {
-  apk_paths: "/Users/deepak/Downloads/clean-and-arc/app/build/outputs/apk/benchmark/app-benchmark.apk"
+  apk_paths: "/Users/deepak/Downloads/clean-and-arc/app/build/intermediates/apk/benchmark/app-benchmark.apk"
   install_options {
   }
   uninstall_after_test: true
 }
 apks_to_install {
-  apk_paths: "/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/apk/benchmark/benchmark-benchmark.apk"
+  apk_paths: "/Users/deepak/Downloads/clean-and-arc/benchmark/build/intermediates/apk/benchmark/benchmark-benchmark.apk"
   install_options {
   }
   uninstall_after_test: true
 }
 
 INFO: No installables found in test fixture. Nothing to install.
-INFO: Installing [/Users/deepak/Downloads/clean-and-arc/app/build/outputs/apk/benchmark/app-benchmark.apk] on device emulator-5554.
-INFO: Installing [/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/apk/benchmark/benchmark-benchmark.apk] on device emulator-5554.
+INFO: Installing [/Users/deepak/Downloads/clean-and-arc/app/build/intermediates/apk/benchmark/app-benchmark.apk] on device emulator-5554.
+INFO: Installing [/Users/deepak/Downloads/clean-and-arc/benchmark/build/intermediates/apk/benchmark/benchmark-benchmark.apk] on device emulator-5554.
 INFO: Start logcat streaming.
 INFO: Running Android Instrumentation driver.
 INFO: Copying files from device to host: /sdcard/Android/media/com.notes.benchmark/additional_test_output to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16
-INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt
-INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter000_2026-03-02-09-28-47.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupHot_iter000_2026-03-02-09-28-47.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter001_2026-03-02-09-28-50.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupHot_iter001_2026-03-02-09-28-50.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter002_2026-03-02-09-28-53.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupHot_iter002_2026-03-02-09-28-53.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter003_2026-03-02-09-28-56.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupHot_iter003_2026-03-02-09-28-56.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter004_2026-03-02-09-28-59.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupHot_iter004_2026-03-02-09-28-59.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/com.notes.benchmark-benchmarkData.json to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/com.notes.benchmark-benchmarkData.json
 INFO: Copying files from device to host: /sdcard/Android/media/com.notes.benchmark/additional_test_output to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16
-INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt
-INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter000_2026-03-02-09-28-47.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupHot_iter000_2026-03-02-09-28-47.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter001_2026-03-02-09-28-50.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupHot_iter001_2026-03-02-09-28-50.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter002_2026-03-02-09-28-53.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupHot_iter002_2026-03-02-09-28-53.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter003_2026-03-02-09-28-56.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupHot_iter003_2026-03-02-09-28-56.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter004_2026-03-02-09-28-59.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupHot_iter004_2026-03-02-09-28-59.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/com.notes.benchmark-benchmarkData.json to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/com.notes.benchmark-benchmarkData.json
+INFO: Copying files from device to host: /sdcard/Android/media/com.notes.benchmark/additional_test_output to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter000_2026-03-02-09-28-47.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupHot_iter000_2026-03-02-09-28-47.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter001_2026-03-02-09-28-50.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupHot_iter001_2026-03-02-09-28-50.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter002_2026-03-02-09-28-53.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupHot_iter002_2026-03-02-09-28-53.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter003_2026-03-02-09-28-56.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupHot_iter003_2026-03-02-09-28-56.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter004_2026-03-02-09-28-59.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupHot_iter004_2026-03-02-09-28-59.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace
+INFO: Copying /sdcard/Android/media/com.notes.benchmark/additional_test_output/com.notes.benchmark-benchmarkData.json to /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/com.notes.benchmark-benchmarkData.json
 INFO: Stop logcat streaming.
 INFO: Uninstalling com.notes.app for device emulator-5554.
 INFO: Uninstalling com.notes.benchmark for device emulator-5554.
-INFO: Execute com.notes.benchmark.BaselineProfileGenerator.generateBaselineProfile: PASSED
-INFO: Execute com.notes.benchmark.NavigationBenchmark.navigateToAddNote: IGNORED
-org.junit.AssumptionViolatedException: org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
+SEVERE: Execute com.notes.benchmark.StartupBenchmark.startupHot: FAILED
+java.lang.IllegalArgumentException: java.lang.IllegalArgumentException: Unable to read any metrics during benchmark (metric list: [androidx.benchmark.macro.StartupTimingMetric@2073bc0]).
+Check that you're performing the operations to be measured. For example, if
+using StartupTimingMetric, are you starting an activity for the specified package
+in the measure block?
+at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmark(Macrobenchmark.kt:310)
+at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmarkWithStartupMode(Macrobenchmark.kt:400)
+at androidx.benchmark.macro.junit4.MacrobenchmarkRule.measureRepeated(MacrobenchmarkRule.kt:87)
+at androidx.benchmark.macro.junit4.MacrobenchmarkRule.measureRepeated$default(MacrobenchmarkRule.kt:77)
+at com.notes.benchmark.StartupBenchmark.startupHot(StartupBenchmark.kt:55)
 
-org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-INFO: Execute com.notes.benchmark.NavigationBenchmark.navigateToTrash: IGNORED
-org.junit.AssumptionViolatedException: org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-
-org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-INFO: Execute com.notes.benchmark.ScrollBenchmark.scrollNoteList: IGNORED
-org.junit.AssumptionViolatedException: org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-
-org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-INFO: Execute com.notes.benchmark.StartupBenchmark.startupHot: IGNORED
-org.junit.AssumptionViolatedException: org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-
-org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-INFO: Execute com.notes.benchmark.StartupBenchmark.startupCold: IGNORED
-org.junit.AssumptionViolatedException: org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-
-org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-INFO: Execute com.notes.benchmark.StartupBenchmark.startupWarm: IGNORED
-org.junit.AssumptionViolatedException: org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-
-org.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
+java.lang.IllegalArgumentException: Unable to read any metrics during benchmark (metric list: [androidx.benchmark.macro.StartupTimingMetric@2073bc0]).
+Check that you're performing the operations to be measured. For example, if
+using StartupTimingMetric, are you starting an activity for the specified package
+in the measure block?
+at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmark(Macrobenchmark.kt:310)
+at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmarkWithStartupMode(Macrobenchmark.kt:400)
+at androidx.benchmark.macro.junit4.MacrobenchmarkRule.measureRepeated(MacrobenchmarkRule.kt:87)
+at androidx.benchmark.macro.junit4.MacrobenchmarkRule.measureRepeated$default(MacrobenchmarkRule.kt:77)
+at com.notes.benchmark.StartupBenchmark.startupHot(StartupBenchmark.kt:55)
+INFO: Execute com.notes.benchmark.StartupBenchmark.startupCold: PASSED
+INFO: Execute com.notes.benchmark.StartupBenchmark.startupWarm: PASSED

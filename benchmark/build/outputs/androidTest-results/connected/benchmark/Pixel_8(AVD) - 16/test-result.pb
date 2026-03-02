@@ -1,429 +1,26 @@
 
-∞I
-c
-BaselineProfileGeneratorcom.notes.benchmarkgenerateBaselineProfile2èóîÕÄ¯≥5:ÀóîÕÄä∫´"µ
-1
-&additionaltestoutput.benchmark.messageandroidˇ
-¸/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/additionaltestoutput.benchmark.message_com.notes.benchmark.BaselineProfileGenerator.generateBaselineProfile.txt"ö
-/
-$additionaltestoutput.benchmark.traceandroidÊ
-„/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt"‡
-
-logcatandroid 
-«/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/logcat-com.notes.benchmark.BaselineProfileGenerator-generateBaselineProfile.txt"§
-
-device-infoandroidâ
-Ü/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/device-info.pb"§
-
-device-info.meminfoandroidÅ
-/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/meminfo"§
-
-device-info.cpuinfoandroidÅ
-/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/cpuinfo*„
-[additionalTestOutputFile_BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txtÉ/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt*ã
-oadditionalTestOutputFile_BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txtó/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt*û
- android.studio.display.benchmark˘BaselineProfileGenerator_generateBaselineProfile
-Total run time Ns: 60378891487.
-Baseline profile [results](file://BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt)
-
-To copy the profile use:
-adb -e pull "/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt" .
-*†
-"android.studio.v2display.benchmark˘BaselineProfileGenerator_generateBaselineProfile
-Total run time Ns: 60378891487.
-Baseline profile [results](file://BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt)
-
-To copy the profile use:
-adb -e pull "/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt" .
-*t
-0android.studio.v2display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*†
-"android.studio.v3display.benchmark˘BaselineProfileGenerator_generateBaselineProfile
-Total run time Ns: 60378891487.
-Baseline profile [results](file://BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt)
-
-To copy the profile use:
-adb -e pull "/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt" .
-*t
-0android.studio.v3display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*„
-[additionalTestOutputFile_BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txtÉ/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt*ã
-oadditionalTestOutputFile_BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txtó/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt*û
- android.studio.display.benchmark˘BaselineProfileGenerator_generateBaselineProfile
-Total run time Ns: 60378891487.
-Baseline profile [results](file://BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt)
-
-To copy the profile use:
-adb -e pull "/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt" .
-*†
-"android.studio.v2display.benchmark˘BaselineProfileGenerator_generateBaselineProfile
-Total run time Ns: 60378891487.
-Baseline profile [results](file://BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt)
-
-To copy the profile use:
-adb -e pull "/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt" .
-*t
-0android.studio.v2display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*†
-"android.studio.v3display.benchmark˘BaselineProfileGenerator_generateBaselineProfile
-Total run time Ns: 60378891487.
-Baseline profile [results](file://BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt)
-
-To copy the profile use:
-adb -e pull "/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt" .
-*t
-0android.studio.v3display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*„
-[additionalTestOutputFile_BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txtÉ/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt*ã
-oadditionalTestOutputFile_BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txtó/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt*û
- android.studio.display.benchmark˘BaselineProfileGenerator_generateBaselineProfile
-Total run time Ns: 60378891487.
-Baseline profile [results](file://BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt)
-
-To copy the profile use:
-adb -e pull "/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt" .
-*†
-"android.studio.v2display.benchmark˘BaselineProfileGenerator_generateBaselineProfile
-Total run time Ns: 60378891487.
-Baseline profile [results](file://BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt)
-
-To copy the profile use:
-adb -e pull "/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt" .
-*t
-0android.studio.v2display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*†
-"android.studio.v3display.benchmark˘BaselineProfileGenerator_generateBaselineProfile
-Total run time Ns: 60378891487.
-Baseline profile [results](file://BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt)
-
-To copy the profile use:
-adb -e pull "/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt" .
-*t
-0android.studio.v3display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*„
-[additionalTestOutputFile_BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txtÉ/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt*ã
-oadditionalTestOutputFile_BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txtó/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt*û
- android.studio.display.benchmark˘BaselineProfileGenerator_generateBaselineProfile
-Total run time Ns: 60378891487.
-Baseline profile [results](file://BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt)
-
-To copy the profile use:
-adb -e pull "/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt" .
-*†
-"android.studio.v2display.benchmark˘BaselineProfileGenerator_generateBaselineProfile
-Total run time Ns: 60378891487.
-Baseline profile [results](file://BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt)
-
-To copy the profile use:
-adb -e pull "/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt" .
-*t
-0android.studio.v2display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*†
-"android.studio.v3display.benchmark˘BaselineProfileGenerator_generateBaselineProfile
-Total run time Ns: 60378891487.
-Baseline profile [results](file://BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt)
-
-To copy the profile use:
-adb -e pull "/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt" .
-*t
-0android.studio.v3display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_outputÚ(
-Y
-NavigationBenchmarkcom.notes.benchmarknavigateToAddNote2ÀóîÕÄıÕ˙:ÀóîÕ¿ÇÖ¸≈"
-åorg.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-%org.junit.AssumptionViolatedExceptionåorg.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-"’
-
-logcatandroidø
-º/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/logcat-com.notes.benchmark.NavigationBenchmark-navigateToAddNote.txt"§
-
-device-infoandroidâ
-Ü/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/device-info.pb"§
-
-device-info.meminfoandroidÅ
-/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/meminfo"§
-
-device-info.cpuinfoandroidÅ
-/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/cpuinfoÓ(
-W
-NavigationBenchmarkcom.notes.benchmarknavigateToTrash2ÀóîÕÄá¬¸:ÀóîÕ¿î˘˝≈"
-åorg.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-%org.junit.AssumptionViolatedExceptionåorg.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-"”
-
-logcatandroidΩ
-∫/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/logcat-com.notes.benchmark.NavigationBenchmark-navigateToTrash.txt"§
-
-device-infoandroidâ
-Ü/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/device-info.pb"§
-
-device-info.meminfoandroidÅ
-/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/meminfo"§
-
-device-info.cpuinfoandroidÅ
-/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/cpuinfo‰(
-R
-ScrollBenchmarkcom.notes.benchmarkscrollNoteList2ÀóîÕÄô∂˛:ÀóîÕ¿¶Ìˇ≈"
-åorg.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-%org.junit.AssumptionViolatedExceptionåorg.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-"Œ
-
-logcatandroid∏
-µ/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/logcat-com.notes.benchmark.ScrollBenchmark-scrollNoteList.txt"§
-
-device-infoandroidâ
-Ü/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/device-info.pb"§
-
-device-info.meminfoandroidÅ
-/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/meminfo"§
-
-device-info.cpuinfoandroidÅ
-/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/cpuinfoﬁ(
-O
+Ä8
+N
 StartupBenchmarkcom.notes.benchmark
-startupHot2ÀóîÕÄ´™Ä:ÀóîÕÄ¥§Å≈"
-åorg.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-%org.junit.AssumptionViolatedExceptionåorg.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
+startupHot2…∞ïÕ¿Ãç:‹∞ïÕÄ“Åπ–
+ìjava.lang.IllegalArgumentException: Unable to read any metrics during benchmark (metric list: [androidx.benchmark.macro.StartupTimingMetric@2073bc0]).
+Check that you're performing the operations to be measured. For example, if
+using StartupTimingMetric, are you starting an activity for the specified package
+in the measure block?
+at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmark(Macrobenchmark.kt:310)
+at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmarkWithStartupMode(Macrobenchmark.kt:400)
+at androidx.benchmark.macro.junit4.MacrobenchmarkRule.measureRepeated(MacrobenchmarkRule.kt:87)
+at androidx.benchmark.macro.junit4.MacrobenchmarkRule.measureRepeated$default(MacrobenchmarkRule.kt:77)
+at com.notes.benchmark.StartupBenchmark.startupHot(StartupBenchmark.kt:55)
+"java.lang.IllegalArgumentExceptionìjava.lang.IllegalArgumentException: Unable to read any metrics during benchmark (metric list: [androidx.benchmark.macro.StartupTimingMetric@2073bc0]).
+Check that you're performing the operations to be measured. For example, if
+using StartupTimingMetric, are you starting an activity for the specified package
+in the measure block?
+at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmark(Macrobenchmark.kt:310)
+at androidx.benchmark.macro.MacrobenchmarkKt.macrobenchmarkWithStartupMode(Macrobenchmark.kt:400)
+at androidx.benchmark.macro.junit4.MacrobenchmarkRule.measureRepeated(MacrobenchmarkRule.kt:87)
+at androidx.benchmark.macro.junit4.MacrobenchmarkRule.measureRepeated$default(MacrobenchmarkRule.kt:77)
+at com.notes.benchmark.StartupBenchmark.startupHot(StartupBenchmark.kt:55)
 "À
 
 logcatandroidµ
@@ -436,74 +33,47 @@ at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:25
 /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/meminfo"§
 
 device-info.cpuinfoandroidÅ
-/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/cpuinfo‡(
+/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/cpuinfo*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter000_2026-03-02-09-28-47.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter000_2026-03-02-09-28-47.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter001_2026-03-02-09-28-50.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter001_2026-03-02-09-28-50.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter002_2026-03-02-09-28-53.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter002_2026-03-02-09-28-53.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter003_2026-03-02-09-28-56.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter003_2026-03-02-09-28-56.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter004_2026-03-02-09-28-59.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter004_2026-03-02-09-28-59.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter000_2026-03-02-09-28-47.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter000_2026-03-02-09-28-47.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter001_2026-03-02-09-28-50.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter001_2026-03-02-09-28-50.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter002_2026-03-02-09-28-53.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter002_2026-03-02-09-28-53.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter003_2026-03-02-09-28-56.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter003_2026-03-02-09-28-56.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter004_2026-03-02-09-28-59.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter004_2026-03-02-09-28-59.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter000_2026-03-02-09-28-47.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter000_2026-03-02-09-28-47.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter001_2026-03-02-09-28-50.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter001_2026-03-02-09-28-50.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter002_2026-03-02-09-28-53.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter002_2026-03-02-09-28-53.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter003_2026-03-02-09-28-56.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter003_2026-03-02-09-28-56.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter004_2026-03-02-09-28-59.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter004_2026-03-02-09-28-59.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter000_2026-03-02-09-28-47.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter000_2026-03-02-09-28-47.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter001_2026-03-02-09-28-50.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter001_2026-03-02-09-28-50.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter002_2026-03-02-09-28-53.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter002_2026-03-02-09-28-53.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter003_2026-03-02-09-28-56.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter003_2026-03-02-09-28-56.perfetto-trace*Î
+_additionalTestOutputFile_StartupBenchmark_startupHot_iter004_2026-03-02-09-28-59.perfetto-traceá/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupHot_iter004_2026-03-02-09-28-59.perfetto-trace∫¨
 P
-StartupBenchmarkcom.notes.benchmarkstartupCold2ÀóîÕ¿∏·Å:ÀóîÕ¿¡€Ç≈"
-åorg.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-%org.junit.AssumptionViolatedExceptionåorg.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-"Ã
+StartupBenchmarkcom.notes.benchmarkstartupCold2‹∞ïÕ¿ÀÒ≈:∞ïÕ¿ìÀ«"°
+1
+&additionaltestoutput.benchmark.messageandroidÎ
+Ë/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/additionaltestoutput.benchmark.message_com.notes.benchmark.StartupBenchmark.startupCold.txt"ã
+/
+$additionaltestoutput.benchmark.traceandroid◊
+‘/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace"ã
+/
+$additionaltestoutput.benchmark.traceandroid◊
+‘/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace"ã
+/
+$additionaltestoutput.benchmark.traceandroid◊
+‘/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace"ã
+/
+$additionaltestoutput.benchmark.traceandroid◊
+‘/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace"ã
+/
+$additionaltestoutput.benchmark.traceandroid◊
+‘/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace"Ã
 
 logcatandroid∂
 ≥/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/logcat-com.notes.benchmark.StartupBenchmark-startupCold.txt"§
@@ -515,74 +85,191 @@ at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:25
 /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/meminfo"§
 
 device-info.cpuinfoandroidÅ
-/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/cpuinfo‡(
-P
-StartupBenchmarkcom.notes.benchmarkstartupWarm2ÀóîÕÄ∆òÉ:ÀóîÕ¿ ’É≈"
-åorg.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-%org.junit.AssumptionViolatedExceptionåorg.junit.AssumptionViolatedException: got: <false>, expected: is <true>
-at org.junit.Assume.assumeThat(Assume.java:106)
-at org.junit.Assume.assumeTrue(Assume.java:50)
-at androidx.benchmark.macro.junit4.MacrobenchmarkRule$apply$1.evaluate(MacrobenchmarkRule.kt:210)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
-at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
-at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at androidx.test.ext.junit.runners.AndroidJUnit4.run(AndroidJUnit4.java:162)
-at org.junit.runners.Suite.runChild(Suite.java:128)
-at org.junit.runners.Suite.runChild(Suite.java:27)
-at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
-at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
-at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
-at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
-at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
-at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
-at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
-at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:68)
-at androidx.test.internal.runner.TestExecutor.execute(TestExecutor.java:59)
-at androidx.test.runner.AndroidJUnitRunner.onStart(AndroidJUnitRunner.java:463)
-at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:2597)
-"Ã
+/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/cpuinfo*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace*:
+.EMULATOR_time_to_initial_display_millis_median306.9665*9
++EMULATOR_time_to_initial_display_millis_min
+283.803042*C
+.EMULATOR_time_to_initial_display_millis_stddev40.75687860003283*√
+ android.studio.display.benchmarkûWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupCold
+timeToInitialDisplayMs   [min 283.8](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace),   [median 307.0](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace),   [max 370.3](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace) [1](file://StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace) [2](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace) [3](file://StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace) [4](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace)
+*≈
+"android.studio.v2display.benchmarkûWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupCold
+timeToInitialDisplayMs   [min 283.8](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace),   [median 307.0](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace),   [max 370.3](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace) [1](file://StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace) [2](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace) [3](file://StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace) [4](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace)
+*t
+0android.studio.v2display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*≈
+"android.studio.v3display.benchmarkûWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupCold
+timeToInitialDisplayMs   [min 283.8](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace),   [median 307.0](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace),   [max 370.3](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace) [1](file://StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace) [2](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace) [3](file://StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace) [4](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace)
+*t
+0android.studio.v3display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace*:
+.EMULATOR_time_to_initial_display_millis_median306.9665*9
++EMULATOR_time_to_initial_display_millis_min
+283.803042*C
+.EMULATOR_time_to_initial_display_millis_stddev40.75687860003283*√
+ android.studio.display.benchmarkûWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupCold
+timeToInitialDisplayMs   [min 283.8](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace),   [median 307.0](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace),   [max 370.3](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace) [1](file://StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace) [2](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace) [3](file://StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace) [4](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace)
+*≈
+"android.studio.v2display.benchmarkûWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupCold
+timeToInitialDisplayMs   [min 283.8](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace),   [median 307.0](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace),   [max 370.3](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace) [1](file://StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace) [2](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace) [3](file://StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace) [4](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace)
+*t
+0android.studio.v2display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*≈
+"android.studio.v3display.benchmarkûWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupCold
+timeToInitialDisplayMs   [min 283.8](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace),   [median 307.0](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace),   [max 370.3](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace) [1](file://StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace) [2](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace) [3](file://StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace) [4](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace)
+*t
+0android.studio.v3display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace*:
+.EMULATOR_time_to_initial_display_millis_median306.9665*9
++EMULATOR_time_to_initial_display_millis_min
+283.803042*C
+.EMULATOR_time_to_initial_display_millis_stddev40.75687860003283*√
+ android.studio.display.benchmarkûWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupCold
+timeToInitialDisplayMs   [min 283.8](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace),   [median 307.0](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace),   [max 370.3](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace) [1](file://StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace) [2](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace) [3](file://StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace) [4](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace)
+*≈
+"android.studio.v2display.benchmarkûWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupCold
+timeToInitialDisplayMs   [min 283.8](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace),   [median 307.0](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace),   [max 370.3](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace) [1](file://StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace) [2](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace) [3](file://StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace) [4](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace)
+*t
+0android.studio.v2display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*≈
+"android.studio.v3display.benchmarkûWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupCold
+timeToInitialDisplayMs   [min 283.8](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace),   [median 307.0](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace),   [max 370.3](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace) [1](file://StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace) [2](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace) [3](file://StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace) [4](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace)
+*t
+0android.studio.v3display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace*:
+.EMULATOR_time_to_initial_display_millis_median306.9665*9
++EMULATOR_time_to_initial_display_millis_min
+283.803042*C
+.EMULATOR_time_to_initial_display_millis_stddev40.75687860003283*√
+ android.studio.display.benchmarkûWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupCold
+timeToInitialDisplayMs   [min 283.8](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace),   [median 307.0](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace),   [max 370.3](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace) [1](file://StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace) [2](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace) [3](file://StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace) [4](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace)
+*≈
+"android.studio.v2display.benchmarkûWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupCold
+timeToInitialDisplayMs   [min 283.8](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace),   [median 307.0](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace),   [max 370.3](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace) [1](file://StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace) [2](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace) [3](file://StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace) [4](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace)
+*t
+0android.studio.v2display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*≈
+"android.studio.v3display.benchmarkûWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupCold
+timeToInitialDisplayMs   [min 283.8](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace),   [median 307.0](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace),   [max 370.3](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupCold_iter000_2026-03-02-09-29-03.perfetto-trace) [1](file://StartupBenchmark_startupCold_iter001_2026-03-02-09-29-07.perfetto-trace) [2](file://StartupBenchmark_startupCold_iter002_2026-03-02-09-29-11.perfetto-trace) [3](file://StartupBenchmark_startupCold_iter003_2026-03-02-09-29-14.perfetto-trace) [4](file://StartupBenchmark_startupCold_iter004_2026-03-02-09-29-18.perfetto-trace)
+*t
+0android.studio.v3display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_outputô¨
+O
+StartupBenchmarkcom.notes.benchmarkstartupWarm2Ò∞ïÕÄÂöw:˘∞ïÕÄá¬¸"°
+1
+&additionaltestoutput.benchmark.messageandroidÎ
+Ë/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/additionaltestoutput.benchmark.message_com.notes.benchmark.StartupBenchmark.startupWarm.txt"ã
+/
+$additionaltestoutput.benchmark.traceandroid◊
+‘/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace"ã
+/
+$additionaltestoutput.benchmark.traceandroid◊
+‘/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace"ã
+/
+$additionaltestoutput.benchmark.traceandroid◊
+‘/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace"ã
+/
+$additionaltestoutput.benchmark.traceandroid◊
+‘/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace"ã
+/
+$additionaltestoutput.benchmark.traceandroid◊
+‘/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/connected_android_test_additional_output/benchmark/connected/Pixel_8(AVD) - 16/StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace"Ã
 
 logcatandroid∂
 ≥/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/logcat-com.notes.benchmark.StartupBenchmark-startupWarm.txt"§
@@ -594,7 +281,167 @@ at android.app.Instrumentation$InstrumentationThread.run(Instrumentation.java:25
 /Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/meminfo"§
 
 device-info.cpuinfoandroidÅ
-/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/cpuinfo*â
+/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/cpuinfo*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace*;
+.EMULATOR_time_to_initial_display_millis_median	43.667709*8
++EMULATOR_time_to_initial_display_millis_min	36.927583*D
+.EMULATOR_time_to_initial_display_millis_stddev19.443818125064812*¿
+ android.studio.display.benchmarkõWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupWarm
+timeToInitialDisplayMs   [min 36.9](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace),   [median 43.7](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace),   [max 85.4](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace) [1](file://StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace) [2](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace) [3](file://StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace) [4](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace)
+*¬
+"android.studio.v2display.benchmarkõWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupWarm
+timeToInitialDisplayMs   [min 36.9](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace),   [median 43.7](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace),   [max 85.4](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace) [1](file://StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace) [2](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace) [3](file://StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace) [4](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace)
+*t
+0android.studio.v2display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*¬
+"android.studio.v3display.benchmarkõWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupWarm
+timeToInitialDisplayMs   [min 36.9](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace),   [median 43.7](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace),   [max 85.4](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace) [1](file://StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace) [2](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace) [3](file://StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace) [4](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace)
+*t
+0android.studio.v3display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace*;
+.EMULATOR_time_to_initial_display_millis_median	43.667709*8
++EMULATOR_time_to_initial_display_millis_min	36.927583*D
+.EMULATOR_time_to_initial_display_millis_stddev19.443818125064812*¿
+ android.studio.display.benchmarkõWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupWarm
+timeToInitialDisplayMs   [min 36.9](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace),   [median 43.7](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace),   [max 85.4](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace) [1](file://StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace) [2](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace) [3](file://StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace) [4](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace)
+*¬
+"android.studio.v2display.benchmarkõWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupWarm
+timeToInitialDisplayMs   [min 36.9](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace),   [median 43.7](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace),   [max 85.4](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace) [1](file://StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace) [2](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace) [3](file://StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace) [4](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace)
+*t
+0android.studio.v2display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*¬
+"android.studio.v3display.benchmarkõWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupWarm
+timeToInitialDisplayMs   [min 36.9](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace),   [median 43.7](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace),   [max 85.4](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace) [1](file://StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace) [2](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace) [3](file://StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace) [4](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace)
+*t
+0android.studio.v3display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace*;
+.EMULATOR_time_to_initial_display_millis_median	43.667709*8
++EMULATOR_time_to_initial_display_millis_min	36.927583*D
+.EMULATOR_time_to_initial_display_millis_stddev19.443818125064812*¿
+ android.studio.display.benchmarkõWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupWarm
+timeToInitialDisplayMs   [min 36.9](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace),   [median 43.7](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace),   [max 85.4](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace) [1](file://StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace) [2](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace) [3](file://StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace) [4](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace)
+*¬
+"android.studio.v2display.benchmarkõWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupWarm
+timeToInitialDisplayMs   [min 36.9](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace),   [median 43.7](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace),   [max 85.4](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace) [1](file://StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace) [2](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace) [3](file://StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace) [4](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace)
+*t
+0android.studio.v2display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*¬
+"android.studio.v3display.benchmarkõWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupWarm
+timeToInitialDisplayMs   [min 36.9](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace),   [median 43.7](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace),   [max 85.4](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace) [1](file://StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace) [2](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace) [3](file://StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace) [4](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace)
+*t
+0android.studio.v3display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace*Ì
+`additionalTestOutputFile_StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-traceà/sdcard/Android/media/com.notes.benchmark/additional_test_output/StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace*;
+.EMULATOR_time_to_initial_display_millis_median	43.667709*8
++EMULATOR_time_to_initial_display_millis_min	36.927583*D
+.EMULATOR_time_to_initial_display_millis_stddev19.443818125064812*¿
+ android.studio.display.benchmarkõWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupWarm
+timeToInitialDisplayMs   [min 36.9](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace),   [median 43.7](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace),   [max 85.4](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace) [1](file://StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace) [2](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace) [3](file://StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace) [4](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace)
+*¬
+"android.studio.v2display.benchmarkõWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupWarm
+timeToInitialDisplayMs   [min 36.9](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace),   [median 43.7](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace),   [max 85.4](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace) [1](file://StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace) [2](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace) [3](file://StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace) [4](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace)
+*t
+0android.studio.v2display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*¬
+"android.studio.v3display.benchmarkõWARNING: Running on Emulator
+Benchmark is running on an emulator, which is not representative of
+real user devices. Use a physical device to benchmark. Emulator
+benchmark improvements might not carry over to a real user's
+experience (or even regress real device performance).
+
+StartupBenchmark_startupWarm
+timeToInitialDisplayMs   [min 36.9](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace),   [median 43.7](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace),   [max 85.4](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace)
+Traces: Iteration [0](file://StartupBenchmark_startupWarm_iter000_2026-03-02-09-29-24.perfetto-trace) [1](file://StartupBenchmark_startupWarm_iter001_2026-03-02-09-29-25.perfetto-trace) [2](file://StartupBenchmark_startupWarm_iter002_2026-03-02-09-29-26.perfetto-trace) [3](file://StartupBenchmark_startupWarm_iter003_2026-03-02-09-29-27.perfetto-trace) [4](file://StartupBenchmark_startupWarm_iter004_2026-03-02-09-29-28.perfetto-trace)
+*t
+0android.studio.v3display.benchmark.outputDirPath@/sdcard/Android/media/com.notes.benchmark/additional_test_output*â
 c
 test-results.logOcom.google.testing.platform.runtime.android.driver.AndroidInstrumentationDriverì
 ê/Users/deepak/Downloads/clean-and-arc/benchmark/build/outputs/androidTest-results/connected/benchmark/Pixel_8(AVD) - 16/testlog/test-results.log 2

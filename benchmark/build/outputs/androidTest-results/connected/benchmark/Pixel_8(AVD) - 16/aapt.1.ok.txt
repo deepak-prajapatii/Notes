@@ -1,7 +1,7 @@
-EXECUTING: /Users/deepak/Library/Android/sdk/build-tools/35.0.0/aapt dump badging /Users/deepak/Downloads/clean-and-arc/app/build/outputs/apk/benchmark/app-benchmark.apk
+EXECUTING: /Users/deepak/Library/Android/sdk/build-tools/35.0.0/aapt dump badging /Users/deepak/Downloads/clean-and-arc/app/build/intermediates/apk/benchmark/app-benchmark.apk
 CURRENT_WORKING_DIRECTORY: /Users/deepak/Downloads/clean-and-arc
-START_TIME: 2026-03-02 09:32:20.090
-START_TIME-NANOS: 2026-03-02 09:32:20.090199000
+START_TIME: 2026-03-02 14:59:31.464
+START_TIME-NANOS: 2026-03-02 14:59:31.464235000
 ENVIRONMENT:
 
 *****************************************
@@ -107,6 +107,7 @@ application-icon-480:'res/BW.xml'
 application-icon-640:'res/BW.xml'
 application-icon-65534:'res/BW.xml'
 application: label='Notes' icon='res/BW.xml'
+testOnly='-1'
 launchable-activity: name='com.notes.app.MainActivity'  label='' icon=''
 feature-group: label=''
   uses-feature: name='android.hardware.faketouch'
@@ -118,9 +119,9 @@ supports-screens: 'small' 'normal' 'large' 'xlarge'
 supports-any-density: 'true'
 locales: '--_--' 'af' 'am' 'ar' 'as' 'az' 'be' 'bg' 'bn' 'bs' 'ca' 'cs' 'da' 'de' 'el' 'en-AU' 'en-CA' 'en-GB' 'en-IN' 'en-XC' 'es' 'es-US' 'et' 'eu' 'fa' 'fi' 'fr' 'fr-CA' 'gl' 'gu' 'hi' 'hr' 'hu' 'hy' 'in' 'is' 'it' 'iw' 'ja' 'ka' 'kk' 'km' 'kn' 'ko' 'ky' 'lo' 'lt' 'lv' 'mk' 'ml' 'mn' 'mr' 'ms' 'my' 'nb' 'ne' 'nl' 'or' 'pa' 'pl' 'pt' 'pt-BR' 'pt-PT' 'ro' 'ru' 'si' 'sk' 'sl' 'sq' 'sr' 'sr-Latn' 'sv' 'sw' 'ta' 'te' 'th' 'tl' 'tr' 'uk' 'ur' 'uz' 'vi' 'zh-CN' 'zh-HK' 'zh-TW' 'zu'
 densities: '120' '160' '240' '320' '480' '640' '65534'
-native-code: 'arm64-v8a' 'armeabi-v7a' 'x86' 'x86_64'
+native-code: 'arm64-v8a'
 ===================
-END_TIME: 2026-03-02 09:32:20.133
-END_TIME-NANOS: 2026-03-02 09:32:20.133700000
-DURATION: 43ms
+END_TIME: 2026-03-02 14:59:31.557
+END_TIME-NANOS: 2026-03-02 14:59:31.557403000
+DURATION: 93ms
 EXIT CODE: 0
