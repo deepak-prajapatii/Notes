@@ -1,0 +1,6 @@
+BaselineProfileGenerator_generateBaselineProfile
+Total run time Ns: 60378891487.
+Baseline profile [results](file://BaselineProfileGenerator_generateBaselineProfile-baseline-prof-2026-03-02-04-02-19.txt)
+
+To copy the profile use:
+adb -e pull "/sdcard/Android/media/com.notes.benchmark/additional_test_output/BaselineProfileGenerator_generateBaselineProfile-baseline-prof.txt" .

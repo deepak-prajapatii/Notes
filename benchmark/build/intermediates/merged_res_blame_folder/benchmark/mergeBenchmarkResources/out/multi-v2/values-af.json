@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.notes.benchmark-mergeBenchmarkResources-16:/values-af/values-af.xml",
+            "map": [
+                {
+                    "source": "/Users/deepak/.gradle/caches/8.12/transforms/e8b4bf397068bab7cb453eab2838b08f/transformed/core-1.9.0/res/values-af/values-af.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "100",
+                        "endOffsets": "151"
+                    }
+                }
+            ]
+        }
+    ]
+}

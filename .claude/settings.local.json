@@ -1,7 +1,11 @@
 {
   "permissions": {
     "allow": [
-      "WebFetch(domain:raw.githubusercontent.com)"
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "Bash(./gradlew :benchmark:assembleBenchmark)",
+      "Bash(./gradlew :app:assembleDebug)",
+      "Bash(./gradlew :benchmark:assembleBenchmark :app:assembleBenchmark)",
+      "Bash(./gradlew :app:assembleRelease)"
     ]
   }
 }

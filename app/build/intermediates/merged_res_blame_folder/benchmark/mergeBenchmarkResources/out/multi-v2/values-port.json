@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.notes.app-mergeBenchmarkResources-60:/values-port/values-port.xml",
+            "map": [
+                {
+                    "source": "/Users/deepak/.gradle/caches/8.12/transforms/2052eea2c947cee2a77abc9dac542e7f/transformed/appcompat-1.6.1/res/values-port/values-port.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "55",
+                        "endOffsets": "106"
+                    }
+                }
+            ]
+        }
+    ]
+}

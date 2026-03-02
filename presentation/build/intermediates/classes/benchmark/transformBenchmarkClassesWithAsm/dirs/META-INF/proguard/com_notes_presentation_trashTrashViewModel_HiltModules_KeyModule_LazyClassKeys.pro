@@ -1,0 +1,4 @@
+-keep,allowobfuscation,allowshrinking class com.notes.presentation.addeditnote.AddEditNoteViewModel
+-keep,allowobfuscation,allowshrinking class com.notes.presentation.addeditnote.AddEditNoteViewModel
+-keep,allowobfuscation,allowshrinking class com.notes.presentation.trash.TrashViewModel
+-keep,allowobfuscation,allowshrinking class com.notes.presentation.trash.TrashViewModel

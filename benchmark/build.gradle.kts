@@ -12,6 +12,9 @@ android {
         targetSdk = 35
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // Allow benchmarks to run on emulators (results may be less stable than physical devices)
+        testInstrumentationRunnerArguments["androidx.benchmark.suppressErrors"] = "EMULATOR"
     }
 
     compileOptions {
@@ -39,6 +42,7 @@ android {
 
 dependencies {
     implementation(libs.junit)
+    implementation(libs.test.ext.junit)
     implementation(libs.runner)
     implementation(libs.uiautomator)
     implementation(libs.benchmark.macro.junit4)
