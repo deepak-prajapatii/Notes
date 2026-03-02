@@ -1,0 +1,20 @@
+package com.notes.presentation.addeditnote
+
+import androidx.compose.ui.focus.FocusState
+import com.notes.domain.model.NoteCategory
+
+sealed class AddEditNoteEvent {
+    data class EnteredTitle(val value: String) : AddEditNoteEvent()
+    data class ChangeTitleFocus(val focusState: FocusState) : AddEditNoteEvent()
+    data class EnteredContent(val value: String) : AddEditNoteEvent()
+    data class ChangeContentFocus(val focusState: FocusState) : AddEditNoteEvent()
+    data class ChangeColor(val color: Int) : AddEditNoteEvent()
+    data class ChangeCategory(val category: NoteCategory) : AddEditNoteEvent()
+    data class AddImage(val imagePath: String) : AddEditNoteEvent()
+    data class RemoveImage(val imageId: Long) : AddEditNoteEvent()
+    data object ToggleLock : AddEditNoteEvent()
+    data object ToggleBold : AddEditNoteEvent()
+    data object ToggleItalic : AddEditNoteEvent()
+    data object ToggleUnderline : AddEditNoteEvent()
+    data object SaveNote : AddEditNoteEvent()
+}

@@ -1,0 +1,19 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.notes.app-mergeDebugResources-63:/values-v30/values-v30.xml",
+            "map": [
+                {
+                    "source": "/Users/deepak/.gradle/caches/8.12/transforms/53d867aae9a89dd6fdd493aee9e6d60f/transformed/material3-release/res/values-v30/values-v30.xml",
+                    "from": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endColumns": "72",
+                        "endOffsets": "123"
+                    }
+                }
+            ]
+        }
+    ]
+}

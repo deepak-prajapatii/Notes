@@ -1,0 +1,19 @@
+package com.notes.domain.usecase
+
+import javax.inject.Inject
+
+data class NoteUseCases @Inject constructor(
+    val getNotes: GetNotesUseCase,
+    val getNoteById: GetNoteByIdUseCase,
+    val addNote: AddNoteUseCase,
+    val deleteNote: DeleteNoteUseCase,
+    val toggleFavorite: ToggleFavoriteUseCase,
+    val togglePin: TogglePinUseCase,
+    val toggleLock: ToggleLockUseCase,
+    val moveToTrash: MoveToTrashUseCase,
+    val restoreFromTrash: RestoreFromTrashUseCase,
+    val permanentDelete: PermanentDeleteUseCase,
+    val addNoteImage: AddNoteImageUseCase,
+    val deleteNoteImage: DeleteNoteImageUseCase,
+    val getNoteImages: GetNoteImagesUseCase
+)
