@@ -5,7 +5,14 @@
       "Bash(./gradlew :benchmark:assembleBenchmark)",
       "Bash(./gradlew :app:assembleDebug)",
       "Bash(./gradlew :benchmark:assembleBenchmark :app:assembleBenchmark)",
-      "Bash(./gradlew :app:assembleRelease)"
+      "Bash(./gradlew :app:assembleRelease)",
+      "Bash(./gradlew assembleDebug)",
+      "Bash(./gradlew :presentation:test)",
+      "Bash(./gradlew :presentation:testDebugUnitTest --tests '*AddEditNoteViewModelTest*')",
+      "Bash(./gradlew :presentation:testDebugUnitTest --tests '*AddEditNoteViewModelTest.entering title*' --stacktrace)",
+      "Bash(ls presentation/build/test-results/testDebugUnitTest/*.xml)",
+      "Bash(./gradlew :presentation:testDebugUnitTest)",
+      "Bash(./gradlew :domain:test)"
     ]
   }
 }

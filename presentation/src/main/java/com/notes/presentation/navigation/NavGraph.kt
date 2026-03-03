@@ -12,6 +12,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.notes.presentation.addeditnote.AddEditNoteScreen
 import com.notes.presentation.notelist.NoteListScreen
+import com.notes.presentation.settings.SettingsScreen
 import com.notes.presentation.trash.TrashScreen
 
 @Composable
@@ -40,6 +41,9 @@ fun NavGraph() {
                 },
                 onNavigateToTrash = {
                     navController.navigate(Screen.Trash.route)
+                },
+                onNavigateToSettings = {
+                    navController.navigate(Screen.Settings.route)
                 }
             )
         }
@@ -86,6 +90,23 @@ fun NavGraph() {
             }
         ) {
             TrashScreen(onNavigateBack = { navController.popBackStack() })
+        }
+        composable(
+            route = Screen.Settings.route,
+            enterTransition = {
+                slideIntoContainer(
+                    AnimatedContentTransitionScope.SlideDirection.Left,
+                    animationSpec = tween(300)
+                )
+            },
+            exitTransition = {
+                slideOutOfContainer(
+                    AnimatedContentTransitionScope.SlideDirection.Right,
+                    animationSpec = tween(300)
+                )
+            }
+        ) {
+            SettingsScreen(onNavigateBack = { navController.popBackStack() })
         }
     }
 }

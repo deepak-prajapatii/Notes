@@ -1,9 +1,11 @@
 package com.notes.data.repository
 
+import com.notes.data.local.ChecklistItemDao
 import com.notes.data.local.NoteDao
 import com.notes.data.local.NoteImageDao
 import com.notes.data.mapper.toDomain
 import com.notes.data.mapper.toEntity
+import com.notes.domain.model.ChecklistItem
 import com.notes.domain.model.Note
 import com.notes.domain.model.NoteImage
 import com.notes.domain.repository.NoteRepository
@@ -13,7 +15,8 @@ import javax.inject.Inject
 
 class NoteRepositoryImpl @Inject constructor(
     private val dao: NoteDao,
-    private val imageDao: NoteImageDao
+    private val imageDao: NoteImageDao,
+    private val checklistItemDao: ChecklistItemDao
 ) : NoteRepository {
 
     override fun getNotes(): Flow<List<Note>> {
@@ -65,5 +68,24 @@ class NoteRepositoryImpl @Inject constructor(
 
     override suspend fun deleteImage(image: NoteImage) {
         imageDao.deleteImage(image.toEntity())
+    }
+
+    // Checklists
+    override fun getChecklistItems(noteId: Long): Flow<List<ChecklistItem>> {
+        return checklistItemDao.getItemsForNote(noteId).map { entities ->
+            entities.map { it.toDomain() }
+        }
+    }
+
+    override suspend fun insertChecklistItem(item: ChecklistItem) {
+        checklistItemDao.insertItem(item.toEntity())
+    }
+
+    override suspend fun updateChecklistItem(item: ChecklistItem) {
+        checklistItemDao.updateItem(item.toEntity())
+    }
+
+    override suspend fun deleteChecklistItem(item: ChecklistItem) {
+        checklistItemDao.deleteItem(item.toEntity())
     }
 }

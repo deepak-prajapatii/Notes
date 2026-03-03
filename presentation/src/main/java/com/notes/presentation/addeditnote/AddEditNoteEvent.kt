@@ -1,6 +1,7 @@
 package com.notes.presentation.addeditnote
 
 import androidx.compose.ui.focus.FocusState
+import com.notes.domain.model.ChecklistItem
 import com.notes.domain.model.NoteCategory
 
 sealed class AddEditNoteEvent {
@@ -17,4 +18,14 @@ sealed class AddEditNoteEvent {
     data object ToggleItalic : AddEditNoteEvent()
     data object ToggleUnderline : AddEditNoteEvent()
     data object SaveNote : AddEditNoteEvent()
+
+    // Checklist events
+    data object AddChecklistItem : AddEditNoteEvent()
+    data class RemoveChecklistItem(val item: ChecklistItem) : AddEditNoteEvent()
+    data class ToggleChecklistItem(val item: ChecklistItem) : AddEditNoteEvent()
+    data class UpdateChecklistItemText(val item: ChecklistItem, val text: String) : AddEditNoteEvent()
+
+    // Reminder events
+    data class SetReminder(val timeMillis: Long) : AddEditNoteEvent()
+    data object ClearReminder : AddEditNoteEvent()
 }

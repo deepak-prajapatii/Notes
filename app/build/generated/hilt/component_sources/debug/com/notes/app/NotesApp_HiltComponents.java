@@ -3,6 +3,7 @@ package com.notes.app;
 import com.notes.app.di.AppModule;
 import com.notes.presentation.addeditnote.AddEditNoteViewModel_HiltModules;
 import com.notes.presentation.notelist.NoteListViewModel_HiltModules;
+import com.notes.presentation.settings.SettingsViewModel_HiltModules;
 import com.notes.presentation.trash.TrashViewModel_HiltModules;
 import dagger.Binds;
 import dagger.Component;
@@ -161,6 +162,7 @@ public final class NotesApp_HiltComponents {
           NoteListViewModel_HiltModules.KeyModule.class,
           ActivityCBuilderModule.class,
           ViewModelCBuilderModule.class,
+          SettingsViewModel_HiltModules.KeyModule.class,
           TrashViewModel_HiltModules.KeyModule.class
       }
   )
@@ -200,6 +202,7 @@ public final class NotesApp_HiltComponents {
           AddEditNoteViewModel_HiltModules.BindsModule.class,
           HiltWrapper_HiltViewModelFactory_ViewModelModule.class,
           NoteListViewModel_HiltModules.BindsModule.class,
+          SettingsViewModel_HiltModules.BindsModule.class,
           TrashViewModel_HiltModules.BindsModule.class
       }
   )

@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.notes.app-mergeDebugResources-63:/values-land/values-land.xml",
+            "outputFile": "com.notes.app-mergeDebugResources-70:/values-land/values-land.xml",
             "map": [
                 {
-                    "source": "/Users/deepak/.gradle/caches/8.12/transforms/2052eea2c947cee2a77abc9dac542e7f/transformed/appcompat-1.6.1/res/values-land/values-land.xml",
+                    "source": "/Users/deepak/.gradle/caches/8.12/transforms/5504dccdafae186bc17706de1048ed01/transformed/appcompat-1.6.1/res/values-land/values-land.xml",
                     "from": {
                         "startLines": "2,3,4",
                         "startColumns": "4,4,4",

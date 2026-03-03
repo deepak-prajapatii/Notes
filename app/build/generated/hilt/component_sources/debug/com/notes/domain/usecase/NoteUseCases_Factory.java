@@ -51,6 +51,18 @@ public final class NoteUseCases_Factory implements Factory<NoteUseCases> {
 
   private final Provider<GetNoteImagesUseCase> getNoteImagesProvider;
 
+  private final Provider<GetChecklistItemsUseCase> getChecklistItemsProvider;
+
+  private final Provider<SaveChecklistItemUseCase> saveChecklistItemProvider;
+
+  private final Provider<DeleteChecklistItemUseCase> deleteChecklistItemProvider;
+
+  private final Provider<ToggleChecklistItemUseCase> toggleChecklistItemProvider;
+
+  private final Provider<SetReminderUseCase> setReminderProvider;
+
+  private final Provider<CancelReminderUseCase> cancelReminderProvider;
+
   public NoteUseCases_Factory(Provider<GetNotesUseCase> getNotesProvider,
       Provider<GetNoteByIdUseCase> getNoteByIdProvider, Provider<AddNoteUseCase> addNoteProvider,
       Provider<DeleteNoteUseCase> deleteNoteProvider,
@@ -61,7 +73,13 @@ public final class NoteUseCases_Factory implements Factory<NoteUseCases> {
       Provider<PermanentDeleteUseCase> permanentDeleteProvider,
       Provider<AddNoteImageUseCase> addNoteImageProvider,
       Provider<DeleteNoteImageUseCase> deleteNoteImageProvider,
-      Provider<GetNoteImagesUseCase> getNoteImagesProvider) {
+      Provider<GetNoteImagesUseCase> getNoteImagesProvider,
+      Provider<GetChecklistItemsUseCase> getChecklistItemsProvider,
+      Provider<SaveChecklistItemUseCase> saveChecklistItemProvider,
+      Provider<DeleteChecklistItemUseCase> deleteChecklistItemProvider,
+      Provider<ToggleChecklistItemUseCase> toggleChecklistItemProvider,
+      Provider<SetReminderUseCase> setReminderProvider,
+      Provider<CancelReminderUseCase> cancelReminderProvider) {
     this.getNotesProvider = getNotesProvider;
     this.getNoteByIdProvider = getNoteByIdProvider;
     this.addNoteProvider = addNoteProvider;
@@ -75,11 +93,17 @@ public final class NoteUseCases_Factory implements Factory<NoteUseCases> {
     this.addNoteImageProvider = addNoteImageProvider;
     this.deleteNoteImageProvider = deleteNoteImageProvider;
     this.getNoteImagesProvider = getNoteImagesProvider;
+    this.getChecklistItemsProvider = getChecklistItemsProvider;
+    this.saveChecklistItemProvider = saveChecklistItemProvider;
+    this.deleteChecklistItemProvider = deleteChecklistItemProvider;
+    this.toggleChecklistItemProvider = toggleChecklistItemProvider;
+    this.setReminderProvider = setReminderProvider;
+    this.cancelReminderProvider = cancelReminderProvider;
   }
 
   @Override
   public NoteUseCases get() {
-    return newInstance(getNotesProvider.get(), getNoteByIdProvider.get(), addNoteProvider.get(), deleteNoteProvider.get(), toggleFavoriteProvider.get(), togglePinProvider.get(), toggleLockProvider.get(), moveToTrashProvider.get(), restoreFromTrashProvider.get(), permanentDeleteProvider.get(), addNoteImageProvider.get(), deleteNoteImageProvider.get(), getNoteImagesProvider.get());
+    return newInstance(getNotesProvider.get(), getNoteByIdProvider.get(), addNoteProvider.get(), deleteNoteProvider.get(), toggleFavoriteProvider.get(), togglePinProvider.get(), toggleLockProvider.get(), moveToTrashProvider.get(), restoreFromTrashProvider.get(), permanentDeleteProvider.get(), addNoteImageProvider.get(), deleteNoteImageProvider.get(), getNoteImagesProvider.get(), getChecklistItemsProvider.get(), saveChecklistItemProvider.get(), deleteChecklistItemProvider.get(), toggleChecklistItemProvider.get(), setReminderProvider.get(), cancelReminderProvider.get());
   }
 
   public static NoteUseCases_Factory create(javax.inject.Provider<GetNotesUseCase> getNotesProvider,
@@ -94,8 +118,14 @@ public final class NoteUseCases_Factory implements Factory<NoteUseCases> {
       javax.inject.Provider<PermanentDeleteUseCase> permanentDeleteProvider,
       javax.inject.Provider<AddNoteImageUseCase> addNoteImageProvider,
       javax.inject.Provider<DeleteNoteImageUseCase> deleteNoteImageProvider,
-      javax.inject.Provider<GetNoteImagesUseCase> getNoteImagesProvider) {
-    return new NoteUseCases_Factory(Providers.asDaggerProvider(getNotesProvider), Providers.asDaggerProvider(getNoteByIdProvider), Providers.asDaggerProvider(addNoteProvider), Providers.asDaggerProvider(deleteNoteProvider), Providers.asDaggerProvider(toggleFavoriteProvider), Providers.asDaggerProvider(togglePinProvider), Providers.asDaggerProvider(toggleLockProvider), Providers.asDaggerProvider(moveToTrashProvider), Providers.asDaggerProvider(restoreFromTrashProvider), Providers.asDaggerProvider(permanentDeleteProvider), Providers.asDaggerProvider(addNoteImageProvider), Providers.asDaggerProvider(deleteNoteImageProvider), Providers.asDaggerProvider(getNoteImagesProvider));
+      javax.inject.Provider<GetNoteImagesUseCase> getNoteImagesProvider,
+      javax.inject.Provider<GetChecklistItemsUseCase> getChecklistItemsProvider,
+      javax.inject.Provider<SaveChecklistItemUseCase> saveChecklistItemProvider,
+      javax.inject.Provider<DeleteChecklistItemUseCase> deleteChecklistItemProvider,
+      javax.inject.Provider<ToggleChecklistItemUseCase> toggleChecklistItemProvider,
+      javax.inject.Provider<SetReminderUseCase> setReminderProvider,
+      javax.inject.Provider<CancelReminderUseCase> cancelReminderProvider) {
+    return new NoteUseCases_Factory(Providers.asDaggerProvider(getNotesProvider), Providers.asDaggerProvider(getNoteByIdProvider), Providers.asDaggerProvider(addNoteProvider), Providers.asDaggerProvider(deleteNoteProvider), Providers.asDaggerProvider(toggleFavoriteProvider), Providers.asDaggerProvider(togglePinProvider), Providers.asDaggerProvider(toggleLockProvider), Providers.asDaggerProvider(moveToTrashProvider), Providers.asDaggerProvider(restoreFromTrashProvider), Providers.asDaggerProvider(permanentDeleteProvider), Providers.asDaggerProvider(addNoteImageProvider), Providers.asDaggerProvider(deleteNoteImageProvider), Providers.asDaggerProvider(getNoteImagesProvider), Providers.asDaggerProvider(getChecklistItemsProvider), Providers.asDaggerProvider(saveChecklistItemProvider), Providers.asDaggerProvider(deleteChecklistItemProvider), Providers.asDaggerProvider(toggleChecklistItemProvider), Providers.asDaggerProvider(setReminderProvider), Providers.asDaggerProvider(cancelReminderProvider));
   }
 
   public static NoteUseCases_Factory create(Provider<GetNotesUseCase> getNotesProvider,
@@ -108,8 +138,14 @@ public final class NoteUseCases_Factory implements Factory<NoteUseCases> {
       Provider<PermanentDeleteUseCase> permanentDeleteProvider,
       Provider<AddNoteImageUseCase> addNoteImageProvider,
       Provider<DeleteNoteImageUseCase> deleteNoteImageProvider,
-      Provider<GetNoteImagesUseCase> getNoteImagesProvider) {
-    return new NoteUseCases_Factory(getNotesProvider, getNoteByIdProvider, addNoteProvider, deleteNoteProvider, toggleFavoriteProvider, togglePinProvider, toggleLockProvider, moveToTrashProvider, restoreFromTrashProvider, permanentDeleteProvider, addNoteImageProvider, deleteNoteImageProvider, getNoteImagesProvider);
+      Provider<GetNoteImagesUseCase> getNoteImagesProvider,
+      Provider<GetChecklistItemsUseCase> getChecklistItemsProvider,
+      Provider<SaveChecklistItemUseCase> saveChecklistItemProvider,
+      Provider<DeleteChecklistItemUseCase> deleteChecklistItemProvider,
+      Provider<ToggleChecklistItemUseCase> toggleChecklistItemProvider,
+      Provider<SetReminderUseCase> setReminderProvider,
+      Provider<CancelReminderUseCase> cancelReminderProvider) {
+    return new NoteUseCases_Factory(getNotesProvider, getNoteByIdProvider, addNoteProvider, deleteNoteProvider, toggleFavoriteProvider, togglePinProvider, toggleLockProvider, moveToTrashProvider, restoreFromTrashProvider, permanentDeleteProvider, addNoteImageProvider, deleteNoteImageProvider, getNoteImagesProvider, getChecklistItemsProvider, saveChecklistItemProvider, deleteChecklistItemProvider, toggleChecklistItemProvider, setReminderProvider, cancelReminderProvider);
   }
 
   public static NoteUseCases newInstance(GetNotesUseCase getNotes, GetNoteByIdUseCase getNoteById,
@@ -117,7 +153,10 @@ public final class NoteUseCases_Factory implements Factory<NoteUseCases> {
       TogglePinUseCase togglePin, ToggleLockUseCase toggleLock, MoveToTrashUseCase moveToTrash,
       RestoreFromTrashUseCase restoreFromTrash, PermanentDeleteUseCase permanentDelete,
       AddNoteImageUseCase addNoteImage, DeleteNoteImageUseCase deleteNoteImage,
-      GetNoteImagesUseCase getNoteImages) {
-    return new NoteUseCases(getNotes, getNoteById, addNote, deleteNote, toggleFavorite, togglePin, toggleLock, moveToTrash, restoreFromTrash, permanentDelete, addNoteImage, deleteNoteImage, getNoteImages);
+      GetNoteImagesUseCase getNoteImages, GetChecklistItemsUseCase getChecklistItems,
+      SaveChecklistItemUseCase saveChecklistItem, DeleteChecklistItemUseCase deleteChecklistItem,
+      ToggleChecklistItemUseCase toggleChecklistItem, SetReminderUseCase setReminder,
+      CancelReminderUseCase cancelReminder) {
+    return new NoteUseCases(getNotes, getNoteById, addNote, deleteNote, toggleFavorite, togglePin, toggleLock, moveToTrash, restoreFromTrash, permanentDelete, addNoteImage, deleteNoteImage, getNoteImages, getChecklistItems, saveChecklistItem, deleteChecklistItem, toggleChecklistItem, setReminder, cancelReminder);
   }
 }

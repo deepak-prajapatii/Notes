@@ -14,4 +14,6 @@ sealed class NoteListEvent {
     data object RestoreNote : NoteListEvent()
     data object ToggleOrderSection : NoteListEvent()
     data object ToggleFilterSection : NoteListEvent()
+    data object Retry : NoteListEvent()
+    data object DismissError : NoteListEvent()
 }

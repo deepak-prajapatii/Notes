@@ -76,6 +76,15 @@ dependencies {
     implementation(libs.room.ktx)
     ksp(libs.room.compiler)
 
+    // WorkManager (needed for ReminderScheduler in DI)
+    implementation(libs.work.runtime.ktx)
+
+    // DataStore (needed for ThemePreferences in DI)
+    implementation(libs.datastore.preferences)
+
+    // Lifecycle
+    implementation(libs.lifecycle.runtime.compose)
+
     // Baseline Profile installer
     implementation(libs.profileinstaller)
 }

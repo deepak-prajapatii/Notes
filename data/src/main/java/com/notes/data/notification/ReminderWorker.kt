@@ -1,0 +1,30 @@
+package com.notes.data.notification
+
+import android.content.Context
+import androidx.work.CoroutineWorker
+import androidx.work.WorkerParameters
+
+class ReminderWorker(
+    appContext: Context,
+    workerParams: WorkerParameters
+) : CoroutineWorker(appContext, workerParams) {
+
+    companion object {
+        const val KEY_NOTE_ID = "note_id"
+        const val KEY_TITLE = "title"
+        const val KEY_CONTENT = "content"
+    }
+
+    override suspend fun doWork(): Result {
+        val noteId = inputData.getLong(KEY_NOTE_ID, -1L)
+        val title = inputData.getString(KEY_TITLE) ?: ""
+        val content = inputData.getString(KEY_CONTENT) ?: ""
+
+        if (noteId == -1L) return Result.failure()
+
+        val notificationHelper = NotificationHelper(applicationContext)
+        notificationHelper.showReminderNotification(noteId, title, content)
+
+        return Result.success()
+    }
+}

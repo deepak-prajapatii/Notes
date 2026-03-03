@@ -11,7 +11,8 @@ data class Note(
     val isPinned: Boolean = false,
     val isLocked: Boolean = false,
     val isDeleted: Boolean = false,
-    val deletedAt: Long? = null
+    val deletedAt: Long? = null,
+    val reminderTime: Long? = null
 ) {
     companion object {
         val noteColors = listOf(

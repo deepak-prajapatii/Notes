@@ -1,21 +1,17 @@
 package com.notes.presentation.addeditnote
 
 import androidx.lifecycle.SavedStateHandle
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.notes.domain.model.ChecklistItem
 import com.notes.domain.model.InvalidNoteException
 import com.notes.domain.model.Note
 import com.notes.domain.model.NoteCategory
 import com.notes.domain.model.NoteImage
 import com.notes.domain.usecase.NoteUseCases
+import com.notes.presentation.base.BaseViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asSharedFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import javax.inject.Inject
 
 data class NoteTextFieldState(
@@ -30,40 +26,28 @@ data class FormattingState(
     val isUnderline: Boolean = false
 )
 
-sealed class UiEvent {
-    data object SaveNote : UiEvent()
-    data class ShowSnackbar(val message: String) : UiEvent()
+data class AddEditNoteState(
+    val title: NoteTextFieldState = NoteTextFieldState(hint = "Title"),
+    val content: NoteTextFieldState = NoteTextFieldState(hint = "Start writing..."),
+    val color: Int = Note.noteColors.random(),
+    val category: NoteCategory = NoteCategory.PERSONAL,
+    val isLocked: Boolean = false,
+    val images: List<NoteImage> = emptyList(),
+    val formatting: FormattingState = FormattingState(),
+    val checklistItems: List<ChecklistItem> = emptyList(),
+    val reminderTime: Long? = null
+)
+
+sealed class UiEffect {
+    data object SaveNote : UiEffect()
+    data class ShowSnackbar(val message: String) : UiEffect()
 }
 
 @HiltViewModel
 class AddEditNoteViewModel @Inject constructor(
     private val noteUseCases: NoteUseCases,
     savedStateHandle: SavedStateHandle
-) : ViewModel() {
-
-    private val _noteTitle = MutableStateFlow(NoteTextFieldState(hint = "Title"))
-    val noteTitle: StateFlow<NoteTextFieldState> = _noteTitle.asStateFlow()
-
-    private val _noteContent = MutableStateFlow(NoteTextFieldState(hint = "Start writing..."))
-    val noteContent: StateFlow<NoteTextFieldState> = _noteContent.asStateFlow()
-
-    private val _noteColor = MutableStateFlow(Note.noteColors.random())
-    val noteColor: StateFlow<Int> = _noteColor.asStateFlow()
-
-    private val _noteCategory = MutableStateFlow(NoteCategory.PERSONAL)
-    val noteCategory: StateFlow<NoteCategory> = _noteCategory.asStateFlow()
-
-    private val _isLocked = MutableStateFlow(false)
-    val isLocked: StateFlow<Boolean> = _isLocked.asStateFlow()
-
-    private val _images = MutableStateFlow<List<NoteImage>>(emptyList())
-    val images: StateFlow<List<NoteImage>> = _images.asStateFlow()
-
-    private val _formattingState = MutableStateFlow(FormattingState())
-    val formattingState: StateFlow<FormattingState> = _formattingState.asStateFlow()
-
-    private val _eventFlow = MutableSharedFlow<UiEvent>()
-    val eventFlow = _eventFlow.asSharedFlow()
+) : BaseViewModel<AddEditNoteState, AddEditNoteEvent, UiEffect>(AddEditNoteState()) {
 
     private var currentNoteId: Long? = null
     private var existingIsFavorite: Boolean = false
@@ -72,75 +56,94 @@ class AddEditNoteViewModel @Inject constructor(
     init {
         savedStateHandle.get<Long>("noteId")?.let { noteId ->
             if (noteId != -1L) {
-                viewModelScope.launch {
+                launch {
                     noteUseCases.getNoteById(noteId)?.also { note ->
                         currentNoteId = note.id
                         existingIsFavorite = note.isFavorite
                         existingIsPinned = note.isPinned
-                        _noteTitle.update {
-                            it.copy(text = note.title, isHintVisible = note.title.isBlank())
+                        updateState {
+                            copy(
+                                title = title.copy(
+                                    text = note.title,
+                                    isHintVisible = note.title.isBlank()
+                                ),
+                                content = content.copy(
+                                    text = note.content,
+                                    isHintVisible = note.content.isBlank()
+                                ),
+                                color = note.color,
+                                category = note.category,
+                                isLocked = note.isLocked,
+                                reminderTime = note.reminderTime
+                            )
                         }
-                        _noteContent.update {
-                            it.copy(text = note.content, isHintVisible = note.content.isBlank())
-                        }
-                        _noteColor.value = note.color
-                        _noteCategory.value = note.category
-                        _isLocked.value = note.isLocked
                     }
                     // Load images for this note
-                    noteUseCases.getNoteImages(noteId).collect { noteImages ->
-                        _images.value = noteImages
-                    }
+                    noteUseCases.getNoteImages(noteId)
+                        .onEach { noteImages -> updateState { copy(images = noteImages) } }
+                        .launchIn(viewModelScope)
+                    // Load checklist items for this note
+                    noteUseCases.getChecklistItems(noteId)
+                        .onEach { items -> updateState { copy(checklistItems = items) } }
+                        .launchIn(viewModelScope)
                 }
             }
         }
         savedStateHandle.get<Int>("noteColor")?.let { color ->
             if (color != -1) {
-                _noteColor.value = color
+                updateState { copy(color = color) }
             }
         }
     }
 
-    fun onEvent(event: AddEditNoteEvent) {
+    override fun onEvent(event: AddEditNoteEvent) {
         when (event) {
             is AddEditNoteEvent.EnteredTitle -> {
-                _noteTitle.update { it.copy(text = event.value) }
+                updateState { copy(title = title.copy(text = event.value)) }
             }
             is AddEditNoteEvent.ChangeTitleFocus -> {
-                _noteTitle.update {
-                    it.copy(isHintVisible = !event.focusState.isFocused && it.text.isBlank())
+                updateState {
+                    copy(
+                        title = title.copy(
+                            isHintVisible = !event.focusState.isFocused && title.text.isBlank()
+                        )
+                    )
                 }
             }
             is AddEditNoteEvent.EnteredContent -> {
-                _noteContent.update { it.copy(text = event.value) }
+                updateState { copy(content = content.copy(text = event.value)) }
             }
             is AddEditNoteEvent.ChangeContentFocus -> {
-                _noteContent.update {
-                    it.copy(isHintVisible = !event.focusState.isFocused && it.text.isBlank())
+                updateState {
+                    copy(
+                        content = content.copy(
+                            isHintVisible = !event.focusState.isFocused && content.text.isBlank()
+                        )
+                    )
                 }
             }
             is AddEditNoteEvent.ChangeColor -> {
-                _noteColor.value = event.color
+                updateState { copy(color = event.color) }
             }
             is AddEditNoteEvent.ChangeCategory -> {
-                _noteCategory.value = event.category
+                updateState { copy(category = event.category) }
             }
             is AddEditNoteEvent.ToggleLock -> {
-                _isLocked.update { !it }
+                updateState { copy(isLocked = !isLocked) }
             }
             is AddEditNoteEvent.ToggleBold -> {
-                _formattingState.update { it.copy(isBold = !it.isBold) }
+                updateState { copy(formatting = formatting.copy(isBold = !formatting.isBold)) }
             }
             is AddEditNoteEvent.ToggleItalic -> {
-                _formattingState.update { it.copy(isItalic = !it.isItalic) }
+                updateState { copy(formatting = formatting.copy(isItalic = !formatting.isItalic)) }
             }
             is AddEditNoteEvent.ToggleUnderline -> {
-                _formattingState.update { it.copy(isUnderline = !it.isUnderline) }
+                updateState { copy(formatting = formatting.copy(isUnderline = !formatting.isUnderline)) }
             }
             is AddEditNoteEvent.AddImage -> {
-                viewModelScope.launch {
+                launch {
                     val noteId = currentNoteId ?: return@launch
-                    val position = _images.value.size
+                    val position = currentState.images.size
                     noteUseCases.addNoteImage(
                         NoteImage(
                             noteId = noteId,
@@ -151,31 +154,77 @@ class AddEditNoteViewModel @Inject constructor(
                 }
             }
             is AddEditNoteEvent.RemoveImage -> {
-                viewModelScope.launch {
-                    _images.value.find { it.id == event.imageId }?.let { image ->
+                launch {
+                    currentState.images.find { it.id == event.imageId }?.let { image ->
                         noteUseCases.deleteNoteImage(image)
                     }
                 }
             }
+            // Checklist events
+            is AddEditNoteEvent.AddChecklistItem -> {
+                launch {
+                    val noteId = currentNoteId ?: return@launch
+                    val position = currentState.checklistItems.size
+                    noteUseCases.saveChecklistItem(
+                        ChecklistItem(
+                            noteId = noteId,
+                            text = "",
+                            position = position
+                        )
+                    )
+                }
+            }
+            is AddEditNoteEvent.RemoveChecklistItem -> {
+                launch { noteUseCases.deleteChecklistItem(event.item) }
+            }
+            is AddEditNoteEvent.ToggleChecklistItem -> {
+                launch { noteUseCases.toggleChecklistItem(event.item) }
+            }
+            is AddEditNoteEvent.UpdateChecklistItemText -> {
+                launch {
+                    noteUseCases.saveChecklistItem(event.item.copy(text = event.text))
+                }
+            }
+            // Reminder events
+            is AddEditNoteEvent.SetReminder -> {
+                updateState { copy(reminderTime = event.timeMillis) }
+            }
+            is AddEditNoteEvent.ClearReminder -> {
+                updateState { copy(reminderTime = null) }
+            }
             is AddEditNoteEvent.SaveNote -> {
-                viewModelScope.launch {
+                launch {
                     try {
+                        val noteId = currentNoteId ?: 0L
                         noteUseCases.addNote(
                             Note(
-                                id = currentNoteId ?: 0,
-                                title = _noteTitle.value.text,
-                                content = _noteContent.value.text,
+                                id = noteId,
+                                title = currentState.title.text,
+                                content = currentState.content.text,
                                 timestamp = System.currentTimeMillis(),
-                                color = _noteColor.value,
-                                category = _noteCategory.value,
-                                isLocked = _isLocked.value,
+                                color = currentState.color,
+                                category = currentState.category,
+                                isLocked = currentState.isLocked,
                                 isFavorite = existingIsFavorite,
-                                isPinned = existingIsPinned
+                                isPinned = existingIsPinned,
+                                reminderTime = currentState.reminderTime
                             )
                         )
-                        _eventFlow.emit(UiEvent.SaveNote)
+                        // Schedule or cancel reminder
+                        val reminderTime = currentState.reminderTime
+                        if (reminderTime != null && noteId > 0) {
+                            noteUseCases.setReminder(
+                                noteId = noteId,
+                                triggerAtMillis = reminderTime,
+                                title = currentState.title.text,
+                                content = currentState.content.text
+                            )
+                        } else if (noteId > 0) {
+                            noteUseCases.cancelReminder(noteId)
+                        }
+                        emitEffect(UiEffect.SaveNote)
                     } catch (e: InvalidNoteException) {
-                        _eventFlow.emit(UiEvent.ShowSnackbar(e.message ?: "Couldn't save note"))
+                        emitEffect(UiEffect.ShowSnackbar(e.message ?: "Couldn't save note"))
                     }
                 }
             }

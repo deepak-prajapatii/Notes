@@ -1,5 +1,6 @@
 package com.notes.domain.repository
 
+import com.notes.domain.model.ChecklistItem
 import com.notes.domain.model.Note
 import com.notes.domain.model.NoteImage
 import kotlinx.coroutines.flow.Flow
@@ -18,4 +19,10 @@ interface NoteRepository {
     fun getImagesForNote(noteId: Long): Flow<List<NoteImage>>
     suspend fun insertImage(image: NoteImage)
     suspend fun deleteImage(image: NoteImage)
+
+    // Checklists
+    fun getChecklistItems(noteId: Long): Flow<List<ChecklistItem>>
+    suspend fun insertChecklistItem(item: ChecklistItem)
+    suspend fun updateChecklistItem(item: ChecklistItem)
+    suspend fun deleteChecklistItem(item: ChecklistItem)
 }

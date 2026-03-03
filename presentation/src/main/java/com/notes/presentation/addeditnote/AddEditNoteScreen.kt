@@ -21,21 +21,27 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
@@ -43,7 +49,10 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
@@ -53,9 +62,14 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.notes.domain.model.Note
 import com.notes.presentation.components.CategoryPicker
+import com.notes.presentation.components.ChecklistSection
+import com.notes.presentation.components.DateTimePickerDialog
 import com.notes.presentation.components.FormattingToolbar
 import com.notes.presentation.components.ImageAttachmentSection
 import kotlinx.coroutines.flow.collectLatest
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -63,17 +77,12 @@ fun AddEditNoteScreen(
     onNavigateBack: () -> Unit,
     viewModel: AddEditNoteViewModel = hiltViewModel()
 ) {
-    val titleState by viewModel.noteTitle.collectAsStateWithLifecycle()
-    val contentState by viewModel.noteContent.collectAsStateWithLifecycle()
-    val noteColor by viewModel.noteColor.collectAsStateWithLifecycle()
-    val noteCategory by viewModel.noteCategory.collectAsStateWithLifecycle()
-    val isLocked by viewModel.isLocked.collectAsStateWithLifecycle()
-    val images by viewModel.images.collectAsStateWithLifecycle()
-    val formattingState by viewModel.formattingState.collectAsStateWithLifecycle()
+    val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
+    var showDateTimePicker by remember { mutableStateOf(false) }
 
     val backgroundAnimColor by animateColorAsState(
-        targetValue = Color(noteColor),
+        targetValue = Color(state.color),
         animationSpec = tween(durationMillis = 500),
         label = "bg_color"
     )
@@ -87,12 +96,12 @@ fun AddEditNoteScreen(
     }
 
     LaunchedEffect(true) {
-        viewModel.eventFlow.collectLatest { event ->
-            when (event) {
-                is UiEvent.ShowSnackbar -> {
-                    snackbarHostState.showSnackbar(event.message)
+        viewModel.effect.collectLatest { effect ->
+            when (effect) {
+                is UiEffect.ShowSnackbar -> {
+                    snackbarHostState.showSnackbar(effect.message)
                 }
-                is UiEvent.SaveNote -> {
+                is UiEffect.SaveNote -> {
                     onNavigateBack()
                 }
             }
@@ -116,9 +125,9 @@ fun AddEditNoteScreen(
                     // Lock toggle
                     IconButton(onClick = { viewModel.onEvent(AddEditNoteEvent.ToggleLock) }) {
                         Icon(
-                            imageVector = if (isLocked) Icons.Default.Lock else Icons.Default.LockOpen,
-                            contentDescription = if (isLocked) "Unlock note" else "Lock note",
-                            tint = if (isLocked) MaterialTheme.colorScheme.primary
+                            imageVector = if (state.isLocked) Icons.Default.Lock else Icons.Default.LockOpen,
+                            contentDescription = if (state.isLocked) "Unlock note" else "Lock note",
+                            tint = if (state.isLocked) MaterialTheme.colorScheme.primary
                             else Color.Black.copy(alpha = 0.5f)
                         )
                     }
@@ -156,7 +165,7 @@ fun AddEditNoteScreen(
                 horizontalArrangement = Arrangement.SpaceEvenly
             ) {
                 Note.noteColors.forEach { color ->
-                    val isSelected = color == noteColor
+                    val isSelected = color == state.color
                     Box(
                         modifier = Modifier
                             .size(40.dp)
@@ -179,7 +188,7 @@ fun AddEditNoteScreen(
 
             // Category picker
             CategoryPicker(
-                selectedCategory = noteCategory,
+                selectedCategory = state.category,
                 onCategorySelected = { viewModel.onEvent(AddEditNoteEvent.ChangeCategory(it)) },
                 modifier = Modifier.fillMaxWidth()
             )
@@ -188,9 +197,9 @@ fun AddEditNoteScreen(
 
             // Title field
             TransparentTextField(
-                text = titleState.text,
-                hint = titleState.hint,
-                isHintVisible = titleState.isHintVisible,
+                text = state.title.text,
+                hint = state.title.hint,
+                isHintVisible = state.title.isHintVisible,
                 onValueChange = { viewModel.onEvent(AddEditNoteEvent.EnteredTitle(it)) },
                 onFocusChange = { viewModel.onEvent(AddEditNoteEvent.ChangeTitleFocus(it)) },
                 textStyle = MaterialTheme.typography.headlineMedium.copy(color = Color.Black),
@@ -201,9 +210,9 @@ fun AddEditNoteScreen(
 
             // Formatting toolbar
             FormattingToolbar(
-                isBold = formattingState.isBold,
-                isItalic = formattingState.isItalic,
-                isUnderline = formattingState.isUnderline,
+                isBold = state.formatting.isBold,
+                isItalic = state.formatting.isItalic,
+                isUnderline = state.formatting.isUnderline,
                 onBoldClick = { viewModel.onEvent(AddEditNoteEvent.ToggleBold) },
                 onItalicClick = { viewModel.onEvent(AddEditNoteEvent.ToggleItalic) },
                 onUnderlineClick = { viewModel.onEvent(AddEditNoteEvent.ToggleUnderline) },
@@ -214,9 +223,9 @@ fun AddEditNoteScreen(
 
             // Content field
             TransparentTextField(
-                text = contentState.text,
-                hint = contentState.hint,
-                isHintVisible = contentState.isHintVisible,
+                text = state.content.text,
+                hint = state.content.hint,
+                isHintVisible = state.content.isHintVisible,
                 onValueChange = { viewModel.onEvent(AddEditNoteEvent.EnteredContent(it)) },
                 onFocusChange = { viewModel.onEvent(AddEditNoteEvent.ChangeContentFocus(it)) },
                 textStyle = MaterialTheme.typography.bodyLarge.copy(color = Color.Black.copy(alpha = 0.8f)),
@@ -229,15 +238,125 @@ fun AddEditNoteScreen(
 
             // Image attachments
             ImageAttachmentSection(
-                images = images,
+                images = state.images,
                 onAddImage = { imagePickerLauncher.launch("image/*") },
                 onRemoveImage = { imageId ->
                     viewModel.onEvent(AddEditNoteEvent.RemoveImage(imageId))
                 },
                 modifier = Modifier.fillMaxWidth()
             )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Checklist section
+            ChecklistSection(
+                items = state.checklistItems,
+                onAddItem = { viewModel.onEvent(AddEditNoteEvent.AddChecklistItem) },
+                onToggleItem = { viewModel.onEvent(AddEditNoteEvent.ToggleChecklistItem(it)) },
+                onUpdateItemText = { item, text ->
+                    viewModel.onEvent(AddEditNoteEvent.UpdateChecklistItemText(item, text))
+                },
+                onRemoveItem = { viewModel.onEvent(AddEditNoteEvent.RemoveChecklistItem(it)) },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Reminder section
+            ReminderSection(
+                reminderTime = state.reminderTime,
+                onSetReminder = { showDateTimePicker = true },
+                onClearReminder = { viewModel.onEvent(AddEditNoteEvent.ClearReminder) },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(modifier = Modifier.height(80.dp))
         }
     }
+
+    // DateTime picker dialog
+    if (showDateTimePicker) {
+        DateTimePickerDialog(
+            onDismiss = { showDateTimePicker = false },
+            onDateTimeSelected = { timeMillis ->
+                viewModel.onEvent(AddEditNoteEvent.SetReminder(timeMillis))
+                showDateTimePicker = false
+            }
+        )
+    }
+}
+
+@Composable
+private fun ReminderSection(
+    reminderTime: Long?,
+    onSetReminder: () -> Unit,
+    onClearReminder: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Column(modifier = modifier) {
+        Text(
+            text = "Reminder",
+            style = MaterialTheme.typography.titleSmall,
+            color = Color.Black.copy(alpha = 0.7f)
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+
+        if (reminderTime != null) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(Color(0xFFFFF3E0))
+                    .padding(12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Default.NotificationsActive,
+                        contentDescription = "Reminder set",
+                        modifier = Modifier.size(20.dp),
+                        tint = Color(0xFFE65100)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = formatReminderTime(reminderTime),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color(0xFFE65100)
+                    )
+                }
+                IconButton(
+                    onClick = onClearReminder,
+                    modifier = Modifier.size(32.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Close,
+                        contentDescription = "Clear reminder",
+                        modifier = Modifier.size(18.dp),
+                        tint = Color(0xFFE65100)
+                    )
+                }
+            }
+        } else {
+            OutlinedButton(
+                onClick = onSetReminder,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Icon(
+                    imageVector = Icons.Default.Notifications,
+                    contentDescription = "Set reminder",
+                    modifier = Modifier.size(18.dp)
+                )
+                Spacer(modifier = Modifier.width(8.dp))
+                Text("Set Reminder")
+            }
+        }
+    }
+}
+
+private fun formatReminderTime(timeMillis: Long): String {
+    val sdf = SimpleDateFormat("MMM dd, yyyy  hh:mm a", Locale.getDefault())
+    return sdf.format(Date(timeMillis))
 }
 
 @Composable

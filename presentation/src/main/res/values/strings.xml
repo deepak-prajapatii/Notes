@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- NoteListScreen -->
+    <string name="my_notes">My Notes</string>
+    <string name="filter_notes">Filter notes</string>
+    <string name="sort_notes">Sort notes</string>
+    <string name="trash">Trash</string>
+    <string name="settings">Settings</string>
+    <string name="add_note">Add note</string>
+    <string name="pinned">Pinned</string>
+    <string name="others">Others</string>
+    <string name="note_moved_to_trash">Note moved to trash</string>
+    <string name="undo">Undo</string>
+    <string name="authentication_failed">Authentication failed: %1$s</string>
+    <string name="no_notes_found">No notes found</string>
+    <string name="no_notes_in_filter">No notes in this filter</string>
+    <string name="no_notes_yet">No notes yet</string>
+    <string name="try_different_search">Try a different search term</string>
+    <string name="try_different_filter">Try a different filter or create a note</string>
+    <string name="tap_to_create">Tap + to create your first note</string>
+
+    <!-- AddEditNoteScreen -->
+    <string name="hint_title">Title</string>
+    <string name="hint_content">Start writing\u2026</string>
+    <string name="back">Back</string>
+    <string name="unlock_note">Unlock note</string>
+    <string name="lock_note">Lock note</string>
+    <string name="save_note">Save note</string>
+    <string name="reminder_label">Reminder</string>
+    <string name="reminder_set">Reminder set</string>
+    <string name="clear_reminder">Clear reminder</string>
+    <string name="set_reminder">Set Reminder</string>
+    <string name="couldnt_save_note">Couldn\'t save note</string>
+
+    <!-- TrashScreen -->
+    <string name="empty_trash_title">Empty Trash</string>
+    <string name="empty_trash_confirm">Permanently delete all %1$d notes in trash? This action cannot be undone.</string>
+    <string name="delete_all">Delete All</string>
+    <string name="cancel">Cancel</string>
+    <string name="empty_trash">Empty trash</string>
+    <string name="trash_is_empty">Trash is empty</string>
+    <string name="deleted_notes_appear_here">Deleted notes will appear here</string>
+    <string name="notes_in_trash">%1$d note(s) in trash</string>
+    <string name="note_restored">Note restored</string>
+    <string name="note_permanently_deleted">Note permanently deleted</string>
+    <string name="permanently_delete">Permanently delete</string>
+    <string name="restore_note">Restore note</string>
+    <string name="delete_permanently">Delete permanently</string>
+    <string name="deleted_on">Deleted %1$s</string>
+
+    <!-- SettingsScreen -->
+    <string name="appearance">Appearance</string>
+    <string name="system_default">System Default</string>
+    <string name="follow_device_theme">Follow device theme</string>
+    <string name="light">Light</string>
+    <string name="always_light_theme">Always use light theme</string>
+    <string name="dark">Dark</string>
+    <string name="always_dark_theme">Always use dark theme</string>
+
+    <!-- OrderSection -->
+    <string name="sort_by">Sort by</string>
+    <string name="date">Date</string>
+    <string name="title">Title</string>
+    <string name="ascending">Ascending</string>
+    <string name="descending">Descending</string>
+
+    <!-- FilterSection -->
+    <string name="all">All</string>
+    <string name="favorites">Favorites</string>
+
+    <!-- SearchBar -->
+    <string name="search_notes">Search notes\u2026</string>
+    <string name="search">Search</string>
+    <string name="clear_search">Clear search</string>
+
+    <!-- NoteCard -->
+    <string name="delete">Delete</string>
+    <string name="pinned_label">Pinned</string>
+    <string name="locked_label">Locked</string>
+    <string name="pin_note">Pin note</string>
+    <string name="favorite">Favorite</string>
+    <string name="delete_note">Delete note</string>
+    <string name="this_note_is_locked">This note is locked</string>
+    <string name="checklist">Checklist</string>
+    <string name="checklist_progress">%1$d/%2$d</string>
+
+    <!-- ImageAttachmentSection -->
+    <string name="attachments">Attachments</string>
+    <string name="add_image">Add image</string>
+    <string name="attached_image">Attached image</string>
+    <string name="remove_image">Remove image</string>
+
+    <!-- FormattingToolbar -->
+    <string name="bold">Bold</string>
+    <string name="italic">Italic</string>
+    <string name="underline">Underline</string>
+
+    <!-- CategoryPicker -->
+    <string name="category">Category</string>
+
+    <!-- ChecklistSection -->
+    <string name="checklist_done">%1$d/%2$d done</string>
+    <string name="add_checklist_item">Add checklist item</string>
+    <string name="add_item">Add item</string>
+    <string name="item_hint">Item\u2026</string>
+    <string name="remove_item">Remove item</string>
+
+    <!-- DateTimePickerDialog -->
+    <string name="next">Next</string>
+    <string name="select_time">Select Time</string>
+
+    <!-- BiometricHelper -->
+    <string name="unlock_note_title">Unlock Note</string>
+    <string name="authenticate_to_view">Authenticate to view this locked note</string>
+    <string name="authentication_error">Authentication failed</string>
+
+    <!-- NotificationHelper -->
+    <string name="note_reminder">Note Reminder</string>
+    <string name="reminder_channel_name">Note Reminders</string>
+    <string name="reminder_channel_description">Notifications for note reminders</string>
+
+    <!-- Error messages -->
+    <string name="error_unauthorized">Authentication required. Please log in again.</string>
+    <string name="error_forbidden">You don\'t have permission to perform this action.</string>
+    <string name="error_not_found">The requested resource was not found.</string>
+    <string name="error_timeout">The request timed out. Please try again.</string>
+    <string name="error_server">Server error. Please try again later.</string>
+    <string name="error_no_internet">No internet connection. Please check your network.</string>
+    <string name="error_unknown">An unexpected error occurred.</string>
+
+    <!-- Loading / Common -->
+    <string name="retry">Retry</string>
+    <string name="loading">Loading\u2026</string>
+</resources>

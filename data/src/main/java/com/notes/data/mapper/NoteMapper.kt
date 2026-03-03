@@ -16,7 +16,8 @@ fun NoteEntity.toDomain(): Note {
         isPinned = isPinned,
         isLocked = isLocked,
         isDeleted = isDeleted,
-        deletedAt = deletedAt
+        deletedAt = deletedAt,
+        reminderTime = reminderTime
     )
 }
 
@@ -32,6 +33,7 @@ fun Note.toEntity(): NoteEntity {
         isPinned = isPinned,
         isLocked = isLocked,
         isDeleted = isDeleted,
-        deletedAt = deletedAt
+        deletedAt = deletedAt,
+        reminderTime = reminderTime
     )
 }

@@ -8,19 +8,37 @@ import androidx.lifecycle.SavedStateHandle;
 import androidx.lifecycle.ViewModel;
 import com.notes.app.di.AppModule_ProvideNoteDatabaseFactory;
 import com.notes.app.di.AppModule_ProvideNoteRepositoryFactory;
+import com.notes.app.di.AppModule_ProvideNotificationHelperFactory;
+import com.notes.app.di.AppModule_ProvideReminderRepositoryFactory;
+import com.notes.app.di.AppModule_ProvideReminderSchedulerFactory;
+import com.notes.app.di.AppModule_ProvideSettingsRepositoryFactory;
+import com.notes.app.di.AppModule_ProvideThemePreferencesFactory;
 import com.notes.data.local.NoteDatabase;
+import com.notes.data.notification.NotificationHelper;
+import com.notes.data.notification.ReminderScheduler;
+import com.notes.data.preferences.ThemePreferences;
 import com.notes.domain.repository.NoteRepository;
+import com.notes.domain.repository.ReminderRepository;
+import com.notes.domain.repository.SettingsRepository;
 import com.notes.domain.usecase.AddNoteImageUseCase;
 import com.notes.domain.usecase.AddNoteUseCase;
+import com.notes.domain.usecase.CancelReminderUseCase;
+import com.notes.domain.usecase.DeleteChecklistItemUseCase;
 import com.notes.domain.usecase.DeleteNoteImageUseCase;
 import com.notes.domain.usecase.DeleteNoteUseCase;
+import com.notes.domain.usecase.GetChecklistItemsUseCase;
 import com.notes.domain.usecase.GetNoteByIdUseCase;
 import com.notes.domain.usecase.GetNoteImagesUseCase;
 import com.notes.domain.usecase.GetNotesUseCase;
+import com.notes.domain.usecase.GetThemeModeUseCase;
 import com.notes.domain.usecase.MoveToTrashUseCase;
 import com.notes.domain.usecase.NoteUseCases;
 import com.notes.domain.usecase.PermanentDeleteUseCase;
 import com.notes.domain.usecase.RestoreFromTrashUseCase;
+import com.notes.domain.usecase.SaveChecklistItemUseCase;
+import com.notes.domain.usecase.SetReminderUseCase;
+import com.notes.domain.usecase.SetThemeModeUseCase;
+import com.notes.domain.usecase.ToggleChecklistItemUseCase;
 import com.notes.domain.usecase.ToggleFavoriteUseCase;
 import com.notes.domain.usecase.ToggleLockUseCase;
 import com.notes.domain.usecase.TogglePinUseCase;
@@ -32,6 +50,10 @@ import com.notes.presentation.notelist.NoteListViewModel;
 import com.notes.presentation.notelist.NoteListViewModel_HiltModules;
 import com.notes.presentation.notelist.NoteListViewModel_HiltModules_BindsModule_Binds_LazyMapKey;
 import com.notes.presentation.notelist.NoteListViewModel_HiltModules_KeyModule_Provide_LazyMapKey;
+import com.notes.presentation.settings.SettingsViewModel;
+import com.notes.presentation.settings.SettingsViewModel_HiltModules;
+import com.notes.presentation.settings.SettingsViewModel_HiltModules_BindsModule_Binds_LazyMapKey;
+import com.notes.presentation.settings.SettingsViewModel_HiltModules_KeyModule_Provide_LazyMapKey;
 import com.notes.presentation.trash.TrashViewModel;
 import com.notes.presentation.trash.TrashViewModel_HiltModules;
 import com.notes.presentation.trash.TrashViewModel_HiltModules_BindsModule_Binds_LazyMapKey;
@@ -385,8 +407,13 @@ public final class DaggerNotesApp_HiltComponents_SingletonC {
 
     }
 
+    private GetThemeModeUseCase getThemeModeUseCase() {
+      return new GetThemeModeUseCase(singletonCImpl.provideSettingsRepositoryProvider.get());
+    }
+
     @Override
     public void injectMainActivity(MainActivity mainActivity) {
+      injectMainActivity2(mainActivity);
     }
 
     @Override
@@ -396,7 +423,7 @@ public final class DaggerNotesApp_HiltComponents_SingletonC {
 
     @Override
     public Map<Class<?>, Boolean> getViewModelKeys() {
-      return LazyClassKeyMap.<Boolean>of(MapBuilder.<String, Boolean>newMapBuilder(3).put(AddEditNoteViewModel_HiltModules_KeyModule_Provide_LazyMapKey.lazyClassKeyName, AddEditNoteViewModel_HiltModules.KeyModule.provide()).put(NoteListViewModel_HiltModules_KeyModule_Provide_LazyMapKey.lazyClassKeyName, NoteListViewModel_HiltModules.KeyModule.provide()).put(TrashViewModel_HiltModules_KeyModule_Provide_LazyMapKey.lazyClassKeyName, TrashViewModel_HiltModules.KeyModule.provide()).build());
+      return LazyClassKeyMap.<Boolean>of(MapBuilder.<String, Boolean>newMapBuilder(4).put(AddEditNoteViewModel_HiltModules_KeyModule_Provide_LazyMapKey.lazyClassKeyName, AddEditNoteViewModel_HiltModules.KeyModule.provide()).put(NoteListViewModel_HiltModules_KeyModule_Provide_LazyMapKey.lazyClassKeyName, NoteListViewModel_HiltModules.KeyModule.provide()).put(SettingsViewModel_HiltModules_KeyModule_Provide_LazyMapKey.lazyClassKeyName, SettingsViewModel_HiltModules.KeyModule.provide()).put(TrashViewModel_HiltModules_KeyModule_Provide_LazyMapKey.lazyClassKeyName, TrashViewModel_HiltModules.KeyModule.provide()).build());
     }
 
     @Override
@@ -413,6 +440,11 @@ public final class DaggerNotesApp_HiltComponents_SingletonC {
     public ViewComponentBuilder viewComponentBuilder() {
       return new ViewCBuilder(singletonCImpl, activityRetainedCImpl, activityCImpl);
     }
+
+    private MainActivity injectMainActivity2(MainActivity instance) {
+      MainActivity_MembersInjector.injectGetThemeModeUseCase(instance, getThemeModeUseCase());
+      return instance;
+    }
   }
 
   private static final class ViewModelCImpl extends NotesApp_HiltComponents.ViewModelC {
@@ -427,6 +459,8 @@ public final class DaggerNotesApp_HiltComponents_SingletonC {
     private Provider<AddEditNoteViewModel> addEditNoteViewModelProvider;
 
     private Provider<NoteListViewModel> noteListViewModelProvider;
+
+    private Provider<SettingsViewModel> settingsViewModelProvider;
 
     private Provider<TrashViewModel> trashViewModelProvider;
 
@@ -492,8 +526,40 @@ public final class DaggerNotesApp_HiltComponents_SingletonC {
       return new GetNoteImagesUseCase(singletonCImpl.provideNoteRepositoryProvider.get());
     }
 
+    private GetChecklistItemsUseCase getChecklistItemsUseCase() {
+      return new GetChecklistItemsUseCase(singletonCImpl.provideNoteRepositoryProvider.get());
+    }
+
+    private SaveChecklistItemUseCase saveChecklistItemUseCase() {
+      return new SaveChecklistItemUseCase(singletonCImpl.provideNoteRepositoryProvider.get());
+    }
+
+    private DeleteChecklistItemUseCase deleteChecklistItemUseCase() {
+      return new DeleteChecklistItemUseCase(singletonCImpl.provideNoteRepositoryProvider.get());
+    }
+
+    private ToggleChecklistItemUseCase toggleChecklistItemUseCase() {
+      return new ToggleChecklistItemUseCase(singletonCImpl.provideNoteRepositoryProvider.get());
+    }
+
+    private SetReminderUseCase setReminderUseCase() {
+      return new SetReminderUseCase(singletonCImpl.provideReminderRepositoryProvider.get());
+    }
+
+    private CancelReminderUseCase cancelReminderUseCase() {
+      return new CancelReminderUseCase(singletonCImpl.provideReminderRepositoryProvider.get());
+    }
+
     private NoteUseCases noteUseCases() {
-      return new NoteUseCases(getNotesUseCase(), getNoteByIdUseCase(), addNoteUseCase(), deleteNoteUseCase(), toggleFavoriteUseCase(), togglePinUseCase(), toggleLockUseCase(), moveToTrashUseCase(), restoreFromTrashUseCase(), permanentDeleteUseCase(), addNoteImageUseCase(), deleteNoteImageUseCase(), getNoteImagesUseCase());
+      return new NoteUseCases(getNotesUseCase(), getNoteByIdUseCase(), addNoteUseCase(), deleteNoteUseCase(), toggleFavoriteUseCase(), togglePinUseCase(), toggleLockUseCase(), moveToTrashUseCase(), restoreFromTrashUseCase(), permanentDeleteUseCase(), addNoteImageUseCase(), deleteNoteImageUseCase(), getNoteImagesUseCase(), getChecklistItemsUseCase(), saveChecklistItemUseCase(), deleteChecklistItemUseCase(), toggleChecklistItemUseCase(), setReminderUseCase(), cancelReminderUseCase());
+    }
+
+    private GetThemeModeUseCase getThemeModeUseCase() {
+      return new GetThemeModeUseCase(singletonCImpl.provideSettingsRepositoryProvider.get());
+    }
+
+    private SetThemeModeUseCase setThemeModeUseCase() {
+      return new SetThemeModeUseCase(singletonCImpl.provideSettingsRepositoryProvider.get());
     }
 
     @SuppressWarnings("unchecked")
@@ -501,12 +567,13 @@ public final class DaggerNotesApp_HiltComponents_SingletonC {
         final ViewModelLifecycle viewModelLifecycleParam) {
       this.addEditNoteViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 0);
       this.noteListViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 1);
-      this.trashViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 2);
+      this.settingsViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 2);
+      this.trashViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 3);
     }
 
     @Override
     public Map<Class<?>, javax.inject.Provider<ViewModel>> getHiltViewModelMap() {
-      return LazyClassKeyMap.<javax.inject.Provider<ViewModel>>of(MapBuilder.<String, javax.inject.Provider<ViewModel>>newMapBuilder(3).put(AddEditNoteViewModel_HiltModules_BindsModule_Binds_LazyMapKey.lazyClassKeyName, ((Provider) addEditNoteViewModelProvider)).put(NoteListViewModel_HiltModules_BindsModule_Binds_LazyMapKey.lazyClassKeyName, ((Provider) noteListViewModelProvider)).put(TrashViewModel_HiltModules_BindsModule_Binds_LazyMapKey.lazyClassKeyName, ((Provider) trashViewModelProvider)).build());
+      return LazyClassKeyMap.<javax.inject.Provider<ViewModel>>of(MapBuilder.<String, javax.inject.Provider<ViewModel>>newMapBuilder(4).put(AddEditNoteViewModel_HiltModules_BindsModule_Binds_LazyMapKey.lazyClassKeyName, ((Provider) addEditNoteViewModelProvider)).put(NoteListViewModel_HiltModules_BindsModule_Binds_LazyMapKey.lazyClassKeyName, ((Provider) noteListViewModelProvider)).put(SettingsViewModel_HiltModules_BindsModule_Binds_LazyMapKey.lazyClassKeyName, ((Provider) settingsViewModelProvider)).put(TrashViewModel_HiltModules_BindsModule_Binds_LazyMapKey.lazyClassKeyName, ((Provider) trashViewModelProvider)).build());
     }
 
     @Override
@@ -541,7 +608,10 @@ public final class DaggerNotesApp_HiltComponents_SingletonC {
           case 1: // com.notes.presentation.notelist.NoteListViewModel 
           return (T) new NoteListViewModel(viewModelCImpl.noteUseCases());
 
-          case 2: // com.notes.presentation.trash.TrashViewModel 
+          case 2: // com.notes.presentation.settings.SettingsViewModel 
+          return (T) new SettingsViewModel(viewModelCImpl.getThemeModeUseCase(), viewModelCImpl.setThemeModeUseCase());
+
+          case 3: // com.notes.presentation.trash.TrashViewModel 
           return (T) new TrashViewModel(viewModelCImpl.noteUseCases());
 
           default: throw new AssertionError(id);
@@ -624,9 +694,19 @@ public final class DaggerNotesApp_HiltComponents_SingletonC {
 
     private final SingletonCImpl singletonCImpl = this;
 
+    private Provider<NotificationHelper> provideNotificationHelperProvider;
+
+    private Provider<ThemePreferences> provideThemePreferencesProvider;
+
+    private Provider<SettingsRepository> provideSettingsRepositoryProvider;
+
     private Provider<NoteDatabase> provideNoteDatabaseProvider;
 
     private Provider<NoteRepository> provideNoteRepositoryProvider;
+
+    private Provider<ReminderScheduler> provideReminderSchedulerProvider;
+
+    private Provider<ReminderRepository> provideReminderRepositoryProvider;
 
     private SingletonCImpl(ApplicationContextModule applicationContextModuleParam) {
       this.applicationContextModule = applicationContextModuleParam;
@@ -636,12 +716,18 @@ public final class DaggerNotesApp_HiltComponents_SingletonC {
 
     @SuppressWarnings("unchecked")
     private void initialize(final ApplicationContextModule applicationContextModuleParam) {
-      this.provideNoteDatabaseProvider = DoubleCheck.provider(new SwitchingProvider<NoteDatabase>(singletonCImpl, 1));
-      this.provideNoteRepositoryProvider = DoubleCheck.provider(new SwitchingProvider<NoteRepository>(singletonCImpl, 0));
+      this.provideNotificationHelperProvider = DoubleCheck.provider(new SwitchingProvider<NotificationHelper>(singletonCImpl, 0));
+      this.provideThemePreferencesProvider = DoubleCheck.provider(new SwitchingProvider<ThemePreferences>(singletonCImpl, 2));
+      this.provideSettingsRepositoryProvider = DoubleCheck.provider(new SwitchingProvider<SettingsRepository>(singletonCImpl, 1));
+      this.provideNoteDatabaseProvider = DoubleCheck.provider(new SwitchingProvider<NoteDatabase>(singletonCImpl, 4));
+      this.provideNoteRepositoryProvider = DoubleCheck.provider(new SwitchingProvider<NoteRepository>(singletonCImpl, 3));
+      this.provideReminderSchedulerProvider = DoubleCheck.provider(new SwitchingProvider<ReminderScheduler>(singletonCImpl, 6));
+      this.provideReminderRepositoryProvider = DoubleCheck.provider(new SwitchingProvider<ReminderRepository>(singletonCImpl, 5));
     }
 
     @Override
     public void injectNotesApp(NotesApp notesApp) {
+      injectNotesApp2(notesApp);
     }
 
     @Override
@@ -659,6 +745,11 @@ public final class DaggerNotesApp_HiltComponents_SingletonC {
       return new ServiceCBuilder(singletonCImpl);
     }
 
+    private NotesApp injectNotesApp2(NotesApp instance) {
+      NotesApp_MembersInjector.injectNotificationHelper(instance, provideNotificationHelperProvider.get());
+      return instance;
+    }
+
     private static final class SwitchingProvider<T> implements Provider<T> {
       private final SingletonCImpl singletonCImpl;
 
@@ -673,11 +764,26 @@ public final class DaggerNotesApp_HiltComponents_SingletonC {
       @Override
       public T get() {
         switch (id) {
-          case 0: // com.notes.domain.repository.NoteRepository 
+          case 0: // com.notes.data.notification.NotificationHelper 
+          return (T) AppModule_ProvideNotificationHelperFactory.provideNotificationHelper(ApplicationContextModule_ProvideApplicationFactory.provideApplication(singletonCImpl.applicationContextModule));
+
+          case 1: // com.notes.domain.repository.SettingsRepository 
+          return (T) AppModule_ProvideSettingsRepositoryFactory.provideSettingsRepository(singletonCImpl.provideThemePreferencesProvider.get());
+
+          case 2: // com.notes.data.preferences.ThemePreferences 
+          return (T) AppModule_ProvideThemePreferencesFactory.provideThemePreferences(ApplicationContextModule_ProvideApplicationFactory.provideApplication(singletonCImpl.applicationContextModule));
+
+          case 3: // com.notes.domain.repository.NoteRepository 
           return (T) AppModule_ProvideNoteRepositoryFactory.provideNoteRepository(singletonCImpl.provideNoteDatabaseProvider.get());
 
-          case 1: // com.notes.data.local.NoteDatabase 
+          case 4: // com.notes.data.local.NoteDatabase 
           return (T) AppModule_ProvideNoteDatabaseFactory.provideNoteDatabase(ApplicationContextModule_ProvideApplicationFactory.provideApplication(singletonCImpl.applicationContextModule));
+
+          case 5: // com.notes.domain.repository.ReminderRepository 
+          return (T) AppModule_ProvideReminderRepositoryFactory.provideReminderRepository(singletonCImpl.provideReminderSchedulerProvider.get());
+
+          case 6: // com.notes.data.notification.ReminderScheduler 
+          return (T) AppModule_ProvideReminderSchedulerFactory.provideReminderScheduler(ApplicationContextModule_ProvideApplicationFactory.provideApplication(singletonCImpl.applicationContextModule));
 
           default: throw new AssertionError(id);
         }

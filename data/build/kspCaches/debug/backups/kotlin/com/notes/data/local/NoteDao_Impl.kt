@@ -34,7 +34,7 @@ public class NoteDao_Impl(
     this.__db = __db
     this.__insertAdapterOfNoteEntity = object : EntityInsertAdapter<NoteEntity>() {
       protected override fun createQuery(): String =
-          "INSERT OR REPLACE INTO `notes` (`id`,`title`,`content`,`timestamp`,`color`,`category`,`is_favorite`,`is_pinned`,`is_locked`,`is_deleted`,`deleted_at`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?)"
+          "INSERT OR REPLACE INTO `notes` (`id`,`title`,`content`,`timestamp`,`color`,`category`,`is_favorite`,`is_pinned`,`is_locked`,`is_deleted`,`deleted_at`,`reminder_time`) VALUES (nullif(?, 0),?,?,?,?,?,?,?,?,?,?,?)"
 
       protected override fun bind(statement: SQLiteStatement, entity: NoteEntity) {
         statement.bindLong(1, entity.id)
@@ -56,6 +56,12 @@ public class NoteDao_Impl(
           statement.bindNull(11)
         } else {
           statement.bindLong(11, _tmpDeletedAt)
+        }
+        val _tmpReminderTime: Long? = entity.reminderTime
+        if (_tmpReminderTime == null) {
+          statement.bindNull(12)
+        } else {
+          statement.bindLong(12, _tmpReminderTime)
         }
       }
     }
@@ -94,6 +100,7 @@ public class NoteDao_Impl(
         val _cursorIndexOfIsLocked: Int = getColumnIndexOrThrow(_stmt, "is_locked")
         val _cursorIndexOfIsDeleted: Int = getColumnIndexOrThrow(_stmt, "is_deleted")
         val _cursorIndexOfDeletedAt: Int = getColumnIndexOrThrow(_stmt, "deleted_at")
+        val _cursorIndexOfReminderTime: Int = getColumnIndexOrThrow(_stmt, "reminder_time")
         val _result: MutableList<NoteEntity> = mutableListOf()
         while (_stmt.step()) {
           val _item: NoteEntity
@@ -131,8 +138,14 @@ public class NoteDao_Impl(
           } else {
             _tmpDeletedAt = _stmt.getLong(_cursorIndexOfDeletedAt)
           }
+          val _tmpReminderTime: Long?
+          if (_stmt.isNull(_cursorIndexOfReminderTime)) {
+            _tmpReminderTime = null
+          } else {
+            _tmpReminderTime = _stmt.getLong(_cursorIndexOfReminderTime)
+          }
           _item =
-              NoteEntity(_tmpId,_tmpTitle,_tmpContent,_tmpTimestamp,_tmpColor,_tmpCategory,_tmpIsFavorite,_tmpIsPinned,_tmpIsLocked,_tmpIsDeleted,_tmpDeletedAt)
+              NoteEntity(_tmpId,_tmpTitle,_tmpContent,_tmpTimestamp,_tmpColor,_tmpCategory,_tmpIsFavorite,_tmpIsPinned,_tmpIsLocked,_tmpIsDeleted,_tmpDeletedAt,_tmpReminderTime)
           _result.add(_item)
         }
         _result
@@ -158,6 +171,7 @@ public class NoteDao_Impl(
         val _cursorIndexOfIsLocked: Int = getColumnIndexOrThrow(_stmt, "is_locked")
         val _cursorIndexOfIsDeleted: Int = getColumnIndexOrThrow(_stmt, "is_deleted")
         val _cursorIndexOfDeletedAt: Int = getColumnIndexOrThrow(_stmt, "deleted_at")
+        val _cursorIndexOfReminderTime: Int = getColumnIndexOrThrow(_stmt, "reminder_time")
         val _result: MutableList<NoteEntity> = mutableListOf()
         while (_stmt.step()) {
           val _item: NoteEntity
@@ -195,8 +209,14 @@ public class NoteDao_Impl(
           } else {
             _tmpDeletedAt = _stmt.getLong(_cursorIndexOfDeletedAt)
           }
+          val _tmpReminderTime: Long?
+          if (_stmt.isNull(_cursorIndexOfReminderTime)) {
+            _tmpReminderTime = null
+          } else {
+            _tmpReminderTime = _stmt.getLong(_cursorIndexOfReminderTime)
+          }
           _item =
-              NoteEntity(_tmpId,_tmpTitle,_tmpContent,_tmpTimestamp,_tmpColor,_tmpCategory,_tmpIsFavorite,_tmpIsPinned,_tmpIsLocked,_tmpIsDeleted,_tmpDeletedAt)
+              NoteEntity(_tmpId,_tmpTitle,_tmpContent,_tmpTimestamp,_tmpColor,_tmpCategory,_tmpIsFavorite,_tmpIsPinned,_tmpIsLocked,_tmpIsDeleted,_tmpDeletedAt,_tmpReminderTime)
           _result.add(_item)
         }
         _result
@@ -224,6 +244,7 @@ public class NoteDao_Impl(
         val _cursorIndexOfIsLocked: Int = getColumnIndexOrThrow(_stmt, "is_locked")
         val _cursorIndexOfIsDeleted: Int = getColumnIndexOrThrow(_stmt, "is_deleted")
         val _cursorIndexOfDeletedAt: Int = getColumnIndexOrThrow(_stmt, "deleted_at")
+        val _cursorIndexOfReminderTime: Int = getColumnIndexOrThrow(_stmt, "reminder_time")
         val _result: NoteEntity?
         if (_stmt.step()) {
           val _tmpId: Long
@@ -260,8 +281,14 @@ public class NoteDao_Impl(
           } else {
             _tmpDeletedAt = _stmt.getLong(_cursorIndexOfDeletedAt)
           }
+          val _tmpReminderTime: Long?
+          if (_stmt.isNull(_cursorIndexOfReminderTime)) {
+            _tmpReminderTime = null
+          } else {
+            _tmpReminderTime = _stmt.getLong(_cursorIndexOfReminderTime)
+          }
           _result =
-              NoteEntity(_tmpId,_tmpTitle,_tmpContent,_tmpTimestamp,_tmpColor,_tmpCategory,_tmpIsFavorite,_tmpIsPinned,_tmpIsLocked,_tmpIsDeleted,_tmpDeletedAt)
+              NoteEntity(_tmpId,_tmpTitle,_tmpContent,_tmpTimestamp,_tmpColor,_tmpCategory,_tmpIsFavorite,_tmpIsPinned,_tmpIsLocked,_tmpIsDeleted,_tmpDeletedAt,_tmpReminderTime)
         } else {
           _result = null
         }

@@ -15,5 +15,11 @@ data class NoteUseCases @Inject constructor(
     val permanentDelete: PermanentDeleteUseCase,
     val addNoteImage: AddNoteImageUseCase,
     val deleteNoteImage: DeleteNoteImageUseCase,
-    val getNoteImages: GetNoteImagesUseCase
+    val getNoteImages: GetNoteImagesUseCase,
+    val getChecklistItems: GetChecklistItemsUseCase,
+    val saveChecklistItem: SaveChecklistItemUseCase,
+    val deleteChecklistItem: DeleteChecklistItemUseCase,
+    val toggleChecklistItem: ToggleChecklistItemUseCase,
+    val setReminder: SetReminderUseCase,
+    val cancelReminder: CancelReminderUseCase
 )

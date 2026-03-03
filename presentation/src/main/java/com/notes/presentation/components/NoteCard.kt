@@ -15,9 +15,11 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckBox
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.PushPin
@@ -51,7 +53,9 @@ fun NoteCard(
     onNoteClick: () -> Unit,
     onFavoriteClick: () -> Unit,
     onPinClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    checklistTotal: Int = 0,
+    checklistChecked: Int = 0
 ) {
     val dismissState = rememberSwipeToDismissBoxState()
 
@@ -194,21 +198,72 @@ fun NoteCard(
 
                 Spacer(modifier = Modifier.height(8.dp))
 
-                // Bottom row: category chip + timestamp
+                // Bottom row: category chip + badges + timestamp
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(
-                        text = note.category.displayName,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = Color(note.category.colorHex),
-                        modifier = Modifier
-                            .clip(RoundedCornerShape(4.dp))
-                            .background(Color(note.category.colorHex).copy(alpha = 0.15f))
-                            .padding(horizontal = 6.dp, vertical = 2.dp)
-                    )
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = note.category.displayName,
+                            style = MaterialTheme.typography.labelSmall,
+                            color = Color(note.category.colorHex),
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(4.dp))
+                                .background(Color(note.category.colorHex).copy(alpha = 0.15f))
+                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                        )
+                        // Checklist progress badge
+                        if (checklistTotal > 0) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(4.dp))
+                                    .background(Color.Black.copy(alpha = 0.08f))
+                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.CheckBox,
+                                    contentDescription = "Checklist",
+                                    modifier = Modifier.size(12.dp),
+                                    tint = Color.Black.copy(alpha = 0.5f)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(
+                                    text = "$checklistChecked/$checklistTotal",
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = Color.Black.copy(alpha = 0.5f)
+                                )
+                            }
+                        }
+                        // Reminder badge
+                        if (note.reminderTime != null) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(4.dp))
+                                    .background(Color(0xFFFFF3E0))
+                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Notifications,
+                                    contentDescription = "Reminder set",
+                                    modifier = Modifier.size(12.dp),
+                                    tint = Color(0xFFE65100)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(
+                                    text = formatTimestamp(note.reminderTime!!),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = Color(0xFFE65100)
+                                )
+                            }
+                        }
+                    }
                     Text(
                         text = formatTimestamp(note.timestamp),
                         style = MaterialTheme.typography.labelSmall,

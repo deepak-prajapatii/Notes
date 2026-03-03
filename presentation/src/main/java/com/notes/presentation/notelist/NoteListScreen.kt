@@ -55,6 +55,10 @@ import com.notes.presentation.components.FilterSection
 import com.notes.presentation.components.NoteCard
 import com.notes.presentation.components.NoteSearchBar
 import com.notes.presentation.components.OrderSection
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.ui.platform.LocalContext
+import androidx.fragment.app.FragmentActivity
+import com.notes.presentation.components.BiometricHelper
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -63,6 +67,7 @@ fun NoteListScreen(
     onNavigateToAddNote: () -> Unit,
     onNavigateToEditNote: (Long, Int) -> Unit,
     onNavigateToTrash: () -> Unit,
+    onNavigateToSettings: () -> Unit = {},
     viewModel: NoteListViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -109,6 +114,12 @@ fun NoteListScreen(
                         Icon(
                             imageVector = Icons.Default.DeleteSweep,
                             contentDescription = "Trash"
+                        )
+                    }
+                    IconButton(onClick = onNavigateToSettings) {
+                        Icon(
+                            imageVector = Icons.Default.Settings,
+                            contentDescription = "Settings"
                         )
                     }
                 },
@@ -254,6 +265,7 @@ private fun NoteCardItem(
     modifier: Modifier = Modifier
 ) {
     val scope = rememberCoroutineScope()
+    val context = LocalContext.current
 
     NoteCard(
         note = note,
@@ -271,7 +283,28 @@ private fun NoteCardItem(
             }
         },
         onNoteClick = {
-            onNavigateToEditNote(note.id, note.color)
+            if (note.isLocked) {
+                val activity = context as? FragmentActivity
+                if (activity != null && BiometricHelper.canAuthenticate(activity)) {
+                    BiometricHelper.authenticate(
+                        activity = activity,
+                        onSuccess = { onNavigateToEditNote(note.id, note.color) },
+                        onError = { errorMsg ->
+                            scope.launch {
+                                snackbarHostState.showSnackbar(
+                                    message = "Authentication failed: $errorMsg",
+                                    duration = SnackbarDuration.Short
+                                )
+                            }
+                        }
+                    )
+                } else {
+                    // Device doesn't support biometric — allow access
+                    onNavigateToEditNote(note.id, note.color)
+                }
+            } else {
+                onNavigateToEditNote(note.id, note.color)
+            }
         },
         onFavoriteClick = {
             viewModel.onEvent(NoteListEvent.ToggleFavorite(note))

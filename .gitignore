@@ -8,8 +8,13 @@
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 .DS_Store
-/build
+**/build/
 /captures
 .externalNativeBuild
 .cxx
 local.properties
+
+# Benchmark outputs (reports, traces, profiling data)
+**/outputs/androidTest-results/
+**/outputs/connected_android_test_additional_output/
+*.perfetto-trace

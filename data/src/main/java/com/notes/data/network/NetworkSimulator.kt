@@ -1,0 +1,46 @@
+package com.notes.data.network
+
+import com.notes.domain.model.NetworkException
+import kotlinx.coroutines.delay
+import javax.inject.Inject
+import javax.inject.Singleton
+import kotlin.random.Random
+
+@Singleton
+class NetworkSimulator @Inject constructor() {
+
+    var minDelayMs: Long = 500L
+    var maxDelayMs: Long = 1500L
+    var errorRate: Float = 0.05f
+
+    suspend fun <T> simulateNetworkCall(block: suspend () -> T): T {
+        val delayMs = Random.nextLong(minDelayMs, maxDelayMs + 1)
+        delay(delayMs)
+
+        if (Random.nextFloat() < errorRate) {
+            throw randomNetworkError()
+        }
+
+        return block()
+    }
+
+    suspend fun simulateNetworkDelay() {
+        val delayMs = Random.nextLong(minDelayMs, maxDelayMs + 1)
+        delay(delayMs)
+
+        if (Random.nextFloat() < errorRate) {
+            throw randomNetworkError()
+        }
+    }
+
+    private fun randomNetworkError(): NetworkException {
+        return when (Random.nextInt(6)) {
+            0 -> NetworkException.TimeoutException()
+            1 -> NetworkException.ServerException()
+            2 -> NetworkException.NoInternetException()
+            3 -> NetworkException.UnauthorizedException()
+            4 -> NetworkException.NotFoundException()
+            else -> NetworkException.UnknownException()
+        }
+    }
+}

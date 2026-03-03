@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.notes.app-mergeDebugResources-63:/values-hdpi-v4/values-hdpi-v4.xml",
+            "outputFile": "com.notes.app-mergeDebugResources-70:/values-hdpi-v4/values-hdpi-v4.xml",
             "map": [
                 {
-                    "source": "/Users/deepak/.gradle/caches/8.12/transforms/2052eea2c947cee2a77abc9dac542e7f/transformed/appcompat-1.6.1/res/values-hdpi-v4/values-hdpi-v4.xml",
+                    "source": "/Users/deepak/.gradle/caches/8.12/transforms/5504dccdafae186bc17706de1048ed01/transformed/appcompat-1.6.1/res/values-hdpi-v4/values-hdpi-v4.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

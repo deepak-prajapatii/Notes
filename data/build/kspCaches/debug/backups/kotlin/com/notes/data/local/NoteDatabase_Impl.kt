@@ -41,20 +41,30 @@ public class NoteDatabase_Impl : NoteDatabase() {
   public override val noteImageDao: NoteImageDao
     get() = _noteImageDao.value
 
+  private val _checklistItemDao: Lazy<ChecklistItemDao> = lazy {
+    ChecklistItemDao_Impl(this)
+  }
+
+  public override val checklistItemDao: ChecklistItemDao
+    get() = _checklistItemDao.value
+
   protected override fun createOpenDelegate(): RoomOpenDelegate {
-    val _openDelegate: RoomOpenDelegate = object : RoomOpenDelegate(2,
-        "ecac7e64fd686eca01cd784f173ba935", "dd5dc77a97b82745e97bd747b6ca65bb") {
+    val _openDelegate: RoomOpenDelegate = object : RoomOpenDelegate(3,
+        "e9eb98794241ed810f31c521c8646a73", "8d50d728d25e77498e561ca1eebe4171") {
       public override fun createAllTables(connection: SQLiteConnection) {
-        connection.execSQL("CREATE TABLE IF NOT EXISTS `notes` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, `content` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `color` INTEGER NOT NULL, `category` TEXT NOT NULL, `is_favorite` INTEGER NOT NULL, `is_pinned` INTEGER NOT NULL, `is_locked` INTEGER NOT NULL, `is_deleted` INTEGER NOT NULL, `deleted_at` INTEGER)")
+        connection.execSQL("CREATE TABLE IF NOT EXISTS `notes` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, `content` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `color` INTEGER NOT NULL, `category` TEXT NOT NULL, `is_favorite` INTEGER NOT NULL, `is_pinned` INTEGER NOT NULL, `is_locked` INTEGER NOT NULL, `is_deleted` INTEGER NOT NULL, `deleted_at` INTEGER, `reminder_time` INTEGER)")
         connection.execSQL("CREATE TABLE IF NOT EXISTS `note_images` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `note_id` INTEGER NOT NULL, `image_path` TEXT NOT NULL, `position` INTEGER NOT NULL, FOREIGN KEY(`note_id`) REFERENCES `notes`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )")
         connection.execSQL("CREATE INDEX IF NOT EXISTS `index_note_images_note_id` ON `note_images` (`note_id`)")
+        connection.execSQL("CREATE TABLE IF NOT EXISTS `checklist_items` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `note_id` INTEGER NOT NULL, `text` TEXT NOT NULL, `is_checked` INTEGER NOT NULL, `position` INTEGER NOT NULL, FOREIGN KEY(`note_id`) REFERENCES `notes`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )")
+        connection.execSQL("CREATE INDEX IF NOT EXISTS `index_checklist_items_note_id` ON `checklist_items` (`note_id`)")
         connection.execSQL("CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)")
-        connection.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'ecac7e64fd686eca01cd784f173ba935')")
+        connection.execSQL("INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'e9eb98794241ed810f31c521c8646a73')")
       }
 
       public override fun dropAllTables(connection: SQLiteConnection) {
         connection.execSQL("DROP TABLE IF EXISTS `notes`")
         connection.execSQL("DROP TABLE IF EXISTS `note_images`")
+        connection.execSQL("DROP TABLE IF EXISTS `checklist_items`")
       }
 
       public override fun onCreate(connection: SQLiteConnection) {
@@ -97,6 +107,8 @@ public class NoteDatabase_Impl : NoteDatabase() {
             TableInfo.CREATED_FROM_ENTITY))
         _columnsNotes.put("deleted_at", TableInfo.Column("deleted_at", "INTEGER", false, 0, null,
             TableInfo.CREATED_FROM_ENTITY))
+        _columnsNotes.put("reminder_time", TableInfo.Column("reminder_time", "INTEGER", false, 0,
+            null, TableInfo.CREATED_FROM_ENTITY))
         val _foreignKeysNotes: MutableSet<TableInfo.ForeignKey> = mutableSetOf()
         val _indicesNotes: MutableSet<TableInfo.Index> = mutableSetOf()
         val _infoNotes: TableInfo = TableInfo("notes", _columnsNotes, _foreignKeysNotes,
@@ -138,6 +150,35 @@ public class NoteDatabase_Impl : NoteDatabase() {
               | Found:
               |""".trimMargin() + _existingNoteImages)
         }
+        val _columnsChecklistItems: MutableMap<String, TableInfo.Column> = mutableMapOf()
+        _columnsChecklistItems.put("id", TableInfo.Column("id", "INTEGER", true, 1, null,
+            TableInfo.CREATED_FROM_ENTITY))
+        _columnsChecklistItems.put("note_id", TableInfo.Column("note_id", "INTEGER", true, 0, null,
+            TableInfo.CREATED_FROM_ENTITY))
+        _columnsChecklistItems.put("text", TableInfo.Column("text", "TEXT", true, 0, null,
+            TableInfo.CREATED_FROM_ENTITY))
+        _columnsChecklistItems.put("is_checked", TableInfo.Column("is_checked", "INTEGER", true, 0,
+            null, TableInfo.CREATED_FROM_ENTITY))
+        _columnsChecklistItems.put("position", TableInfo.Column("position", "INTEGER", true, 0,
+            null, TableInfo.CREATED_FROM_ENTITY))
+        val _foreignKeysChecklistItems: MutableSet<TableInfo.ForeignKey> = mutableSetOf()
+        _foreignKeysChecklistItems.add(TableInfo.ForeignKey("notes", "CASCADE", "NO ACTION",
+            listOf("note_id"), listOf("id")))
+        val _indicesChecklistItems: MutableSet<TableInfo.Index> = mutableSetOf()
+        _indicesChecklistItems.add(TableInfo.Index("index_checklist_items_note_id", false,
+            listOf("note_id"), listOf("ASC")))
+        val _infoChecklistItems: TableInfo = TableInfo("checklist_items", _columnsChecklistItems,
+            _foreignKeysChecklistItems, _indicesChecklistItems)
+        val _existingChecklistItems: TableInfo = read(connection, "checklist_items")
+        if (!_infoChecklistItems.equals(_existingChecklistItems)) {
+          return RoomOpenDelegate.ValidationResult(false, """
+              |checklist_items(com.notes.data.local.ChecklistItemEntity).
+              | Expected:
+              |""".trimMargin() + _infoChecklistItems + """
+              |
+              | Found:
+              |""".trimMargin() + _existingChecklistItems)
+        }
         return RoomOpenDelegate.ValidationResult(true, null)
       }
     }
@@ -147,17 +188,19 @@ public class NoteDatabase_Impl : NoteDatabase() {
   protected override fun createInvalidationTracker(): InvalidationTracker {
     val _shadowTablesMap: MutableMap<String, String> = mutableMapOf()
     val _viewTables: MutableMap<String, Set<String>> = mutableMapOf()
-    return InvalidationTracker(this, _shadowTablesMap, _viewTables, "notes", "note_images")
+    return InvalidationTracker(this, _shadowTablesMap, _viewTables, "notes", "note_images",
+        "checklist_items")
   }
 
   public override fun clearAllTables() {
-    super.performClear(true, "notes", "note_images")
+    super.performClear(true, "notes", "note_images", "checklist_items")
   }
 
   protected override fun getRequiredTypeConverterClasses(): Map<KClass<*>, List<KClass<*>>> {
     val _typeConvertersMap: MutableMap<KClass<*>, List<KClass<*>>> = mutableMapOf()
     _typeConvertersMap.put(NoteDao::class, NoteDao_Impl.getRequiredConverters())
     _typeConvertersMap.put(NoteImageDao::class, NoteImageDao_Impl.getRequiredConverters())
+    _typeConvertersMap.put(ChecklistItemDao::class, ChecklistItemDao_Impl.getRequiredConverters())
     return _typeConvertersMap
   }
 

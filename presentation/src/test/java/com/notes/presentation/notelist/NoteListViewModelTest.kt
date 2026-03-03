@@ -6,7 +6,9 @@ import com.notes.domain.model.Note
 import com.notes.domain.usecase.AddNoteUseCase
 import com.notes.domain.usecase.DeleteNoteUseCase
 import com.notes.domain.usecase.GetNotesUseCase
+import com.notes.domain.usecase.MoveToTrashUseCase
 import com.notes.domain.usecase.NoteUseCases
+import com.notes.domain.usecase.RestoreFromTrashUseCase
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
@@ -31,6 +33,8 @@ class NoteListViewModelTest {
     private lateinit var getNotesUseCase: GetNotesUseCase
     private lateinit var deleteNoteUseCase: DeleteNoteUseCase
     private lateinit var addNoteUseCase: AddNoteUseCase
+    private lateinit var moveToTrashUseCase: MoveToTrashUseCase
+    private lateinit var restoreFromTrashUseCase: RestoreFromTrashUseCase
 
     private val testNotes = listOf(
         Note(id = 1, title = "Note 1", content = "Content 1", timestamp = 3000L, color = 0),
@@ -43,14 +47,32 @@ class NoteListViewModelTest {
         getNotesUseCase = mockk()
         deleteNoteUseCase = mockk(relaxed = true)
         addNoteUseCase = mockk(relaxed = true)
+        moveToTrashUseCase = mockk(relaxed = true)
+        restoreFromTrashUseCase = mockk(relaxed = true)
 
         every { getNotesUseCase(any()) } returns flowOf(testNotes)
+        every { getNotesUseCase(any(), any()) } returns flowOf(testNotes)
 
         noteUseCases = NoteUseCases(
             getNotes = getNotesUseCase,
             getNoteById = mockk(),
             addNote = addNoteUseCase,
-            deleteNote = deleteNoteUseCase
+            deleteNote = deleteNoteUseCase,
+            toggleFavorite = mockk(relaxed = true),
+            togglePin = mockk(relaxed = true),
+            toggleLock = mockk(),
+            moveToTrash = moveToTrashUseCase,
+            restoreFromTrash = restoreFromTrashUseCase,
+            permanentDelete = mockk(),
+            addNoteImage = mockk(),
+            deleteNoteImage = mockk(),
+            getNoteImages = mockk(),
+            getChecklistItems = mockk(),
+            saveChecklistItem = mockk(relaxed = true),
+            deleteChecklistItem = mockk(relaxed = true),
+            toggleChecklistItem = mockk(relaxed = true),
+            setReminder = mockk(relaxed = true),
+            cancelReminder = mockk(relaxed = true)
         )
         viewModel = NoteListViewModel(noteUseCases)
     }
@@ -92,22 +114,22 @@ class NoteListViewModelTest {
     }
 
     @Test
-    fun `delete note calls use case`() = runTest {
+    fun `delete note calls moveToTrash use case`() = runTest {
         advanceUntilIdle()
         viewModel.onEvent(NoteListEvent.DeleteNote(testNotes[0]))
         advanceUntilIdle()
 
-        coVerify { deleteNoteUseCase(testNotes[0]) }
+        coVerify { moveToTrashUseCase(testNotes[0]) }
     }
 
     @Test
-    fun `restore note calls add use case`() = runTest {
+    fun `restore note calls restoreFromTrash use case`() = runTest {
         advanceUntilIdle()
         viewModel.onEvent(NoteListEvent.DeleteNote(testNotes[0]))
         advanceUntilIdle()
         viewModel.onEvent(NoteListEvent.RestoreNote)
         advanceUntilIdle()
 
-        coVerify { addNoteUseCase(testNotes[0]) }
+        coVerify { restoreFromTrashUseCase(testNotes[0]) }
     }
 }

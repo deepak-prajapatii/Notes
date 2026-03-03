@@ -35,9 +35,27 @@ class AddEditNoteViewModelTest {
             getNotes = mockk(),
             getNoteById = mockk(relaxed = true),
             addNote = addNoteUseCase,
-            deleteNote = mockk()
+            deleteNote = mockk(),
+            toggleFavorite = mockk(),
+            togglePin = mockk(),
+            toggleLock = mockk(),
+            moveToTrash = mockk(),
+            restoreFromTrash = mockk(),
+            permanentDelete = mockk(),
+            addNoteImage = mockk(),
+            deleteNoteImage = mockk(),
+            getNoteImages = mockk(),
+            getChecklistItems = mockk(),
+            saveChecklistItem = mockk(relaxed = true),
+            deleteChecklistItem = mockk(relaxed = true),
+            toggleChecklistItem = mockk(relaxed = true),
+            setReminder = mockk(relaxed = true),
+            cancelReminder = mockk(relaxed = true)
         )
-        val savedStateHandle = SavedStateHandle(mapOf("noteId" to -1L, "noteColor" to -1))
+        val savedStateHandle = SavedStateHandle().apply {
+            set("noteId", -1L)
+            set("noteColor", -1)
+        }
         viewModel = AddEditNoteViewModel(noteUseCases, savedStateHandle)
     }
 
@@ -51,8 +69,8 @@ class AddEditNoteViewModelTest {
         viewModel.onEvent(AddEditNoteEvent.EnteredTitle("My Title"))
         advanceUntilIdle()
 
-        viewModel.noteTitle.test {
-            assertThat(awaitItem().text).isEqualTo("My Title")
+        viewModel.state.test {
+            assertThat(awaitItem().title.text).isEqualTo("My Title")
         }
     }
 
@@ -61,8 +79,8 @@ class AddEditNoteViewModelTest {
         viewModel.onEvent(AddEditNoteEvent.EnteredContent("My Content"))
         advanceUntilIdle()
 
-        viewModel.noteContent.test {
-            assertThat(awaitItem().text).isEqualTo("My Content")
+        viewModel.state.test {
+            assertThat(awaitItem().content.text).isEqualTo("My Content")
         }
     }
 
@@ -71,8 +89,8 @@ class AddEditNoteViewModelTest {
         viewModel.onEvent(AddEditNoteEvent.ChangeColor(0xFFFF0000.toInt()))
         advanceUntilIdle()
 
-        viewModel.noteColor.test {
-            assertThat(awaitItem()).isEqualTo(0xFFFF0000.toInt())
+        viewModel.state.test {
+            assertThat(awaitItem().color).isEqualTo(0xFFFF0000.toInt())
         }
     }
 
@@ -80,24 +98,27 @@ class AddEditNoteViewModelTest {
     fun `save with blank title emits error snackbar`() = runTest {
         coEvery { addNoteUseCase(any()) } throws InvalidNoteException("The title of the note can't be empty.")
 
-        viewModel.onEvent(AddEditNoteEvent.SaveNote)
-        advanceUntilIdle()
+        viewModel.effect.test {
+            viewModel.onEvent(AddEditNoteEvent.SaveNote)
+            advanceUntilIdle()
 
-        viewModel.eventFlow.test {
-            val event = awaitItem()
-            assertThat(event).isInstanceOf(UiEvent.ShowSnackbar::class.java)
+            val effect = awaitItem()
+            assertThat(effect).isInstanceOf(UiEffect.ShowSnackbar::class.java)
+            cancelAndIgnoreRemainingEvents()
         }
     }
 
     @Test
-    fun `save valid note emits SaveNote event`() = runTest {
+    fun `save valid note emits SaveNote effect`() = runTest {
         viewModel.onEvent(AddEditNoteEvent.EnteredTitle("Title"))
         viewModel.onEvent(AddEditNoteEvent.EnteredContent("Content"))
-        viewModel.onEvent(AddEditNoteEvent.SaveNote)
-        advanceUntilIdle()
 
-        viewModel.eventFlow.test {
-            assertThat(awaitItem()).isInstanceOf(UiEvent.SaveNote::class.java)
+        viewModel.effect.test {
+            viewModel.onEvent(AddEditNoteEvent.SaveNote)
+            advanceUntilIdle()
+
+            assertThat(awaitItem()).isInstanceOf(UiEffect.SaveNote::class.java)
+            cancelAndIgnoreRemainingEvents()
         }
     }
 }
