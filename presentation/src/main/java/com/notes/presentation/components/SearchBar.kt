@@ -16,14 +16,15 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.notes.presentation.R
 
 @Composable
 fun NoteSearchBar(
     query: String,
     onQueryChange: (String) -> Unit,
-    modifier: Modifier = Modifier,
-    placeholder: String = "Search notes..."
+    modifier: Modifier = Modifier
 ) {
     OutlinedTextField(
         value = query,
@@ -31,14 +32,14 @@ fun NoteSearchBar(
         modifier = modifier.fillMaxWidth(),
         placeholder = {
             Text(
-                text = placeholder,
+                text = stringResource(R.string.search_notes),
                 style = MaterialTheme.typography.bodyLarge
             )
         },
         leadingIcon = {
             Icon(
                 imageVector = Icons.Default.Search,
-                contentDescription = "Search",
+                contentDescription = stringResource(R.string.search),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant
             )
         },
@@ -51,7 +52,7 @@ fun NoteSearchBar(
                 IconButton(onClick = { onQueryChange("") }) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Clear search",
+                        contentDescription = stringResource(R.string.clear_search),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }

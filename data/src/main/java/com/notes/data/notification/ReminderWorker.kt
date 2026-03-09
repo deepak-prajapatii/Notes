@@ -23,7 +23,12 @@ class ReminderWorker(
         if (noteId == -1L) return Result.failure()
 
         val notificationHelper = NotificationHelper(applicationContext)
-        notificationHelper.showReminderNotification(noteId, title, content)
+        notificationHelper.showReminderNotification(
+            noteId = noteId,
+            title = title,
+            content = content,
+            defaultTitle = "Note Reminder"
+        )
 
         return Result.success()
     }

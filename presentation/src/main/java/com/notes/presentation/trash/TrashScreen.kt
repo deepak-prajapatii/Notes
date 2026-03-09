@@ -22,14 +22,17 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.DeleteForever
 import androidx.compose.material.icons.filled.DeleteSweep
+import androidx.compose.material.icons.filled.ErrorOutline
 import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -52,12 +55,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.notes.domain.model.Note
+import com.notes.presentation.R
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -74,11 +79,14 @@ fun TrashScreen(
     val scope = rememberCoroutineScope()
     var showEmptyTrashDialog by remember { mutableStateOf(false) }
 
+    val noteRestoredMsg = stringResource(R.string.note_restored)
+    val noteDeletedMsg = stringResource(R.string.note_permanently_deleted)
+
     if (showEmptyTrashDialog) {
         AlertDialog(
             onDismissRequest = { showEmptyTrashDialog = false },
-            title = { Text("Empty Trash") },
-            text = { Text("Permanently delete all ${state.notes.size} notes in trash? This action cannot be undone.") },
+            title = { Text(stringResource(R.string.empty_trash_title)) },
+            text = { Text(stringResource(R.string.empty_trash_confirm, state.notes.size)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -86,12 +94,12 @@ fun TrashScreen(
                         showEmptyTrashDialog = false
                     }
                 ) {
-                    Text("Delete All", color = MaterialTheme.colorScheme.error)
+                    Text(stringResource(R.string.delete_all), color = MaterialTheme.colorScheme.error)
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showEmptyTrashDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(R.string.cancel))
                 }
             }
         )
@@ -102,7 +110,7 @@ fun TrashScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = "Trash",
+                        text = stringResource(R.string.trash),
                         style = MaterialTheme.typography.titleLarge
                     )
                 },
@@ -110,7 +118,7 @@ fun TrashScreen(
                     IconButton(onClick = onNavigateBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = stringResource(R.string.back)
                         )
                     }
                 },
@@ -119,7 +127,7 @@ fun TrashScreen(
                         IconButton(onClick = { showEmptyTrashDialog = true }) {
                             Icon(
                                 imageVector = Icons.Default.DeleteForever,
-                                contentDescription = "Empty trash",
+                                contentDescription = stringResource(R.string.empty_trash),
                                 tint = MaterialTheme.colorScheme.error
                             )
                         }
@@ -132,78 +140,119 @@ fun TrashScreen(
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
     ) { paddingValues ->
-        if (state.notes.isEmpty()) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues),
-                contentAlignment = Alignment.Center
-            ) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(
-                        imageVector = Icons.Default.DeleteSweep,
-                        contentDescription = null,
-                        modifier = Modifier.size(80.dp),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
-                    )
-                    Spacer(modifier = Modifier.height(16.dp))
-                    Text(
-                        text = "Trash is empty",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = "Deleted notes will appear here",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
-                        textAlign = TextAlign.Center
-                    )
+        when {
+            state.isLoading -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(paddingValues),
+                    contentAlignment = Alignment.Center
+                ) {
+                    CircularProgressIndicator()
                 }
             }
-        } else {
-            LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-                    .padding(horizontal = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                contentPadding = PaddingValues(vertical = 8.dp)
-            ) {
-                item {
-                    Text(
-                        text = "${state.notes.size} note(s) in trash",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(bottom = 4.dp)
-                    )
+            state.error != null -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(paddingValues),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(
+                            imageVector = Icons.Default.ErrorOutline,
+                            contentDescription = null,
+                            modifier = Modifier.size(80.dp),
+                            tint = MaterialTheme.colorScheme.error.copy(alpha = 0.6f)
+                        )
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Text(
+                            text = state.error!!,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
+                            textAlign = TextAlign.Center
+                        )
+                        Spacer(modifier = Modifier.height(12.dp))
+                        OutlinedButton(onClick = { viewModel.onEvent(TrashEvent.Retry) }) {
+                            Text(text = stringResource(R.string.retry))
+                        }
+                    }
                 }
-                items(
-                    items = state.notes,
-                    key = { it.id }
-                ) { note ->
-                    TrashNoteCard(
-                        note = note,
-                        onRestore = {
-                            viewModel.onEvent(TrashEvent.RestoreNote(note))
-                            scope.launch {
-                                snackbarHostState.showSnackbar(
-                                    message = "Note restored",
-                                    duration = SnackbarDuration.Short
-                                )
-                            }
-                        },
-                        onPermanentDelete = {
-                            viewModel.onEvent(TrashEvent.PermanentDelete(note))
-                            scope.launch {
-                                snackbarHostState.showSnackbar(
-                                    message = "Note permanently deleted",
-                                    duration = SnackbarDuration.Short
-                                )
-                            }
-                        },
-                        modifier = Modifier.animateItem()
-                    )
+            }
+            state.notes.isEmpty() -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(paddingValues),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(
+                            imageVector = Icons.Default.DeleteSweep,
+                            contentDescription = null,
+                            modifier = Modifier.size(80.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
+                        )
+                        Spacer(modifier = Modifier.height(16.dp))
+                        Text(
+                            text = stringResource(R.string.trash_is_empty),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = stringResource(R.string.deleted_notes_appear_here),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
+                            textAlign = TextAlign.Center
+                        )
+                    }
+                }
+            }
+            else -> {
+                LazyColumn(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(paddingValues)
+                        .padding(horizontal = 16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    contentPadding = PaddingValues(vertical = 8.dp)
+                ) {
+                    item {
+                        Text(
+                            text = stringResource(R.string.notes_in_trash, state.notes.size),
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(bottom = 4.dp)
+                        )
+                    }
+                    items(
+                        items = state.notes,
+                        key = { it.id }
+                    ) { note ->
+                        TrashNoteCard(
+                            note = note,
+                            onRestore = {
+                                viewModel.onEvent(TrashEvent.RestoreNote(note))
+                                scope.launch {
+                                    snackbarHostState.showSnackbar(
+                                        message = noteRestoredMsg,
+                                        duration = SnackbarDuration.Short
+                                    )
+                                }
+                            },
+                            onPermanentDelete = {
+                                viewModel.onEvent(TrashEvent.PermanentDelete(note))
+                                scope.launch {
+                                    snackbarHostState.showSnackbar(
+                                        message = noteDeletedMsg,
+                                        duration = SnackbarDuration.Short
+                                    )
+                                }
+                            },
+                            modifier = Modifier.animateItem()
+                        )
+                    }
                 }
             }
         }
@@ -246,7 +295,7 @@ private fun TrashNoteCard(
                 if (dismissState.targetValue == SwipeToDismissBoxValue.EndToStart) {
                     Icon(
                         imageVector = Icons.Default.DeleteForever,
-                        contentDescription = "Permanently delete",
+                        contentDescription = stringResource(R.string.permanently_delete),
                         tint = MaterialTheme.colorScheme.onError
                     )
                 }
@@ -288,7 +337,7 @@ private fun TrashNoteCard(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Restore,
-                                contentDescription = "Restore note",
+                                contentDescription = stringResource(R.string.restore_note),
                                 modifier = Modifier.size(20.dp),
                                 tint = MaterialTheme.colorScheme.primary
                             )
@@ -300,7 +349,7 @@ private fun TrashNoteCard(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.DeleteForever,
-                                contentDescription = "Delete permanently",
+                                contentDescription = stringResource(R.string.delete_permanently),
                                 modifier = Modifier.size(20.dp),
                                 tint = MaterialTheme.colorScheme.error
                             )
@@ -336,7 +385,7 @@ private fun TrashNoteCard(
                     )
                     note.deletedAt?.let { deletedAt ->
                         Text(
-                            text = "Deleted ${formatTimestamp(deletedAt)}",
+                            text = stringResource(R.string.deleted_on, formatTimestamp(deletedAt)),
                             style = MaterialTheme.typography.labelSmall,
                             color = Color.Black.copy(alpha = 0.4f)
                         )

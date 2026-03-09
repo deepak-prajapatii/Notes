@@ -12,7 +12,13 @@
       "Bash(./gradlew :presentation:testDebugUnitTest --tests '*AddEditNoteViewModelTest.entering title*' --stacktrace)",
       "Bash(ls presentation/build/test-results/testDebugUnitTest/*.xml)",
       "Bash(./gradlew :presentation:testDebugUnitTest)",
-      "Bash(./gradlew :domain:test)"
+      "Bash(./gradlew :domain:test)",
+      "Bash(wc -l /Users/deepak/Downloads/clean-and-arc/domain/src/main/java/com/notes/domain/usecase/*.kt)",
+      "Bash(git rm -r --cached .gradle/)",
+      "Bash(git rm -r --cached .kotlin/)",
+      "Bash(git rm -r --cached .idea/caches/ .idea/misc.xml .idea/appInsightsSettings.xml)",
+      "Bash(xargs git rm --cached -q)",
+      "Bash(xargs -0 git rm --cached -q)"
     ]
   }
 }

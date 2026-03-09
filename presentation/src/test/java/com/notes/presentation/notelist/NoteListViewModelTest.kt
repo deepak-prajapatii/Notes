@@ -1,5 +1,6 @@
 package com.notes.presentation.notelist
 
+import android.content.Context
 import app.cash.turbine.test
 import com.google.common.truth.Truth.assertThat
 import com.notes.domain.model.Note
@@ -35,6 +36,7 @@ class NoteListViewModelTest {
     private lateinit var addNoteUseCase: AddNoteUseCase
     private lateinit var moveToTrashUseCase: MoveToTrashUseCase
     private lateinit var restoreFromTrashUseCase: RestoreFromTrashUseCase
+    private lateinit var context: Context
 
     private val testNotes = listOf(
         Note(id = 1, title = "Note 1", content = "Content 1", timestamp = 3000L, color = 0),
@@ -44,6 +46,9 @@ class NoteListViewModelTest {
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
+        context = mockk(relaxed = true)
+        every { context.getString(any()) } returns "mocked string"
+        every { context.getString(any(), any()) } returns "mocked string"
         getNotesUseCase = mockk()
         deleteNoteUseCase = mockk(relaxed = true)
         addNoteUseCase = mockk(relaxed = true)
@@ -74,7 +79,7 @@ class NoteListViewModelTest {
             setReminder = mockk(relaxed = true),
             cancelReminder = mockk(relaxed = true)
         )
-        viewModel = NoteListViewModel(noteUseCases)
+        viewModel = NoteListViewModel(noteUseCases, context)
     }
 
     @After

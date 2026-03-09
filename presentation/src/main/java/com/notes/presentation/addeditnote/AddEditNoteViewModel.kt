@@ -1,22 +1,27 @@
 package com.notes.presentation.addeditnote
 
+import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.notes.domain.analytics.AnalyticsEvents
+import com.notes.domain.analytics.AnalyticsTracker
 import com.notes.domain.model.ChecklistItem
-import com.notes.domain.model.InvalidNoteException
 import com.notes.domain.model.Note
 import com.notes.domain.model.NoteCategory
 import com.notes.domain.model.NoteImage
 import com.notes.domain.usecase.NoteUseCases
+import com.notes.presentation.R
 import com.notes.presentation.base.BaseViewModel
+import com.notes.presentation.util.ErrorMapper
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import javax.inject.Inject
 
 data class NoteTextFieldState(
     val text: String = "",
-    val hint: String = "",
+    val hintResId: Int = 0,
     val isHintVisible: Boolean = true
 )
 
@@ -27,15 +32,18 @@ data class FormattingState(
 )
 
 data class AddEditNoteState(
-    val title: NoteTextFieldState = NoteTextFieldState(hint = "Title"),
-    val content: NoteTextFieldState = NoteTextFieldState(hint = "Start writing..."),
+    val title: NoteTextFieldState = NoteTextFieldState(hintResId = R.string.hint_title),
+    val content: NoteTextFieldState = NoteTextFieldState(hintResId = R.string.hint_content),
     val color: Int = Note.noteColors.random(),
     val category: NoteCategory = NoteCategory.PERSONAL,
     val isLocked: Boolean = false,
     val images: List<NoteImage> = emptyList(),
     val formatting: FormattingState = FormattingState(),
     val checklistItems: List<ChecklistItem> = emptyList(),
-    val reminderTime: Long? = null
+    val reminderTime: Long? = null,
+    val isLoading: Boolean = false,
+    val isSaving: Boolean = false,
+    val error: String? = null
 )
 
 sealed class UiEffect {
@@ -46,7 +54,9 @@ sealed class UiEffect {
 @HiltViewModel
 class AddEditNoteViewModel @Inject constructor(
     private val noteUseCases: NoteUseCases,
-    savedStateHandle: SavedStateHandle
+    private val analyticsTracker: AnalyticsTracker,
+    savedStateHandle: SavedStateHandle,
+    @ApplicationContext private val context: Context
 ) : BaseViewModel<AddEditNoteState, AddEditNoteEvent, UiEffect>(AddEditNoteState()) {
 
     private var currentNoteId: Long? = null
@@ -56,36 +66,47 @@ class AddEditNoteViewModel @Inject constructor(
     init {
         savedStateHandle.get<Long>("noteId")?.let { noteId ->
             if (noteId != -1L) {
+                updateState { copy(isLoading = true) }
                 launch {
-                    noteUseCases.getNoteById(noteId)?.also { note ->
-                        currentNoteId = note.id
-                        existingIsFavorite = note.isFavorite
-                        existingIsPinned = note.isPinned
+                    try {
+                        noteUseCases.getNoteById(noteId)?.also { note ->
+                            currentNoteId = note.id
+                            existingIsFavorite = note.isFavorite
+                            existingIsPinned = note.isPinned
+                            updateState {
+                                copy(
+                                    title = title.copy(
+                                        text = note.title,
+                                        isHintVisible = note.title.isBlank()
+                                    ),
+                                    content = content.copy(
+                                        text = note.content,
+                                        isHintVisible = note.content.isBlank()
+                                    ),
+                                    color = note.color,
+                                    category = note.category,
+                                    isLocked = note.isLocked,
+                                    reminderTime = note.reminderTime,
+                                    isLoading = false
+                                )
+                            }
+                        } ?: updateState { copy(isLoading = false) }
+                        // Load images for this note
+                        noteUseCases.getNoteImages(noteId)
+                            .onEach { noteImages -> updateState { copy(images = noteImages) } }
+                            .launchIn(viewModelScope)
+                        // Load checklist items for this note
+                        noteUseCases.getChecklistItems(noteId)
+                            .onEach { items -> updateState { copy(checklistItems = items) } }
+                            .launchIn(viewModelScope)
+                    } catch (e: Exception) {
                         updateState {
                             copy(
-                                title = title.copy(
-                                    text = note.title,
-                                    isHintVisible = note.title.isBlank()
-                                ),
-                                content = content.copy(
-                                    text = note.content,
-                                    isHintVisible = note.content.isBlank()
-                                ),
-                                color = note.color,
-                                category = note.category,
-                                isLocked = note.isLocked,
-                                reminderTime = note.reminderTime
+                                isLoading = false,
+                                error = ErrorMapper.mapToMessage(e, context)
                             )
                         }
                     }
-                    // Load images for this note
-                    noteUseCases.getNoteImages(noteId)
-                        .onEach { noteImages -> updateState { copy(images = noteImages) } }
-                        .launchIn(viewModelScope)
-                    // Load checklist items for this note
-                    noteUseCases.getChecklistItems(noteId)
-                        .onEach { items -> updateState { copy(checklistItems = items) } }
-                        .launchIn(viewModelScope)
                 }
             }
         }
@@ -144,19 +165,31 @@ class AddEditNoteViewModel @Inject constructor(
                 launch {
                     val noteId = currentNoteId ?: return@launch
                     val position = currentState.images.size
-                    noteUseCases.addNoteImage(
-                        NoteImage(
-                            noteId = noteId,
-                            imagePath = event.imagePath,
-                            position = position
+                    try {
+                        noteUseCases.addNoteImage(
+                            NoteImage(
+                                noteId = noteId,
+                                imagePath = event.imagePath,
+                                position = position
+                            )
                         )
-                    )
+                        analyticsTracker.trackEvent(
+                            AnalyticsEvents.IMAGE_ADDED,
+                            mapOf(AnalyticsEvents.Param.NOTE_ID to noteId)
+                        )
+                    } catch (e: Exception) {
+                        emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToMessage(e, context)))
+                    }
                 }
             }
             is AddEditNoteEvent.RemoveImage -> {
                 launch {
-                    currentState.images.find { it.id == event.imageId }?.let { image ->
-                        noteUseCases.deleteNoteImage(image)
+                    try {
+                        currentState.images.find { it.id == event.imageId }?.let { image ->
+                            noteUseCases.deleteNoteImage(image)
+                        }
+                    } catch (e: Exception) {
+                        emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToMessage(e, context)))
                     }
                 }
             }
@@ -165,34 +198,61 @@ class AddEditNoteViewModel @Inject constructor(
                 launch {
                     val noteId = currentNoteId ?: return@launch
                     val position = currentState.checklistItems.size
-                    noteUseCases.saveChecklistItem(
-                        ChecklistItem(
-                            noteId = noteId,
-                            text = "",
-                            position = position
+                    try {
+                        noteUseCases.saveChecklistItem(
+                            ChecklistItem(
+                                noteId = noteId,
+                                text = "",
+                                position = position
+                            )
                         )
-                    )
+                        analyticsTracker.trackEvent(
+                            AnalyticsEvents.CHECKLIST_ITEM_ADDED,
+                            mapOf(AnalyticsEvents.Param.NOTE_ID to noteId)
+                        )
+                    } catch (e: Exception) {
+                        emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToMessage(e, context)))
+                    }
                 }
             }
             is AddEditNoteEvent.RemoveChecklistItem -> {
-                launch { noteUseCases.deleteChecklistItem(event.item) }
+                launch {
+                    try {
+                        noteUseCases.deleteChecklistItem(event.item)
+                    } catch (e: Exception) {
+                        emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToMessage(e, context)))
+                    }
+                }
             }
             is AddEditNoteEvent.ToggleChecklistItem -> {
-                launch { noteUseCases.toggleChecklistItem(event.item) }
+                launch {
+                    try {
+                        noteUseCases.toggleChecklistItem(event.item)
+                    } catch (e: Exception) {
+                        emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToMessage(e, context)))
+                    }
+                }
             }
             is AddEditNoteEvent.UpdateChecklistItemText -> {
                 launch {
-                    noteUseCases.saveChecklistItem(event.item.copy(text = event.text))
+                    try {
+                        noteUseCases.saveChecklistItem(event.item.copy(text = event.text))
+                    } catch (e: Exception) {
+                        emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToMessage(e, context)))
+                    }
                 }
             }
             // Reminder events
             is AddEditNoteEvent.SetReminder -> {
                 updateState { copy(reminderTime = event.timeMillis) }
+                analyticsTracker.trackEvent(AnalyticsEvents.REMINDER_SET)
             }
             is AddEditNoteEvent.ClearReminder -> {
                 updateState { copy(reminderTime = null) }
+                analyticsTracker.trackEvent(AnalyticsEvents.REMINDER_CANCELLED)
             }
             is AddEditNoteEvent.SaveNote -> {
+                updateState { copy(isSaving = true) }
                 launch {
                     try {
                         val noteId = currentNoteId ?: 0L
@@ -222,9 +282,18 @@ class AddEditNoteViewModel @Inject constructor(
                         } else if (noteId > 0) {
                             noteUseCases.cancelReminder(noteId)
                         }
+                        updateState { copy(isSaving = false) }
+                        analyticsTracker.trackEvent(
+                            if (currentNoteId != null) AnalyticsEvents.NOTE_UPDATED
+                            else AnalyticsEvents.NOTE_CREATED,
+                            mapOf(
+                                AnalyticsEvents.Param.NOTE_CATEGORY to currentState.category.name
+                            )
+                        )
                         emitEffect(UiEffect.SaveNote)
-                    } catch (e: InvalidNoteException) {
-                        emitEffect(UiEffect.ShowSnackbar(e.message ?: "Couldn't save note"))
+                    } catch (e: Exception) {
+                        updateState { copy(isSaving = false) }
+                        emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToMessage(e, context)))
                     }
                 }
             }

@@ -5,19 +5,36 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.notes.domain.analytics.AnalyticsEvents
+import com.notes.domain.analytics.AnalyticsTracker
 import com.notes.presentation.addeditnote.AddEditNoteScreen
 import com.notes.presentation.notelist.NoteListScreen
 import com.notes.presentation.settings.SettingsScreen
 import com.notes.presentation.trash.TrashScreen
 
 @Composable
-fun NavGraph() {
+fun NavGraph(analyticsTracker: AnalyticsTracker) {
     val navController = rememberNavController()
+
+    LaunchedEffect(navController) {
+        navController.currentBackStackEntryFlow.collect { entry ->
+            val route = entry.destination.route ?: return@collect
+            val screenName = when {
+                route.startsWith(Screen.NoteList.route) -> AnalyticsEvents.Screen.NOTE_LIST
+                route.startsWith(Screen.AddEditNote.route) -> AnalyticsEvents.Screen.ADD_EDIT_NOTE
+                route.startsWith(Screen.Trash.route) -> AnalyticsEvents.Screen.TRASH
+                route.startsWith(Screen.Settings.route) -> AnalyticsEvents.Screen.SETTINGS
+                else -> route
+            }
+            analyticsTracker.trackScreen(screenName)
+        }
+    }
 
     NavHost(
         navController = navController,

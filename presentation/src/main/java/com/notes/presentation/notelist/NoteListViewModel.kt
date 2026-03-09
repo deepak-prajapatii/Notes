@@ -1,14 +1,21 @@
 package com.notes.presentation.notelist
 
+import android.content.Context
+import com.notes.domain.analytics.AnalyticsEvents
+import com.notes.domain.analytics.AnalyticsTracker
 import com.notes.domain.model.Note
 import com.notes.domain.usecase.NoteUseCases
 import com.notes.presentation.base.BaseViewModel
+import com.notes.presentation.util.ErrorMapper
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 @HiltViewModel
 class NoteListViewModel @Inject constructor(
-    private val noteUseCases: NoteUseCases
+    private val noteUseCases: NoteUseCases,
+    private val analyticsTracker: AnalyticsTracker,
+    @ApplicationContext private val context: Context
 ) : BaseViewModel<NoteListState, NoteListEvent, Nothing>(NoteListState()) {
 
     private var recentlyDeletedNote: Note? = null
@@ -26,15 +33,27 @@ class NoteListViewModel @Inject constructor(
             }
             is NoteListEvent.DeleteNote -> {
                 launch {
-                    noteUseCases.moveToTrash(event.note)
-                    recentlyDeletedNote = event.note
+                    try {
+                        noteUseCases.moveToTrash(event.note)
+                        recentlyDeletedNote = event.note
+                        analyticsTracker.trackEvent(
+                            AnalyticsEvents.NOTE_DELETED,
+                            mapOf(AnalyticsEvents.Param.NOTE_ID to event.note.id)
+                        )
+                    } catch (e: Exception) {
+                        updateState { copy(error = ErrorMapper.mapToMessage(e, context)) }
+                    }
                 }
             }
             is NoteListEvent.RestoreNote -> {
                 launch {
-                    recentlyDeletedNote?.let { note ->
-                        noteUseCases.restoreFromTrash(note)
-                        recentlyDeletedNote = null
+                    try {
+                        recentlyDeletedNote?.let { note ->
+                            noteUseCases.restoreFromTrash(note)
+                            recentlyDeletedNote = null
+                        }
+                    } catch (e: Exception) {
+                        updateState { copy(error = ErrorMapper.mapToMessage(e, context)) }
                     }
                 }
             }
@@ -48,25 +67,57 @@ class NoteListViewModel @Inject constructor(
                 updateState { copy(searchQuery = event.query) }
             }
             is NoteListEvent.ToggleFavorite -> {
-                launch { noteUseCases.toggleFavorite(event.note) }
+                launch {
+                    try {
+                        noteUseCases.toggleFavorite(event.note)
+                        analyticsTracker.trackEvent(
+                            if (event.note.isFavorite) AnalyticsEvents.NOTE_UNFAVORITED
+                            else AnalyticsEvents.NOTE_FAVORITED,
+                            mapOf(AnalyticsEvents.Param.NOTE_ID to event.note.id)
+                        )
+                    } catch (e: Exception) {
+                        updateState { copy(error = ErrorMapper.mapToMessage(e, context)) }
+                    }
+                }
             }
             is NoteListEvent.TogglePin -> {
-                launch { noteUseCases.togglePin(event.note) }
+                launch {
+                    try {
+                        noteUseCases.togglePin(event.note)
+                        analyticsTracker.trackEvent(
+                            if (event.note.isPinned) AnalyticsEvents.NOTE_UNPINNED
+                            else AnalyticsEvents.NOTE_PINNED,
+                            mapOf(AnalyticsEvents.Param.NOTE_ID to event.note.id)
+                        )
+                    } catch (e: Exception) {
+                        updateState { copy(error = ErrorMapper.mapToMessage(e, context)) }
+                    }
+                }
             }
             is NoteListEvent.FilterChanged -> {
                 updateState { copy(activeFilter = event.filter) }
+                analyticsTracker.trackEvent(
+                    AnalyticsEvents.FILTER_CHANGED,
+                    mapOf(AnalyticsEvents.Param.FILTER_TYPE to event.filter::class.simpleName.orEmpty())
+                )
                 getNotes()
             }
+            is NoteListEvent.Retry -> getNotes()
+            is NoteListEvent.DismissError -> updateState { copy(error = null) }
         }
     }
 
     private fun getNotes() {
+        updateState { copy(isLoading = true, error = null) }
         collectFlow(
             flow = noteUseCases.getNotes(
                 noteOrder = currentState.noteOrder,
                 filter = currentState.activeFilter
             ),
-            jobHolder = getNotesJob
-        ) { notes -> copy(notes = notes) }
+            jobHolder = getNotesJob,
+            onError = { throwable ->
+                copy(isLoading = false, error = ErrorMapper.mapToMessage(throwable, context))
+            }
+        ) { notes -> copy(notes = notes, isLoading = false, error = null) }
     }
 }

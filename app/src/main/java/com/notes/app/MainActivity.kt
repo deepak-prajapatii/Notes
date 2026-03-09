@@ -11,6 +11,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.notes.domain.analytics.AnalyticsTracker
 import com.notes.domain.model.ThemeMode
 import com.notes.domain.usecase.GetThemeModeUseCase
 import com.notes.presentation.navigation.NavGraph
@@ -23,6 +24,9 @@ class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var getThemeModeUseCase: GetThemeModeUseCase
+
+    @Inject
+    lateinit var analyticsTracker: AnalyticsTracker
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -43,7 +47,7 @@ class MainActivity : ComponentActivity() {
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background
                 ) {
-                    NavGraph()
+                    NavGraph(analyticsTracker = analyticsTracker)
                 }
             }
         }

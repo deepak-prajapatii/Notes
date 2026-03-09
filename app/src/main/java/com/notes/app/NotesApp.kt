@@ -13,6 +13,9 @@ class NotesApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        notificationHelper.createNotificationChannel()
+        notificationHelper.createNotificationChannel(
+            channelName = getString(com.notes.presentation.R.string.reminder_channel_name),
+            channelDescription = getString(com.notes.presentation.R.string.reminder_channel_description)
+        )
     }
 }

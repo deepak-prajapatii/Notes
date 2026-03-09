@@ -49,6 +49,10 @@ dependencies {
     // WorkManager
     implementation(libs.work.runtime.ktx)
 
+    // Firebase
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
+
     // DI
     implementation(libs.javax.inject)
 

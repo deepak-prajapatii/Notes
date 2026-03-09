@@ -25,9 +25,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import com.notes.domain.model.NoteImage
+import com.notes.presentation.R
 
 @Composable
 fun ImageAttachmentSection(
@@ -38,7 +40,7 @@ fun ImageAttachmentSection(
 ) {
     Column(modifier = modifier) {
         Text(
-            text = "Attachments",
+            text = stringResource(R.string.attachments),
             style = MaterialTheme.typography.labelLarge,
             color = Color.Black.copy(alpha = 0.7f)
         )
@@ -58,7 +60,7 @@ fun ImageAttachmentSection(
                 ) {
                     Icon(
                         imageVector = Icons.Default.AddPhotoAlternate,
-                        contentDescription = "Add image",
+                        contentDescription = stringResource(R.string.add_image),
                         tint = Color.Black.copy(alpha = 0.5f),
                         modifier = Modifier.size(32.dp)
                     )
@@ -72,7 +74,7 @@ fun ImageAttachmentSection(
                 ) {
                     AsyncImage(
                         model = image.imagePath,
-                        contentDescription = "Attached image",
+                        contentDescription = stringResource(R.string.attached_image),
                         modifier = Modifier.matchParentSize(),
                         contentScale = ContentScale.Crop
                     )
@@ -84,7 +86,7 @@ fun ImageAttachmentSection(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
-                            contentDescription = "Remove image",
+                            contentDescription = stringResource(R.string.remove_image),
                             tint = Color.White,
                             modifier = Modifier.size(16.dp)
                         )

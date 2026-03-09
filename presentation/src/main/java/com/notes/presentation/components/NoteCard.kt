@@ -39,9 +39,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.notes.domain.model.Note
+import com.notes.presentation.R
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -86,7 +88,7 @@ fun NoteCard(
                 if (dismissState.targetValue == SwipeToDismissBoxValue.EndToStart) {
                     Icon(
                         imageVector = Icons.Default.Delete,
-                        contentDescription = "Delete",
+                        contentDescription = stringResource(R.string.delete),
                         tint = MaterialTheme.colorScheme.onError
                     )
                 }
@@ -122,7 +124,7 @@ fun NoteCard(
                         if (note.isPinned) {
                             Icon(
                                 imageVector = Icons.Default.PushPin,
-                                contentDescription = "Pinned",
+                                contentDescription = stringResource(R.string.pinned_label),
                                 modifier = Modifier.size(16.dp),
                                 tint = Color.Black.copy(alpha = 0.7f)
                             )
@@ -131,7 +133,7 @@ fun NoteCard(
                         if (note.isLocked) {
                             Icon(
                                 imageVector = Icons.Default.Lock,
-                                contentDescription = "Locked",
+                                contentDescription = stringResource(R.string.locked_label),
                                 modifier = Modifier.size(16.dp),
                                 tint = Color.Black.copy(alpha = 0.7f)
                             )
@@ -153,7 +155,7 @@ fun NoteCard(
                             Icon(
                                 imageVector = if (note.isPinned) Icons.Default.PushPin
                                 else Icons.Outlined.PushPin,
-                                contentDescription = "Pin note",
+                                contentDescription = stringResource(R.string.pin_note),
                                 modifier = Modifier.size(18.dp),
                                 tint = Color.Black.copy(alpha = 0.6f)
                             )
@@ -165,7 +167,7 @@ fun NoteCard(
                             Icon(
                                 imageVector = if (note.isFavorite) Icons.Default.Favorite
                                 else Icons.Outlined.FavoriteBorder,
-                                contentDescription = "Favorite",
+                                contentDescription = stringResource(R.string.favorite),
                                 modifier = Modifier.size(18.dp),
                                 tint = if (note.isFavorite) Color(0xFFE91E63)
                                 else Color.Black.copy(alpha = 0.6f)
@@ -177,7 +179,7 @@ fun NoteCard(
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Delete,
-                                contentDescription = "Delete note",
+                                contentDescription = stringResource(R.string.delete_note),
                                 modifier = Modifier.size(18.dp),
                                 tint = Color.Black.copy(alpha = 0.6f)
                             )
@@ -189,7 +191,8 @@ fun NoteCard(
 
                 // Content preview (stripped of markdown for display)
                 Text(
-                    text = if (note.isLocked) "This note is locked" else stripMarkdown(note.content),
+                    text = if (note.isLocked) stringResource(R.string.this_note_is_locked)
+                    else stripMarkdown(note.content),
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.Black.copy(alpha = if (note.isLocked) 0.4f else 0.7f),
                     maxLines = 3,
@@ -228,13 +231,13 @@ fun NoteCard(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.CheckBox,
-                                    contentDescription = "Checklist",
+                                    contentDescription = stringResource(R.string.checklist),
                                     modifier = Modifier.size(12.dp),
                                     tint = Color.Black.copy(alpha = 0.5f)
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = "$checklistChecked/$checklistTotal",
+                                    text = stringResource(R.string.checklist_progress, checklistChecked, checklistTotal),
                                     style = MaterialTheme.typography.labelSmall,
                                     color = Color.Black.copy(alpha = 0.5f)
                                 )
@@ -251,7 +254,7 @@ fun NoteCard(
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Notifications,
-                                    contentDescription = "Reminder set",
+                                    contentDescription = stringResource(R.string.reminder_set),
                                     modifier = Modifier.size(12.dp),
                                     tint = Color(0xFFE65100)
                                 )

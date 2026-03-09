@@ -25,9 +25,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import com.notes.domain.model.ChecklistItem
+import com.notes.presentation.R
 
 @Composable
 fun ChecklistSection(
@@ -49,13 +51,13 @@ fun ChecklistSection(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Checklist",
+                text = stringResource(R.string.checklist),
                 style = MaterialTheme.typography.titleSmall,
                 color = Color.Black.copy(alpha = 0.7f)
             )
             if (totalCount > 0) {
                 Text(
-                    text = "$checkedCount/$totalCount done",
+                    text = stringResource(R.string.checklist_done, checkedCount, totalCount),
                     style = MaterialTheme.typography.labelSmall,
                     color = Color.Black.copy(alpha = 0.5f)
                 )
@@ -90,11 +92,11 @@ fun ChecklistSection(
         ) {
             Icon(
                 imageVector = Icons.Default.Add,
-                contentDescription = "Add checklist item",
+                contentDescription = stringResource(R.string.add_checklist_item),
                 modifier = Modifier.size(18.dp)
             )
             Spacer(modifier = Modifier.width(8.dp))
-            Text("Add item")
+            Text(stringResource(R.string.add_item))
         }
     }
 }
@@ -126,7 +128,7 @@ private fun ChecklistItemRow(
             ),
             placeholder = {
                 Text(
-                    "Item...",
+                    stringResource(R.string.item_hint),
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.Black.copy(alpha = 0.3f)
                 )
@@ -145,7 +147,7 @@ private fun ChecklistItemRow(
         ) {
             Icon(
                 imageVector = Icons.Default.Close,
-                contentDescription = "Remove item",
+                contentDescription = stringResource(R.string.remove_item),
                 modifier = Modifier.size(16.dp),
                 tint = Color.Black.copy(alpha = 0.4f)
             )

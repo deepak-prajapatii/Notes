@@ -14,7 +14,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.notes.presentation.R
 
 @Composable
 fun FormattingToolbar(
@@ -39,7 +41,7 @@ fun FormattingToolbar(
         ) {
             Icon(
                 imageVector = Icons.Default.FormatBold,
-                contentDescription = "Bold",
+                contentDescription = stringResource(R.string.bold),
                 modifier = Modifier.size(20.dp),
                 tint = Color.Black.copy(alpha = 0.7f)
             )
@@ -53,7 +55,7 @@ fun FormattingToolbar(
         ) {
             Icon(
                 imageVector = Icons.Default.FormatItalic,
-                contentDescription = "Italic",
+                contentDescription = stringResource(R.string.italic),
                 modifier = Modifier.size(20.dp),
                 tint = Color.Black.copy(alpha = 0.7f)
             )
@@ -67,7 +69,7 @@ fun FormattingToolbar(
         ) {
             Icon(
                 imageVector = Icons.Default.FormatUnderlined,
-                contentDescription = "Underline",
+                contentDescription = stringResource(R.string.underline),
                 modifier = Modifier.size(20.dp),
                 tint = Color.Black.copy(alpha = 0.7f)
             )

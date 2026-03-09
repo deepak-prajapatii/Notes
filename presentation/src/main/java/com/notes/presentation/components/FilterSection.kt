@@ -14,9 +14,11 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.notes.domain.model.NoteCategory
 import com.notes.domain.model.NoteFilter
+import com.notes.presentation.R
 
 @Composable
 fun FilterSection(
@@ -32,7 +34,7 @@ fun FilterSection(
             FilterChip(
                 selected = activeFilter is NoteFilter.All,
                 onClick = { onFilterChange(NoteFilter.All) },
-                label = { Text("All") },
+                label = { Text(stringResource(R.string.all)) },
                 leadingIcon = if (activeFilter is NoteFilter.All) {
                     { Icon(Icons.Default.SelectAll, contentDescription = null, tint = Color.White) }
                 } else null,
@@ -46,7 +48,7 @@ fun FilterSection(
             FilterChip(
                 selected = activeFilter is NoteFilter.Favorites,
                 onClick = { onFilterChange(NoteFilter.Favorites) },
-                label = { Text("Favorites") },
+                label = { Text(stringResource(R.string.favorites)) },
                 leadingIcon = if (activeFilter is NoteFilter.Favorites) {
                     { Icon(Icons.Default.Favorite, contentDescription = null, tint = Color.White) }
                 } else null,

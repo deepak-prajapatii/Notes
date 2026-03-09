@@ -13,9 +13,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.notes.domain.model.NoteOrder
 import com.notes.domain.model.OrderType
+import com.notes.presentation.R
 
 @Composable
 fun OrderSection(
@@ -25,7 +27,7 @@ fun OrderSection(
 ) {
     Column(modifier = modifier) {
         Text(
-            text = "Sort by",
+            text = stringResource(R.string.sort_by),
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onSurfaceVariant
         )
@@ -37,7 +39,7 @@ fun OrderSection(
             FilterChip(
                 selected = noteOrder is NoteOrder.Date,
                 onClick = { onOrderChange(NoteOrder.Date(noteOrder.orderType)) },
-                label = { Text("Date") },
+                label = { Text(stringResource(R.string.date)) },
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                     selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -47,7 +49,7 @@ fun OrderSection(
             FilterChip(
                 selected = noteOrder is NoteOrder.Title,
                 onClick = { onOrderChange(NoteOrder.Title(noteOrder.orderType)) },
-                label = { Text("Title") },
+                label = { Text(stringResource(R.string.title)) },
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
                     selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
@@ -62,7 +64,7 @@ fun OrderSection(
             FilterChip(
                 selected = noteOrder.orderType is OrderType.Ascending,
                 onClick = { onOrderChange(noteOrder.copy(orderType = OrderType.Ascending)) },
-                label = { Text("Ascending") },
+                label = { Text(stringResource(R.string.ascending)) },
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
                     selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer
@@ -72,7 +74,7 @@ fun OrderSection(
             FilterChip(
                 selected = noteOrder.orderType is OrderType.Descending,
                 onClick = { onOrderChange(noteOrder.copy(orderType = OrderType.Descending)) },
-                label = { Text("Descending") },
+                label = { Text(stringResource(R.string.descending)) },
                 colors = FilterChipDefaults.filterChipColors(
                     selectedContainerColor = MaterialTheme.colorScheme.secondaryContainer,
                     selectedLabelColor = MaterialTheme.colorScheme.onSecondaryContainer

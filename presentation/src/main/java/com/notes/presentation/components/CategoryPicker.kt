@@ -13,8 +13,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.notes.domain.model.NoteCategory
+import com.notes.presentation.R
 
 @Composable
 fun CategoryPicker(
@@ -24,7 +26,7 @@ fun CategoryPicker(
 ) {
     Column(modifier = modifier) {
         Text(
-            text = "Category",
+            text = stringResource(R.string.category),
             style = MaterialTheme.typography.labelLarge,
             color = Color.Black.copy(alpha = 0.7f)
         )

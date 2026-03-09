@@ -7,12 +7,22 @@
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
+/.idea/misc.xml
+/.idea/appInsightsSettings.xml
+/.idea/deploymentTargetSelector.xml
+/.idea/other.xml
 .DS_Store
 **/build/
 /captures
 .externalNativeBuild
 .cxx
 local.properties
+
+# Kotlin compiler sessions
+.kotlin/
+
+# Firebase
+google-services.json
 
 # Benchmark outputs (reports, traces, profiling data)
 **/outputs/androidTest-results/

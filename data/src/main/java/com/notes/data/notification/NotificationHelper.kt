@@ -5,7 +5,6 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import android.os.Build
 import androidx.core.app.NotificationCompat
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -17,17 +16,15 @@ class NotificationHelper @Inject constructor(
 
     companion object {
         const val CHANNEL_ID = "note_reminders"
-        const val CHANNEL_NAME = "Note Reminders"
-        const val CHANNEL_DESCRIPTION = "Notifications for note reminders"
     }
 
-    fun createNotificationChannel() {
+    fun createNotificationChannel(channelName: String, channelDescription: String) {
         val channel = NotificationChannel(
             CHANNEL_ID,
-            CHANNEL_NAME,
+            channelName,
             NotificationManager.IMPORTANCE_HIGH
         ).apply {
-            description = CHANNEL_DESCRIPTION
+            description = channelDescription
             enableVibration(true)
         }
         val notificationManager =
@@ -35,7 +32,12 @@ class NotificationHelper @Inject constructor(
         notificationManager.createNotificationChannel(channel)
     }
 
-    fun showReminderNotification(noteId: Long, title: String, content: String) {
+    fun showReminderNotification(
+        noteId: Long,
+        title: String,
+        content: String,
+        defaultTitle: String
+    ) {
         val intent = context.packageManager.getLaunchIntentForPackage(context.packageName)?.apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             putExtra("noteId", noteId)
@@ -50,7 +52,7 @@ class NotificationHelper @Inject constructor(
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-            .setContentTitle(title.ifBlank { "Note Reminder" })
+            .setContentTitle(title.ifBlank { defaultTitle })
             .setContentText(content.take(100))
             .setPriority(NotificationCompat.PRIORITY_HIGH)
             .setAutoCancel(true)

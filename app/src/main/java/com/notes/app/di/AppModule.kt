@@ -5,6 +5,7 @@ import androidx.room.Room
 import com.notes.core.common.dispatcher.DefaultDispatcherProvider
 import com.notes.core.common.dispatcher.DispatcherProvider
 import com.notes.data.local.NoteDatabase
+import com.notes.data.network.NetworkSimulator
 import com.notes.data.notification.NotificationHelper
 import com.notes.data.notification.ReminderScheduler
 import com.notes.data.preferences.ThemePreferences
@@ -38,8 +39,17 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideNoteRepository(db: NoteDatabase): NoteRepository {
-        return NoteRepositoryImpl(db.noteDao, db.noteImageDao, db.checklistItemDao)
+    fun provideNetworkSimulator(): NetworkSimulator {
+        return NetworkSimulator()
+    }
+
+    @Provides
+    @Singleton
+    fun provideNoteRepository(
+        db: NoteDatabase,
+        networkSimulator: NetworkSimulator
+    ): NoteRepository {
+        return NoteRepositoryImpl(db.noteDao, db.noteImageDao, db.checklistItemDao, networkSimulator)
     }
 
     @Provides
@@ -50,8 +60,11 @@ object AppModule {
 
     @Provides
     @Singleton
-    fun provideSettingsRepository(themePreferences: ThemePreferences): SettingsRepository {
-        return SettingsRepositoryImpl(themePreferences)
+    fun provideSettingsRepository(
+        themePreferences: ThemePreferences,
+        networkSimulator: NetworkSimulator
+    ): SettingsRepository {
+        return SettingsRepositoryImpl(themePreferences, networkSimulator)
     }
 
     @Provides

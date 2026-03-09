@@ -4,6 +4,7 @@ import androidx.biometric.BiometricManager
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.FragmentActivity
+import com.notes.presentation.R
 
 object BiometricHelper {
 
@@ -17,12 +18,14 @@ object BiometricHelper {
 
     fun authenticate(
         activity: FragmentActivity,
-        title: String = "Unlock Note",
-        subtitle: String = "Authenticate to view this locked note",
+        title: String = activity.getString(R.string.unlock_note_title),
+        subtitle: String = activity.getString(R.string.authenticate_to_view),
         onSuccess: () -> Unit,
         onError: (String) -> Unit
     ) {
         val executor = ContextCompat.getMainExecutor(activity)
+
+        val authErrorMsg = activity.getString(R.string.authentication_error)
 
         val callback = object : BiometricPrompt.AuthenticationCallback() {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
@@ -37,7 +40,7 @@ object BiometricHelper {
 
             override fun onAuthenticationFailed() {
                 super.onAuthenticationFailed()
-                onError("Authentication failed")
+                onError(authErrorMsg)
             }
         }
 

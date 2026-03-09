@@ -31,6 +31,7 @@ import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
@@ -41,7 +42,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
@@ -57,10 +57,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.notes.domain.model.Note
+import com.notes.presentation.R
 import com.notes.presentation.components.CategoryPicker
 import com.notes.presentation.components.ChecklistSection
 import com.notes.presentation.components.DateTimePickerDialog
@@ -116,7 +118,7 @@ fun AddEditNoteScreen(
                     IconButton(onClick = onNavigateBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back",
+                            contentDescription = stringResource(R.string.back),
                             tint = Color.Black.copy(alpha = 0.7f)
                         )
                     }
@@ -126,7 +128,8 @@ fun AddEditNoteScreen(
                     IconButton(onClick = { viewModel.onEvent(AddEditNoteEvent.ToggleLock) }) {
                         Icon(
                             imageVector = if (state.isLocked) Icons.Default.Lock else Icons.Default.LockOpen,
-                            contentDescription = if (state.isLocked) "Unlock note" else "Lock note",
+                            contentDescription = if (state.isLocked) stringResource(R.string.unlock_note)
+                            else stringResource(R.string.lock_note),
                             tint = if (state.isLocked) MaterialTheme.colorScheme.primary
                             else Color.Black.copy(alpha = 0.5f)
                         )
@@ -143,134 +146,154 @@ fun AddEditNoteScreen(
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
                 contentColor = MaterialTheme.colorScheme.onPrimaryContainer
             ) {
-                Icon(
-                    imageVector = Icons.Default.Check,
-                    contentDescription = "Save note"
-                )
+                if (state.isSaving) {
+                    CircularProgressIndicator(
+                        modifier = Modifier.size(24.dp),
+                        color = MaterialTheme.colorScheme.onPrimaryContainer,
+                        strokeWidth = 2.dp
+                    )
+                } else {
+                    Icon(
+                        imageVector = Icons.Default.Check,
+                        contentDescription = stringResource(R.string.save_note)
+                    )
+                }
             }
         },
         snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
     ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(backgroundAnimColor)
-                .padding(paddingValues)
-                .padding(16.dp)
-                .verticalScroll(rememberScrollState())
-        ) {
-            // Color picker row
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                Note.noteColors.forEach { color ->
-                    val isSelected = color == state.color
-                    Box(
-                        modifier = Modifier
-                            .size(40.dp)
-                            .clip(CircleShape)
-                            .background(Color(color))
-                            .border(
-                                width = if (isSelected) 3.dp else 1.dp,
-                                color = if (isSelected) Color.Black
-                                else Color.Black.copy(alpha = 0.2f),
-                                shape = CircleShape
-                            )
-                            .clickable {
-                                viewModel.onEvent(AddEditNoteEvent.ChangeColor(color))
-                            }
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Category picker
-            CategoryPicker(
-                selectedCategory = state.category,
-                onCategorySelected = { viewModel.onEvent(AddEditNoteEvent.ChangeCategory(it)) },
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Title field
-            TransparentTextField(
-                text = state.title.text,
-                hint = state.title.hint,
-                isHintVisible = state.title.isHintVisible,
-                onValueChange = { viewModel.onEvent(AddEditNoteEvent.EnteredTitle(it)) },
-                onFocusChange = { viewModel.onEvent(AddEditNoteEvent.ChangeTitleFocus(it)) },
-                textStyle = MaterialTheme.typography.headlineMedium.copy(color = Color.Black),
-                singleLine = true
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Formatting toolbar
-            FormattingToolbar(
-                isBold = state.formatting.isBold,
-                isItalic = state.formatting.isItalic,
-                isUnderline = state.formatting.isUnderline,
-                onBoldClick = { viewModel.onEvent(AddEditNoteEvent.ToggleBold) },
-                onItalicClick = { viewModel.onEvent(AddEditNoteEvent.ToggleItalic) },
-                onUnderlineClick = { viewModel.onEvent(AddEditNoteEvent.ToggleUnderline) },
-                modifier = Modifier.fillMaxWidth()
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Content field
-            TransparentTextField(
-                text = state.content.text,
-                hint = state.content.hint,
-                isHintVisible = state.content.isHintVisible,
-                onValueChange = { viewModel.onEvent(AddEditNoteEvent.EnteredContent(it)) },
-                onFocusChange = { viewModel.onEvent(AddEditNoteEvent.ChangeContentFocus(it)) },
-                textStyle = MaterialTheme.typography.bodyLarge.copy(color = Color.Black.copy(alpha = 0.8f)),
+        if (state.isLoading) {
+            Box(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .height(300.dp)
-            )
+                    .fillMaxSize()
+                    .background(backgroundAnimColor)
+                    .padding(paddingValues),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
+        } else {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(backgroundAnimColor)
+                    .padding(paddingValues)
+                    .padding(16.dp)
+                    .verticalScroll(rememberScrollState())
+            ) {
+                // Color picker row
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceEvenly
+                ) {
+                    Note.noteColors.forEach { color ->
+                        val isSelected = color == state.color
+                        Box(
+                            modifier = Modifier
+                                .size(40.dp)
+                                .clip(CircleShape)
+                                .background(Color(color))
+                                .border(
+                                    width = if (isSelected) 3.dp else 1.dp,
+                                    color = if (isSelected) Color.Black
+                                    else Color.Black.copy(alpha = 0.2f),
+                                    shape = CircleShape
+                                )
+                                .clickable {
+                                    viewModel.onEvent(AddEditNoteEvent.ChangeColor(color))
+                                }
+                        )
+                    }
+                }
 
-            Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
-            // Image attachments
-            ImageAttachmentSection(
-                images = state.images,
-                onAddImage = { imagePickerLauncher.launch("image/*") },
-                onRemoveImage = { imageId ->
-                    viewModel.onEvent(AddEditNoteEvent.RemoveImage(imageId))
-                },
-                modifier = Modifier.fillMaxWidth()
-            )
+                // Category picker
+                CategoryPicker(
+                    selectedCategory = state.category,
+                    onCategorySelected = { viewModel.onEvent(AddEditNoteEvent.ChangeCategory(it)) },
+                    modifier = Modifier.fillMaxWidth()
+                )
 
-            Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(16.dp))
 
-            // Checklist section
-            ChecklistSection(
-                items = state.checklistItems,
-                onAddItem = { viewModel.onEvent(AddEditNoteEvent.AddChecklistItem) },
-                onToggleItem = { viewModel.onEvent(AddEditNoteEvent.ToggleChecklistItem(it)) },
-                onUpdateItemText = { item, text ->
-                    viewModel.onEvent(AddEditNoteEvent.UpdateChecklistItemText(item, text))
-                },
-                onRemoveItem = { viewModel.onEvent(AddEditNoteEvent.RemoveChecklistItem(it)) },
-                modifier = Modifier.fillMaxWidth()
-            )
+                // Title field
+                TransparentTextField(
+                    text = state.title.text,
+                    hint = stringResource(state.title.hintResId),
+                    isHintVisible = state.title.isHintVisible,
+                    onValueChange = { viewModel.onEvent(AddEditNoteEvent.EnteredTitle(it)) },
+                    onFocusChange = { viewModel.onEvent(AddEditNoteEvent.ChangeTitleFocus(it)) },
+                    textStyle = MaterialTheme.typography.headlineMedium.copy(color = Color.Black),
+                    singleLine = true
+                )
 
-            Spacer(modifier = Modifier.height(16.dp))
+                Spacer(modifier = Modifier.height(8.dp))
 
-            // Reminder section
-            ReminderSection(
-                reminderTime = state.reminderTime,
-                onSetReminder = { showDateTimePicker = true },
-                onClearReminder = { viewModel.onEvent(AddEditNoteEvent.ClearReminder) },
-                modifier = Modifier.fillMaxWidth()
-            )
+                // Formatting toolbar
+                FormattingToolbar(
+                    isBold = state.formatting.isBold,
+                    isItalic = state.formatting.isItalic,
+                    isUnderline = state.formatting.isUnderline,
+                    onBoldClick = { viewModel.onEvent(AddEditNoteEvent.ToggleBold) },
+                    onItalicClick = { viewModel.onEvent(AddEditNoteEvent.ToggleItalic) },
+                    onUnderlineClick = { viewModel.onEvent(AddEditNoteEvent.ToggleUnderline) },
+                    modifier = Modifier.fillMaxWidth()
+                )
 
-            Spacer(modifier = Modifier.height(80.dp))
+                Spacer(modifier = Modifier.height(8.dp))
+
+                // Content field
+                TransparentTextField(
+                    text = state.content.text,
+                    hint = stringResource(state.content.hintResId),
+                    isHintVisible = state.content.isHintVisible,
+                    onValueChange = { viewModel.onEvent(AddEditNoteEvent.EnteredContent(it)) },
+                    onFocusChange = { viewModel.onEvent(AddEditNoteEvent.ChangeContentFocus(it)) },
+                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = Color.Black.copy(alpha = 0.8f)),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(300.dp)
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Image attachments
+                ImageAttachmentSection(
+                    images = state.images,
+                    onAddImage = { imagePickerLauncher.launch("image/*") },
+                    onRemoveImage = { imageId ->
+                        viewModel.onEvent(AddEditNoteEvent.RemoveImage(imageId))
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Checklist section
+                ChecklistSection(
+                    items = state.checklistItems,
+                    onAddItem = { viewModel.onEvent(AddEditNoteEvent.AddChecklistItem) },
+                    onToggleItem = { viewModel.onEvent(AddEditNoteEvent.ToggleChecklistItem(it)) },
+                    onUpdateItemText = { item, text ->
+                        viewModel.onEvent(AddEditNoteEvent.UpdateChecklistItemText(item, text))
+                    },
+                    onRemoveItem = { viewModel.onEvent(AddEditNoteEvent.RemoveChecklistItem(it)) },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Reminder section
+                ReminderSection(
+                    reminderTime = state.reminderTime,
+                    onSetReminder = { showDateTimePicker = true },
+                    onClearReminder = { viewModel.onEvent(AddEditNoteEvent.ClearReminder) },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Spacer(modifier = Modifier.height(80.dp))
+            }
         }
     }
 
@@ -295,7 +318,7 @@ private fun ReminderSection(
 ) {
     Column(modifier = modifier) {
         Text(
-            text = "Reminder",
+            text = stringResource(R.string.reminder_label),
             style = MaterialTheme.typography.titleSmall,
             color = Color.Black.copy(alpha = 0.7f)
         )
@@ -314,7 +337,7 @@ private fun ReminderSection(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = Icons.Default.NotificationsActive,
-                        contentDescription = "Reminder set",
+                        contentDescription = stringResource(R.string.reminder_set),
                         modifier = Modifier.size(20.dp),
                         tint = Color(0xFFE65100)
                     )
@@ -331,7 +354,7 @@ private fun ReminderSection(
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
-                        contentDescription = "Clear reminder",
+                        contentDescription = stringResource(R.string.clear_reminder),
                         modifier = Modifier.size(18.dp),
                         tint = Color(0xFFE65100)
                     )
@@ -344,11 +367,11 @@ private fun ReminderSection(
             ) {
                 Icon(
                     imageVector = Icons.Default.Notifications,
-                    contentDescription = "Set reminder",
+                    contentDescription = stringResource(R.string.set_reminder),
                     modifier = Modifier.size(18.dp)
                 )
                 Spacer(modifier = Modifier.width(8.dp))
-                Text("Set Reminder")
+                Text(stringResource(R.string.set_reminder))
             }
         }
     }
