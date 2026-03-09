@@ -27,6 +27,12 @@ android {
         compose = true
     }
 
+    composeCompiler {
+        stabilityConfigurationFiles.add(
+            project.layout.projectDirectory.file("stability-config.txt"),
+        )
+    }
+
     buildTypes {
         create("benchmark") {
             initWith(buildTypes.getByName("release"))

@@ -1,0 +1,25 @@
+// Classes from :domain module (pure Kotlin JVM — Compose compiler can't analyze them).
+// All are data classes or enums with val-only properties, so they are genuinely immutable.
+com.notes.domain.model.Note
+com.notes.domain.model.NoteCategory
+com.notes.domain.model.NoteImage
+com.notes.domain.model.ChecklistItem
+com.notes.domain.model.NoteFilter
+com.notes.domain.model.NoteFilter.All
+com.notes.domain.model.NoteFilter.Favorites
+com.notes.domain.model.NoteFilter.Trash
+com.notes.domain.model.NoteFilter.ByCategory
+com.notes.domain.model.NoteOrder
+com.notes.domain.model.NoteOrder.Title
+com.notes.domain.model.NoteOrder.Date
+com.notes.domain.model.OrderType
+com.notes.domain.model.OrderType.Ascending
+com.notes.domain.model.OrderType.Descending
+com.notes.domain.model.ThemeMode
+// Kotlin collections used in state — treat as stable when content is stable
+java.util.List
+java.util.Set
+java.util.Map
+kotlin.collections.List
+kotlin.collections.Set
+kotlin.collections.Map

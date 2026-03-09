@@ -86,6 +86,13 @@ dependencies {
     // Lifecycle
     implementation(libs.lifecycle.runtime.compose)
 
+    // Retrofit + OkHttp (for DI module construction)
+    implementation(libs.retrofit.core)
+    implementation(libs.retrofit.converter.moshi)
+    implementation(libs.okhttp.core)
+    implementation(libs.okhttp.logging)
+    implementation(libs.moshi.kotlin)
+
     // Firebase
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)

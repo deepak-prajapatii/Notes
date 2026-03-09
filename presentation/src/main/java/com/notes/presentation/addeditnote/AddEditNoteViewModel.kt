@@ -1,6 +1,7 @@
 package com.notes.presentation.addeditnote
 
 import android.content.Context
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.notes.domain.analytics.AnalyticsEvents
@@ -19,18 +20,21 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import javax.inject.Inject
 
+@Immutable
 data class NoteTextFieldState(
     val text: String = "",
     val hintResId: Int = 0,
     val isHintVisible: Boolean = true,
 )
 
+@Immutable
 data class FormattingState(
     val isBold: Boolean = false,
     val isItalic: Boolean = false,
     val isUnderline: Boolean = false,
 )
 
+@Immutable
 data class AddEditNoteState(
     val title: NoteTextFieldState = NoteTextFieldState(hintResId = R.string.hint_title),
     val content: NoteTextFieldState = NoteTextFieldState(hintResId = R.string.hint_content),

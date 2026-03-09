@@ -18,7 +18,9 @@
       "Bash(git rm -r --cached .kotlin/)",
       "Bash(git rm -r --cached .idea/caches/ .idea/misc.xml .idea/appInsightsSettings.xml)",
       "Bash(xargs git rm --cached -q)",
-      "Bash(xargs -0 git rm --cached -q)"
+      "Bash(xargs -0 git rm --cached -q)",
+      "Bash(./gradlew spotlessApply)",
+      "Bash(./gradlew spotlessCheck)"
     ]
   }
 }

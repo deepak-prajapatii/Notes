@@ -49,6 +49,16 @@ dependencies {
     // WorkManager
     implementation(libs.work.runtime.ktx)
 
+    // Retrofit + OkHttp
+    implementation(libs.retrofit.core)
+    implementation(libs.retrofit.converter.moshi)
+    implementation(libs.okhttp.core)
+    implementation(libs.okhttp.logging)
+
+    // Moshi (JSON parsing)
+    implementation(libs.moshi.kotlin)
+    ksp(libs.moshi.codegen)
+
     // Firebase
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.analytics)
