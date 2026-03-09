@@ -31,14 +31,15 @@ import java.util.Calendar
 @Composable
 fun DateTimePickerDialog(
     onDismiss: () -> Unit,
-    onDateTimeSelected: (Long) -> Unit
+    onDateTimeSelected: (Long) -> Unit,
 ) {
     var showTimePicker by remember { mutableStateOf(false) }
     var selectedDateMillis by remember { mutableStateOf<Long?>(null) }
 
-    val datePickerState = rememberDatePickerState(
-        initialSelectedDateMillis = System.currentTimeMillis()
-    )
+    val datePickerState =
+        rememberDatePickerState(
+            initialSelectedDateMillis = System.currentTimeMillis(),
+        )
 
     if (!showTimePicker) {
         // Step 1: Date picker
@@ -51,7 +52,7 @@ fun DateTimePickerDialog(
                         if (selectedDateMillis != null) {
                             showTimePicker = true
                         }
-                    }
+                    },
                 ) {
                     Text(stringResource(R.string.next))
                 }
@@ -60,30 +61,31 @@ fun DateTimePickerDialog(
                 TextButton(onClick = onDismiss) {
                     Text(stringResource(R.string.cancel))
                 }
-            }
+            },
         ) {
             DatePicker(state = datePickerState)
         }
     } else {
         // Step 2: Time picker
         val calendar = Calendar.getInstance()
-        val timePickerState = rememberTimePickerState(
-            initialHour = calendar.get(Calendar.HOUR_OF_DAY),
-            initialMinute = calendar.get(Calendar.MINUTE)
-        )
+        val timePickerState =
+            rememberTimePickerState(
+                initialHour = calendar.get(Calendar.HOUR_OF_DAY),
+                initialMinute = calendar.get(Calendar.MINUTE),
+            )
 
         AlertDialog(
             onDismissRequest = onDismiss,
             title = {
                 Text(
                     text = stringResource(R.string.select_time),
-                    style = MaterialTheme.typography.titleMedium
+                    style = MaterialTheme.typography.titleMedium,
                 )
             },
             text = {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     TimePicker(state = timePickerState)
                 }
@@ -92,17 +94,18 @@ fun DateTimePickerDialog(
                 TextButton(
                     onClick = {
                         selectedDateMillis?.let { dateMillis ->
-                            val cal = Calendar.getInstance().apply {
-                                timeInMillis = dateMillis
-                                set(Calendar.HOUR_OF_DAY, timePickerState.hour)
-                                set(Calendar.MINUTE, timePickerState.minute)
-                                set(Calendar.SECOND, 0)
-                                set(Calendar.MILLISECOND, 0)
-                            }
+                            val cal =
+                                Calendar.getInstance().apply {
+                                    timeInMillis = dateMillis
+                                    set(Calendar.HOUR_OF_DAY, timePickerState.hour)
+                                    set(Calendar.MINUTE, timePickerState.minute)
+                                    set(Calendar.SECOND, 0)
+                                    set(Calendar.MILLISECOND, 0)
+                                }
                             onDateTimeSelected(cal.timeInMillis)
                         }
                         onDismiss()
-                    }
+                    },
                 ) {
                     Text(stringResource(R.string.set_reminder))
                 }
@@ -117,7 +120,7 @@ fun DateTimePickerDialog(
                         Text(stringResource(R.string.cancel))
                     }
                 }
-            }
+            },
         )
     }
 }

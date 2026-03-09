@@ -22,63 +22,63 @@ import org.junit.runner.RunWith
  */
 @RunWith(AndroidJUnit4::class)
 class BaselineProfileGenerator {
-
     @get:Rule
     val baselineProfileRule = BaselineProfileRule()
 
     @Test
-    fun generateBaselineProfile() = baselineProfileRule.collect(
-        packageName = PACKAGE_NAME,
-        stableIterations = 2,
-        maxIterations = 8
-    ) {
-        // --- Critical Journey 1: App startup ---
-        pressHome()
-        startActivityAndWait()
+    fun generateBaselineProfile() =
+        baselineProfileRule.collect(
+            packageName = PACKAGE_NAME,
+            stableIterations = 2,
+            maxIterations = 8,
+        ) {
+            // --- Critical Journey 1: App startup ---
+            pressHome()
+            startActivityAndWait()
 
-        // --- Critical Journey 2: Scroll through notes ---
-        device.wait(Until.hasObject(By.res("note_list")), 5_000)
-        val noteList = device.findObject(By.res("note_list"))
-        noteList?.let {
-            it.setGestureMargin(device.displayWidth / 5)
-            it.fling(Direction.DOWN)
+            // --- Critical Journey 2: Scroll through notes ---
+            device.wait(Until.hasObject(By.res("note_list")), 5_000)
+            val noteList = device.findObject(By.res("note_list"))
+            noteList?.let {
+                it.setGestureMargin(device.displayWidth / 5)
+                it.fling(Direction.DOWN)
+                device.waitForIdle()
+                it.fling(Direction.UP)
+                device.waitForIdle()
+            }
+
+            // --- Critical Journey 3: Navigate to Add/Edit Note ---
+            val fab = device.findObject(By.desc("Add note"))
+            fab?.click()
             device.waitForIdle()
-            it.fling(Direction.UP)
+            device.wait(Until.hasObject(By.desc("Save note")), 3_000)
+
+            // Navigate back
+            val backButton = device.findObject(By.desc("Back"))
+            backButton?.click()
+            device.waitForIdle()
+            device.wait(Until.hasObject(By.desc("Add note")), 3_000)
+
+            // --- Critical Journey 4: Open filter and sort sections ---
+            val filterButton = device.findObject(By.desc("Filter notes"))
+            filterButton?.click()
+            device.waitForIdle()
+
+            val sortButton = device.findObject(By.desc("Sort notes"))
+            sortButton?.click()
+            device.waitForIdle()
+
+            // --- Critical Journey 5: Navigate to Trash ---
+            val trashButton = device.findObject(By.desc("Trash"))
+            trashButton?.click()
+            device.waitForIdle()
+            device.wait(Until.hasObject(By.text("Trash")), 3_000)
+
+            // Navigate back to home
+            val trashBack = device.findObject(By.desc("Back"))
+            trashBack?.click()
             device.waitForIdle()
         }
-
-        // --- Critical Journey 3: Navigate to Add/Edit Note ---
-        val fab = device.findObject(By.desc("Add note"))
-        fab?.click()
-        device.waitForIdle()
-        device.wait(Until.hasObject(By.desc("Save note")), 3_000)
-
-        // Navigate back
-        val backButton = device.findObject(By.desc("Back"))
-        backButton?.click()
-        device.waitForIdle()
-        device.wait(Until.hasObject(By.desc("Add note")), 3_000)
-
-        // --- Critical Journey 4: Open filter and sort sections ---
-        val filterButton = device.findObject(By.desc("Filter notes"))
-        filterButton?.click()
-        device.waitForIdle()
-
-        val sortButton = device.findObject(By.desc("Sort notes"))
-        sortButton?.click()
-        device.waitForIdle()
-
-        // --- Critical Journey 5: Navigate to Trash ---
-        val trashButton = device.findObject(By.desc("Trash"))
-        trashButton?.click()
-        device.waitForIdle()
-        device.wait(Until.hasObject(By.text("Trash")), 3_000)
-
-        // Navigate back to home
-        val trashBack = device.findObject(By.desc("Back"))
-        trashBack?.click()
-        device.waitForIdle()
-    }
 
     companion object {
         private const val PACKAGE_NAME = "com.notes.app"

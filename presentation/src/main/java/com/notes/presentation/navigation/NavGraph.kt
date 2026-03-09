@@ -25,35 +25,36 @@ fun NavGraph(analyticsTracker: AnalyticsTracker) {
     LaunchedEffect(navController) {
         navController.currentBackStackEntryFlow.collect { entry ->
             val route = entry.destination.route ?: return@collect
-            val screenName = when {
-                route.startsWith(Screen.NoteList.route) -> AnalyticsEvents.Screen.NOTE_LIST
-                route.startsWith(Screen.AddEditNote.route) -> AnalyticsEvents.Screen.ADD_EDIT_NOTE
-                route.startsWith(Screen.Trash.route) -> AnalyticsEvents.Screen.TRASH
-                route.startsWith(Screen.Settings.route) -> AnalyticsEvents.Screen.SETTINGS
-                else -> route
-            }
+            val screenName =
+                when {
+                    route.startsWith(Screen.NoteList.route) -> AnalyticsEvents.Screen.NOTE_LIST
+                    route.startsWith(Screen.AddEditNote.route) -> AnalyticsEvents.Screen.ADD_EDIT_NOTE
+                    route.startsWith(Screen.Trash.route) -> AnalyticsEvents.Screen.TRASH
+                    route.startsWith(Screen.Settings.route) -> AnalyticsEvents.Screen.SETTINGS
+                    else -> route
+                }
             analyticsTracker.trackScreen(screenName)
         }
     }
 
     NavHost(
         navController = navController,
-        startDestination = Screen.NoteList.route
+        startDestination = Screen.NoteList.route,
     ) {
         composable(
             route = Screen.NoteList.route,
             enterTransition = { fadeIn(animationSpec = tween(300)) },
-            exitTransition = { fadeOut(animationSpec = tween(300)) }
+            exitTransition = { fadeOut(animationSpec = tween(300)) },
         ) {
             NoteListScreen(
                 onNavigateToAddNote = {
                     navController.navigate(
-                        Screen.AddEditNote.route + "?noteId=-1&noteColor=-1"
+                        Screen.AddEditNote.route + "?noteId=-1&noteColor=-1",
                     )
                 },
                 onNavigateToEditNote = { noteId, noteColor ->
                     navController.navigate(
-                        Screen.AddEditNote.route + "?noteId=$noteId&noteColor=$noteColor"
+                        Screen.AddEditNote.route + "?noteId=$noteId&noteColor=$noteColor",
                     )
                 },
                 onNavigateToTrash = {
@@ -61,33 +62,34 @@ fun NavGraph(analyticsTracker: AnalyticsTracker) {
                 },
                 onNavigateToSettings = {
                     navController.navigate(Screen.Settings.route)
-                }
+                },
             )
         }
         composable(
             route = Screen.AddEditNote.route + "?noteId={noteId}&noteColor={noteColor}",
-            arguments = listOf(
-                navArgument("noteId") {
-                    type = NavType.LongType
-                    defaultValue = -1L
-                },
-                navArgument("noteColor") {
-                    type = NavType.IntType
-                    defaultValue = -1
-                }
-            ),
+            arguments =
+                listOf(
+                    navArgument("noteId") {
+                        type = NavType.LongType
+                        defaultValue = -1L
+                    },
+                    navArgument("noteColor") {
+                        type = NavType.IntType
+                        defaultValue = -1
+                    },
+                ),
             enterTransition = {
                 slideIntoContainer(
                     AnimatedContentTransitionScope.SlideDirection.Left,
-                    animationSpec = tween(300)
+                    animationSpec = tween(300),
                 )
             },
             exitTransition = {
                 slideOutOfContainer(
                     AnimatedContentTransitionScope.SlideDirection.Right,
-                    animationSpec = tween(300)
+                    animationSpec = tween(300),
                 )
-            }
+            },
         ) {
             AddEditNoteScreen(onNavigateBack = { navController.popBackStack() })
         }
@@ -96,15 +98,15 @@ fun NavGraph(analyticsTracker: AnalyticsTracker) {
             enterTransition = {
                 slideIntoContainer(
                     AnimatedContentTransitionScope.SlideDirection.Left,
-                    animationSpec = tween(300)
+                    animationSpec = tween(300),
                 )
             },
             exitTransition = {
                 slideOutOfContainer(
                     AnimatedContentTransitionScope.SlideDirection.Right,
-                    animationSpec = tween(300)
+                    animationSpec = tween(300),
                 )
-            }
+            },
         ) {
             TrashScreen(onNavigateBack = { navController.popBackStack() })
         }
@@ -113,15 +115,15 @@ fun NavGraph(analyticsTracker: AnalyticsTracker) {
             enterTransition = {
                 slideIntoContainer(
                     AnimatedContentTransitionScope.SlideDirection.Left,
-                    animationSpec = tween(300)
+                    animationSpec = tween(300),
                 )
             },
             exitTransition = {
                 slideOutOfContainer(
                     AnimatedContentTransitionScope.SlideDirection.Right,
-                    animationSpec = tween(300)
+                    animationSpec = tween(300),
                 )
-            }
+            },
         ) {
             SettingsScreen(onNavigateBack = { navController.popBackStack() })
         }

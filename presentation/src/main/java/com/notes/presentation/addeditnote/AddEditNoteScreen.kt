@@ -77,7 +77,7 @@ import java.util.Locale
 @Composable
 fun AddEditNoteScreen(
     onNavigateBack: () -> Unit,
-    viewModel: AddEditNoteViewModel = hiltViewModel()
+    viewModel: AddEditNoteViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -86,16 +86,17 @@ fun AddEditNoteScreen(
     val backgroundAnimColor by animateColorAsState(
         targetValue = Color(state.color),
         animationSpec = tween(durationMillis = 500),
-        label = "bg_color"
+        label = "bg_color",
     )
 
-    val imagePickerLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.GetContent()
-    ) { uri: Uri? ->
-        uri?.let {
-            viewModel.onEvent(AddEditNoteEvent.AddImage(it.toString()))
+    val imagePickerLauncher =
+        rememberLauncherForActivityResult(
+            contract = ActivityResultContracts.GetContent(),
+        ) { uri: Uri? ->
+            uri?.let {
+                viewModel.onEvent(AddEditNoteEvent.AddImage(it.toString()))
+            }
         }
-    }
 
     LaunchedEffect(true) {
         viewModel.effect.collectLatest { effect ->
@@ -119,7 +120,7 @@ fun AddEditNoteScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.back),
-                            tint = Color.Black.copy(alpha = 0.7f)
+                            tint = Color.Black.copy(alpha = 0.7f),
                         )
                     }
                 },
@@ -128,80 +129,95 @@ fun AddEditNoteScreen(
                     IconButton(onClick = { viewModel.onEvent(AddEditNoteEvent.ToggleLock) }) {
                         Icon(
                             imageVector = if (state.isLocked) Icons.Default.Lock else Icons.Default.LockOpen,
-                            contentDescription = if (state.isLocked) stringResource(R.string.unlock_note)
-                            else stringResource(R.string.lock_note),
-                            tint = if (state.isLocked) MaterialTheme.colorScheme.primary
-                            else Color.Black.copy(alpha = 0.5f)
+                            contentDescription =
+                                if (state.isLocked) {
+                                    stringResource(R.string.unlock_note)
+                                } else {
+                                    stringResource(R.string.lock_note)
+                                },
+                            tint =
+                                if (state.isLocked) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    Color.Black.copy(alpha = 0.5f)
+                                },
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color.Transparent
-                )
+                colors =
+                    TopAppBarDefaults.topAppBarColors(
+                        containerColor = Color.Transparent,
+                    ),
             )
         },
         floatingActionButton = {
             FloatingActionButton(
                 onClick = { viewModel.onEvent(AddEditNoteEvent.SaveNote) },
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
             ) {
                 if (state.isSaving) {
                     CircularProgressIndicator(
                         modifier = Modifier.size(24.dp),
                         color = MaterialTheme.colorScheme.onPrimaryContainer,
-                        strokeWidth = 2.dp
+                        strokeWidth = 2.dp,
                     )
                 } else {
                     Icon(
                         imageVector = Icons.Default.Check,
-                        contentDescription = stringResource(R.string.save_note)
+                        contentDescription = stringResource(R.string.save_note),
                     )
                 }
             }
         },
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     ) { paddingValues ->
         if (state.isLoading) {
             Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(backgroundAnimColor)
-                    .padding(paddingValues),
-                contentAlignment = Alignment.Center
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .background(backgroundAnimColor)
+                        .padding(paddingValues),
+                contentAlignment = Alignment.Center,
             ) {
                 CircularProgressIndicator()
             }
         } else {
             Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(backgroundAnimColor)
-                    .padding(paddingValues)
-                    .padding(16.dp)
-                    .verticalScroll(rememberScrollState())
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .background(backgroundAnimColor)
+                        .padding(paddingValues)
+                        .padding(16.dp)
+                        .verticalScroll(rememberScrollState()),
             ) {
                 // Color picker row
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceEvenly
+                    horizontalArrangement = Arrangement.SpaceEvenly,
                 ) {
                     Note.noteColors.forEach { color ->
                         val isSelected = color == state.color
                         Box(
-                            modifier = Modifier
-                                .size(40.dp)
-                                .clip(CircleShape)
-                                .background(Color(color))
-                                .border(
-                                    width = if (isSelected) 3.dp else 1.dp,
-                                    color = if (isSelected) Color.Black
-                                    else Color.Black.copy(alpha = 0.2f),
-                                    shape = CircleShape
-                                )
-                                .clickable {
-                                    viewModel.onEvent(AddEditNoteEvent.ChangeColor(color))
-                                }
+                            modifier =
+                                Modifier
+                                    .size(40.dp)
+                                    .clip(CircleShape)
+                                    .background(Color(color))
+                                    .border(
+                                        width = if (isSelected) 3.dp else 1.dp,
+                                        color =
+                                            if (isSelected) {
+                                                Color.Black
+                                            } else {
+                                                Color.Black.copy(alpha = 0.2f)
+                                            },
+                                        shape = CircleShape,
+                                    ).clickable {
+                                        viewModel.onEvent(AddEditNoteEvent.ChangeColor(color))
+                                    },
                         )
                     }
                 }
@@ -212,7 +228,7 @@ fun AddEditNoteScreen(
                 CategoryPicker(
                     selectedCategory = state.category,
                     onCategorySelected = { viewModel.onEvent(AddEditNoteEvent.ChangeCategory(it)) },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -225,7 +241,7 @@ fun AddEditNoteScreen(
                     onValueChange = { viewModel.onEvent(AddEditNoteEvent.EnteredTitle(it)) },
                     onFocusChange = { viewModel.onEvent(AddEditNoteEvent.ChangeTitleFocus(it)) },
                     textStyle = MaterialTheme.typography.headlineMedium.copy(color = Color.Black),
-                    singleLine = true
+                    singleLine = true,
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -238,7 +254,7 @@ fun AddEditNoteScreen(
                     onBoldClick = { viewModel.onEvent(AddEditNoteEvent.ToggleBold) },
                     onItalicClick = { viewModel.onEvent(AddEditNoteEvent.ToggleItalic) },
                     onUnderlineClick = { viewModel.onEvent(AddEditNoteEvent.ToggleUnderline) },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -251,9 +267,10 @@ fun AddEditNoteScreen(
                     onValueChange = { viewModel.onEvent(AddEditNoteEvent.EnteredContent(it)) },
                     onFocusChange = { viewModel.onEvent(AddEditNoteEvent.ChangeContentFocus(it)) },
                     textStyle = MaterialTheme.typography.bodyLarge.copy(color = Color.Black.copy(alpha = 0.8f)),
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(300.dp)
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .height(300.dp),
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -265,7 +282,7 @@ fun AddEditNoteScreen(
                     onRemoveImage = { imageId ->
                         viewModel.onEvent(AddEditNoteEvent.RemoveImage(imageId))
                     },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -279,7 +296,7 @@ fun AddEditNoteScreen(
                         viewModel.onEvent(AddEditNoteEvent.UpdateChecklistItemText(item, text))
                     },
                     onRemoveItem = { viewModel.onEvent(AddEditNoteEvent.RemoveChecklistItem(it)) },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
 
                 Spacer(modifier = Modifier.height(16.dp))
@@ -289,7 +306,7 @@ fun AddEditNoteScreen(
                     reminderTime = state.reminderTime,
                     onSetReminder = { showDateTimePicker = true },
                     onClearReminder = { viewModel.onEvent(AddEditNoteEvent.ClearReminder) },
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
                 )
 
                 Spacer(modifier = Modifier.height(80.dp))
@@ -304,7 +321,7 @@ fun AddEditNoteScreen(
             onDateTimeSelected = { timeMillis ->
                 viewModel.onEvent(AddEditNoteEvent.SetReminder(timeMillis))
                 showDateTimePicker = false
-            }
+            },
         )
     }
 }
@@ -314,61 +331,62 @@ private fun ReminderSection(
     reminderTime: Long?,
     onSetReminder: () -> Unit,
     onClearReminder: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
         Text(
             text = stringResource(R.string.reminder_label),
             style = MaterialTheme.typography.titleSmall,
-            color = Color.Black.copy(alpha = 0.7f)
+            color = Color.Black.copy(alpha = 0.7f),
         )
         Spacer(modifier = Modifier.height(8.dp))
 
         if (reminderTime != null) {
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(Color(0xFFFFF3E0))
-                    .padding(12.dp),
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(Color(0xFFFFF3E0))
+                        .padding(12.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.SpaceBetween,
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = Icons.Default.NotificationsActive,
                         contentDescription = stringResource(R.string.reminder_set),
                         modifier = Modifier.size(20.dp),
-                        tint = Color(0xFFE65100)
+                        tint = Color(0xFFE65100),
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = formatReminderTime(reminderTime),
                         style = MaterialTheme.typography.bodyMedium,
-                        color = Color(0xFFE65100)
+                        color = Color(0xFFE65100),
                     )
                 }
                 IconButton(
                     onClick = onClearReminder,
-                    modifier = Modifier.size(32.dp)
+                    modifier = Modifier.size(32.dp),
                 ) {
                     Icon(
                         imageVector = Icons.Default.Close,
                         contentDescription = stringResource(R.string.clear_reminder),
                         modifier = Modifier.size(18.dp),
-                        tint = Color(0xFFE65100)
+                        tint = Color(0xFFE65100),
                     )
                 }
             }
         } else {
             OutlinedButton(
                 onClick = onSetReminder,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             ) {
                 Icon(
                     imageVector = Icons.Default.Notifications,
                     contentDescription = stringResource(R.string.set_reminder),
-                    modifier = Modifier.size(18.dp)
+                    modifier = Modifier.size(18.dp),
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(stringResource(R.string.set_reminder))
@@ -391,7 +409,7 @@ private fun TransparentTextField(
     onFocusChange: (androidx.compose.ui.focus.FocusState) -> Unit,
     textStyle: androidx.compose.ui.text.TextStyle,
     modifier: Modifier = Modifier,
-    singleLine: Boolean = false
+    singleLine: Boolean = false,
 ) {
     Box(modifier = modifier) {
         TextField(
@@ -399,22 +417,24 @@ private fun TransparentTextField(
             onValueChange = onValueChange,
             singleLine = singleLine,
             textStyle = textStyle,
-            modifier = Modifier
-                .fillMaxWidth()
-                .onFocusChanged { onFocusChange(it) },
-            colors = TextFieldDefaults.colors(
-                focusedContainerColor = Color.Transparent,
-                unfocusedContainerColor = Color.Transparent,
-                focusedIndicatorColor = Color.Transparent,
-                unfocusedIndicatorColor = Color.Transparent,
-                cursorColor = Color.Black
-            )
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .onFocusChanged { onFocusChange(it) },
+            colors =
+                TextFieldDefaults.colors(
+                    focusedContainerColor = Color.Transparent,
+                    unfocusedContainerColor = Color.Transparent,
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent,
+                    cursorColor = Color.Black,
+                ),
         )
         if (isHintVisible) {
             Text(
                 text = hint,
                 style = textStyle.copy(color = Color.Black.copy(alpha = 0.4f)),
-                modifier = Modifier.padding(start = 16.dp, top = 16.dp)
+                modifier = Modifier.padding(start = 16.dp, top = 16.dp),
             )
         }
     }

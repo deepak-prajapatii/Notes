@@ -22,13 +22,13 @@ import com.notes.presentation.R
 fun CategoryPicker(
     selectedCategory: NoteCategory,
     onCategorySelected: (NoteCategory) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
         Text(
             text = stringResource(R.string.category),
             style = MaterialTheme.typography.labelLarge,
-            color = Color.Black.copy(alpha = 0.7f)
+            color = Color.Black.copy(alpha = 0.7f),
         )
         Spacer(modifier = Modifier.height(8.dp))
         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -37,10 +37,11 @@ fun CategoryPicker(
                     selected = category == selectedCategory,
                     onClick = { onCategorySelected(category) },
                     label = { Text(category.displayName) },
-                    colors = FilterChipDefaults.filterChipColors(
-                        selectedContainerColor = Color(category.colorHex),
-                        selectedLabelColor = Color.White
-                    )
+                    colors =
+                        FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = Color(category.colorHex),
+                            selectedLabelColor = Color.White,
+                        ),
                 )
             }
         }

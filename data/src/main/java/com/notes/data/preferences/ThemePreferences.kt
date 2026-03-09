@@ -13,23 +13,26 @@ import javax.inject.Inject
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
-class ThemePreferences @Inject constructor(
-    private val context: Context
-) {
-    private val themeKey = stringPreferencesKey("theme_mode")
+class ThemePreferences
+    @Inject
+    constructor(
+        private val context: Context,
+    ) {
+        private val themeKey = stringPreferencesKey("theme_mode")
 
-    val themeMode: Flow<ThemeMode> = context.dataStore.data.map { preferences ->
-        val value = preferences[themeKey] ?: ThemeMode.SYSTEM.name
-        try {
-            ThemeMode.valueOf(value)
-        } catch (e: IllegalArgumentException) {
-            ThemeMode.SYSTEM
+        val themeMode: Flow<ThemeMode> =
+            context.dataStore.data.map { preferences ->
+                val value = preferences[themeKey] ?: ThemeMode.SYSTEM.name
+                try {
+                    ThemeMode.valueOf(value)
+                } catch (e: IllegalArgumentException) {
+                    ThemeMode.SYSTEM
+                }
+            }
+
+        suspend fun setThemeMode(mode: ThemeMode) {
+            context.dataStore.edit { preferences ->
+                preferences[themeKey] = mode.name
+            }
         }
     }
-
-    suspend fun setThemeMode(mode: ThemeMode) {
-        context.dataStore.edit { preferences ->
-            preferences[themeKey] = mode.name
-        }
-    }
-}

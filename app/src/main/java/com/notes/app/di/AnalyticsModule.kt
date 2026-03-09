@@ -24,33 +24,27 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object AnalyticsModule {
+    @Provides
+    @Singleton
+    fun provideFirebaseAnalytics(app: Application): FirebaseAnalytics = FirebaseAnalytics.getInstance(app)
 
     @Provides
     @Singleton
-    fun provideFirebaseAnalytics(app: Application): FirebaseAnalytics {
-        return FirebaseAnalytics.getInstance(app)
-    }
-
-    @Provides
-    @Singleton
-    fun provideFirebaseAnalyticsTracker(
-        firebaseAnalytics: FirebaseAnalytics
-    ): FirebaseAnalyticsTracker {
-        return FirebaseAnalyticsTracker(firebaseAnalytics)
-    }
+    fun provideFirebaseAnalyticsTracker(firebaseAnalytics: FirebaseAnalytics): FirebaseAnalyticsTracker =
+        FirebaseAnalyticsTracker(firebaseAnalytics)
 
     @Provides
     @Singleton
     fun provideAnalyticsTracker(
-        firebaseTracker: FirebaseAnalyticsTracker
+        firebaseTracker: FirebaseAnalyticsTracker,
         // To add more providers, add them as parameters here:
         // mixpanelTracker: MixpanelAnalyticsTracker
-    ): AnalyticsTracker {
-        return CompositeAnalyticsTracker(
-            trackers = listOf(
-                firebaseTracker
-                // mixpanelTracker
-            )
+    ): AnalyticsTracker =
+        CompositeAnalyticsTracker(
+            trackers =
+                listOf(
+                    firebaseTracker,
+                    // mixpanelTracker
+                ),
         )
-    }
 }

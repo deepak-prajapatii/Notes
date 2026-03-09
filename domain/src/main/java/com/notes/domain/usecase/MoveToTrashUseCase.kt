@@ -4,10 +4,12 @@ import com.notes.domain.model.Note
 import com.notes.domain.repository.NoteRepository
 import javax.inject.Inject
 
-class MoveToTrashUseCase @Inject constructor(
-    private val repository: NoteRepository
-) {
-    suspend operator fun invoke(note: Note) {
-        repository.moveToTrash(note)
+class MoveToTrashUseCase
+    @Inject
+    constructor(
+        private val repository: NoteRepository,
+    ) {
+        suspend operator fun invoke(note: Note) {
+            repository.moveToTrash(note)
+        }
     }
-}

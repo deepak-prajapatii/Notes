@@ -7,7 +7,6 @@ import javax.inject.Inject
 
 @HiltAndroidApp
 class NotesApp : Application() {
-
     @Inject
     lateinit var notificationHelper: NotificationHelper
 
@@ -15,7 +14,7 @@ class NotesApp : Application() {
         super.onCreate()
         notificationHelper.createNotificationChannel(
             channelName = getString(com.notes.presentation.R.string.reminder_channel_name),
-            channelDescription = getString(com.notes.presentation.R.string.reminder_channel_description)
+            channelDescription = getString(com.notes.presentation.R.string.reminder_channel_description),
         )
     }
 }

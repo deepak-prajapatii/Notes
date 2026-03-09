@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface NoteImageDao {
-
     @Query("SELECT * FROM note_images WHERE note_id = :noteId ORDER BY position ASC")
     fun getImagesForNote(noteId: Long): Flow<List<NoteImageEntity>>
 

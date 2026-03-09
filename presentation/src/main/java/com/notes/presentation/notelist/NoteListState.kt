@@ -13,5 +13,5 @@ data class NoteListState(
     val isFilterSectionVisible: Boolean = false,
     val searchQuery: String = "",
     val isLoading: Boolean = true,
-    val error: String? = null
+    val error: String? = null,
 )

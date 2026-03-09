@@ -1,7 +1,6 @@
 package com.notes.domain.analytics
 
 object AnalyticsEvents {
-
     // Screen names
     object Screen {
         const val NOTE_LIST = "note_list"

@@ -4,10 +4,12 @@ import com.notes.domain.model.Note
 import com.notes.domain.repository.NoteRepository
 import javax.inject.Inject
 
-class TogglePinUseCase @Inject constructor(
-    private val repository: NoteRepository
-) {
-    suspend operator fun invoke(note: Note) {
-        repository.insertNote(note.copy(isPinned = !note.isPinned))
+class TogglePinUseCase
+    @Inject
+    constructor(
+        private val repository: NoteRepository,
+    ) {
+        suspend operator fun invoke(note: Note) {
+            repository.insertNote(note.copy(isPinned = !note.isPinned))
+        }
     }
-}

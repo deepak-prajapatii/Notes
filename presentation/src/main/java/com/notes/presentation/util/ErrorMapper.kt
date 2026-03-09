@@ -6,9 +6,11 @@ import com.notes.domain.model.NetworkException
 import com.notes.presentation.R
 
 object ErrorMapper {
-
-    fun mapToMessage(throwable: Throwable, context: Context): String {
-        return when (throwable) {
+    fun mapToMessage(
+        throwable: Throwable,
+        context: Context,
+    ): String =
+        when (throwable) {
             is NetworkException.UnauthorizedException ->
                 context.getString(R.string.error_unauthorized)
             is NetworkException.ForbiddenException ->
@@ -26,10 +28,9 @@ object ErrorMapper {
             else ->
                 context.getString(R.string.error_unknown)
         }
-    }
 
-    fun mapToResId(throwable: Throwable): Int {
-        return when (throwable) {
+    fun mapToResId(throwable: Throwable): Int =
+        when (throwable) {
             is NetworkException.UnauthorizedException -> R.string.error_unauthorized
             is NetworkException.ForbiddenException -> R.string.error_forbidden
             is NetworkException.NotFoundException -> R.string.error_not_found
@@ -38,5 +39,4 @@ object ErrorMapper {
             is NetworkException.NoInternetException -> R.string.error_no_internet
             else -> R.string.error_unknown
         }
-    }
 }

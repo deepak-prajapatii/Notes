@@ -1,8 +1,6 @@
 package com.notes.benchmark
 
 import androidx.benchmark.macro.CompilationMode
-import androidx.benchmark.macro.ExperimentalMetricApi
-import androidx.benchmark.macro.MacrobenchmarkScope
 import androidx.benchmark.macro.StartupMode
 import androidx.benchmark.macro.StartupTimingMetric
 import androidx.benchmark.macro.junit4.MacrobenchmarkRule
@@ -23,45 +21,47 @@ import org.junit.runner.RunWith
  */
 @RunWith(AndroidJUnit4::class)
 class StartupBenchmark {
-
     @get:Rule
     val benchmarkRule = MacrobenchmarkRule()
 
     @Test
-    fun startupCold() = benchmarkRule.measureRepeated(
-        packageName = PACKAGE_NAME,
-        metrics = listOf(StartupTimingMetric()),
-        iterations = 5,
-        startupMode = StartupMode.COLD,
-        compilationMode = CompilationMode.DEFAULT
-    ) {
-        pressHome()
-        startActivityAndWait()
-    }
+    fun startupCold() =
+        benchmarkRule.measureRepeated(
+            packageName = PACKAGE_NAME,
+            metrics = listOf(StartupTimingMetric()),
+            iterations = 5,
+            startupMode = StartupMode.COLD,
+            compilationMode = CompilationMode.DEFAULT,
+        ) {
+            pressHome()
+            startActivityAndWait()
+        }
 
     @Test
-    fun startupWarm() = benchmarkRule.measureRepeated(
-        packageName = PACKAGE_NAME,
-        metrics = listOf(StartupTimingMetric()),
-        iterations = 5,
-        startupMode = StartupMode.WARM,
-        compilationMode = CompilationMode.DEFAULT
-    ) {
-        pressHome()
-        startActivityAndWait()
-    }
+    fun startupWarm() =
+        benchmarkRule.measureRepeated(
+            packageName = PACKAGE_NAME,
+            metrics = listOf(StartupTimingMetric()),
+            iterations = 5,
+            startupMode = StartupMode.WARM,
+            compilationMode = CompilationMode.DEFAULT,
+        ) {
+            pressHome()
+            startActivityAndWait()
+        }
 
     @Test
-    fun startupHot() = benchmarkRule.measureRepeated(
-        packageName = PACKAGE_NAME,
-        metrics = listOf(StartupTimingMetric()),
-        iterations = 5,
-        startupMode = StartupMode.HOT,
-        compilationMode = CompilationMode.DEFAULT
-    ) {
-        pressHome()
-        startActivityAndWait()
-    }
+    fun startupHot() =
+        benchmarkRule.measureRepeated(
+            packageName = PACKAGE_NAME,
+            metrics = listOf(StartupTimingMetric()),
+            iterations = 5,
+            startupMode = StartupMode.HOT,
+            compilationMode = CompilationMode.DEFAULT,
+        ) {
+            pressHome()
+            startActivityAndWait()
+        }
 
     companion object {
         private const val PACKAGE_NAME = "com.notes.app"

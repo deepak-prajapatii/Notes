@@ -9,7 +9,6 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface NoteDao {
-
     @Query("SELECT * FROM notes WHERE is_deleted = 0")
     fun getNotes(): Flow<List<NoteEntity>>
 
@@ -26,7 +25,10 @@ interface NoteDao {
     suspend fun deleteNote(note: NoteEntity)
 
     @Query("UPDATE notes SET is_deleted = 1, deleted_at = :deletedAt WHERE id = :noteId")
-    suspend fun moveToTrash(noteId: Long, deletedAt: Long)
+    suspend fun moveToTrash(
+        noteId: Long,
+        deletedAt: Long,
+    )
 
     @Query("UPDATE notes SET is_deleted = 0, deleted_at = NULL WHERE id = :noteId")
     suspend fun restoreFromTrash(noteId: Long)

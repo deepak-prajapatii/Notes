@@ -14,7 +14,5 @@ object EventBus {
         _events.emit(event)
     }
 
-    fun tryEmit(event: AppEvent): Boolean {
-        return _events.tryEmit(event)
-    }
+    fun tryEmit(event: AppEvent): Boolean = _events.tryEmit(event)
 }

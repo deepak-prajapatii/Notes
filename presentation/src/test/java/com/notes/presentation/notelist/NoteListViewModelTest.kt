@@ -27,7 +27,6 @@ import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class NoteListViewModelTest {
-
     private val testDispatcher = StandardTestDispatcher()
     private lateinit var viewModel: NoteListViewModel
     private lateinit var noteUseCases: NoteUseCases
@@ -38,10 +37,11 @@ class NoteListViewModelTest {
     private lateinit var restoreFromTrashUseCase: RestoreFromTrashUseCase
     private lateinit var context: Context
 
-    private val testNotes = listOf(
-        Note(id = 1, title = "Note 1", content = "Content 1", timestamp = 3000L, color = 0),
-        Note(id = 2, title = "Note 2", content = "Content 2", timestamp = 1000L, color = 1)
-    )
+    private val testNotes =
+        listOf(
+            Note(id = 1, title = "Note 1", content = "Content 1", timestamp = 3000L, color = 0),
+            Note(id = 2, title = "Note 2", content = "Content 2", timestamp = 1000L, color = 1),
+        )
 
     @Before
     fun setUp() {
@@ -58,27 +58,28 @@ class NoteListViewModelTest {
         every { getNotesUseCase(any()) } returns flowOf(testNotes)
         every { getNotesUseCase(any(), any()) } returns flowOf(testNotes)
 
-        noteUseCases = NoteUseCases(
-            getNotes = getNotesUseCase,
-            getNoteById = mockk(),
-            addNote = addNoteUseCase,
-            deleteNote = deleteNoteUseCase,
-            toggleFavorite = mockk(relaxed = true),
-            togglePin = mockk(relaxed = true),
-            toggleLock = mockk(),
-            moveToTrash = moveToTrashUseCase,
-            restoreFromTrash = restoreFromTrashUseCase,
-            permanentDelete = mockk(),
-            addNoteImage = mockk(),
-            deleteNoteImage = mockk(),
-            getNoteImages = mockk(),
-            getChecklistItems = mockk(),
-            saveChecklistItem = mockk(relaxed = true),
-            deleteChecklistItem = mockk(relaxed = true),
-            toggleChecklistItem = mockk(relaxed = true),
-            setReminder = mockk(relaxed = true),
-            cancelReminder = mockk(relaxed = true)
-        )
+        noteUseCases =
+            NoteUseCases(
+                getNotes = getNotesUseCase,
+                getNoteById = mockk(),
+                addNote = addNoteUseCase,
+                deleteNote = deleteNoteUseCase,
+                toggleFavorite = mockk(relaxed = true),
+                togglePin = mockk(relaxed = true),
+                toggleLock = mockk(),
+                moveToTrash = moveToTrashUseCase,
+                restoreFromTrash = restoreFromTrashUseCase,
+                permanentDelete = mockk(),
+                addNoteImage = mockk(),
+                deleteNoteImage = mockk(),
+                getNoteImages = mockk(),
+                getChecklistItems = mockk(),
+                saveChecklistItem = mockk(relaxed = true),
+                deleteChecklistItem = mockk(relaxed = true),
+                toggleChecklistItem = mockk(relaxed = true),
+                setReminder = mockk(relaxed = true),
+                cancelReminder = mockk(relaxed = true),
+            )
         viewModel = NoteListViewModel(noteUseCases, context)
     }
 
@@ -88,53 +89,58 @@ class NoteListViewModelTest {
     }
 
     @Test
-    fun `initial state loads notes`() = runTest {
-        advanceUntilIdle()
-        viewModel.state.test {
-            val state = awaitItem()
-            assertThat(state.notes).hasSize(2)
+    fun `initial state loads notes`() =
+        runTest {
+            advanceUntilIdle()
+            viewModel.state.test {
+                val state = awaitItem()
+                assertThat(state.notes).hasSize(2)
+            }
         }
-    }
 
     @Test
-    fun `toggle order section visibility`() = runTest {
-        advanceUntilIdle()
-        viewModel.onEvent(NoteListEvent.ToggleOrderSection)
-        advanceUntilIdle()
+    fun `toggle order section visibility`() =
+        runTest {
+            advanceUntilIdle()
+            viewModel.onEvent(NoteListEvent.ToggleOrderSection)
+            advanceUntilIdle()
 
-        viewModel.state.test {
-            assertThat(awaitItem().isOrderSectionVisible).isTrue()
+            viewModel.state.test {
+                assertThat(awaitItem().isOrderSectionVisible).isTrue()
+            }
         }
-    }
 
     @Test
-    fun `search query updates state`() = runTest {
-        advanceUntilIdle()
-        viewModel.onEvent(NoteListEvent.SearchQueryChanged("test"))
-        advanceUntilIdle()
+    fun `search query updates state`() =
+        runTest {
+            advanceUntilIdle()
+            viewModel.onEvent(NoteListEvent.SearchQueryChanged("test"))
+            advanceUntilIdle()
 
-        viewModel.state.test {
-            assertThat(awaitItem().searchQuery).isEqualTo("test")
+            viewModel.state.test {
+                assertThat(awaitItem().searchQuery).isEqualTo("test")
+            }
         }
-    }
 
     @Test
-    fun `delete note calls moveToTrash use case`() = runTest {
-        advanceUntilIdle()
-        viewModel.onEvent(NoteListEvent.DeleteNote(testNotes[0]))
-        advanceUntilIdle()
+    fun `delete note calls moveToTrash use case`() =
+        runTest {
+            advanceUntilIdle()
+            viewModel.onEvent(NoteListEvent.DeleteNote(testNotes[0]))
+            advanceUntilIdle()
 
-        coVerify { moveToTrashUseCase(testNotes[0]) }
-    }
+            coVerify { moveToTrashUseCase(testNotes[0]) }
+        }
 
     @Test
-    fun `restore note calls restoreFromTrash use case`() = runTest {
-        advanceUntilIdle()
-        viewModel.onEvent(NoteListEvent.DeleteNote(testNotes[0]))
-        advanceUntilIdle()
-        viewModel.onEvent(NoteListEvent.RestoreNote)
-        advanceUntilIdle()
+    fun `restore note calls restoreFromTrash use case`() =
+        runTest {
+            advanceUntilIdle()
+            viewModel.onEvent(NoteListEvent.DeleteNote(testNotes[0]))
+            advanceUntilIdle()
+            viewModel.onEvent(NoteListEvent.RestoreNote)
+            advanceUntilIdle()
 
-        coVerify { restoreFromTrashUseCase(testNotes[0]) }
-    }
+            coVerify { restoreFromTrashUseCase(testNotes[0]) }
+        }
 }

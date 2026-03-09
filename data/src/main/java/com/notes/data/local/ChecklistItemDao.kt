@@ -10,7 +10,6 @@ import kotlinx.coroutines.flow.Flow
 
 @Dao
 interface ChecklistItemDao {
-
     @Query("SELECT * FROM checklist_items WHERE note_id = :noteId ORDER BY position ASC")
     fun getItemsForNote(noteId: Long): Flow<List<ChecklistItemEntity>>
 

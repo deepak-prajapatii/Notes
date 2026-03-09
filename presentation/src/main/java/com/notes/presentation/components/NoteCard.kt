@@ -57,7 +57,7 @@ fun NoteCard(
     onPinClick: () -> Unit,
     modifier: Modifier = Modifier,
     checklistTotal: Int = 0,
-    checklistChecked: Int = 0
+    checklistChecked: Int = 0,
 ) {
     val dismissState = rememberSwipeToDismissBoxState()
 
@@ -71,62 +71,66 @@ fun NoteCard(
         state = dismissState,
         backgroundContent = {
             val color by animateColorAsState(
-                targetValue = when (dismissState.targetValue) {
-                    SwipeToDismissBoxValue.EndToStart -> MaterialTheme.colorScheme.error
-                    else -> Color.Transparent
-                },
-                label = "swipe_bg"
+                targetValue =
+                    when (dismissState.targetValue) {
+                        SwipeToDismissBoxValue.EndToStart -> MaterialTheme.colorScheme.error
+                        else -> Color.Transparent
+                    },
+                label = "swipe_bg",
             )
             Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .clip(RoundedCornerShape(16.dp))
-                    .background(color)
-                    .padding(horizontal = 24.dp),
-                contentAlignment = Alignment.CenterEnd
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(color)
+                        .padding(horizontal = 24.dp),
+                contentAlignment = Alignment.CenterEnd,
             ) {
                 if (dismissState.targetValue == SwipeToDismissBoxValue.EndToStart) {
                     Icon(
                         imageVector = Icons.Default.Delete,
                         contentDescription = stringResource(R.string.delete),
-                        tint = MaterialTheme.colorScheme.onError
+                        tint = MaterialTheme.colorScheme.onError,
                     )
                 }
             }
         },
         enableDismissFromStartToEnd = false,
-        modifier = modifier
+        modifier = modifier,
     ) {
         Card(
             onClick = onNoteClick,
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = Color(note.color)
-            ),
-            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            colors =
+                CardDefaults.cardColors(
+                    containerColor = Color(note.color),
+                ),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
         ) {
             Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(16.dp)
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
             ) {
                 // Title row with action icons
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Row(
                         modifier = Modifier.weight(1f),
-                        verticalAlignment = Alignment.CenterVertically
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
                         if (note.isPinned) {
                             Icon(
                                 imageVector = Icons.Default.PushPin,
                                 contentDescription = stringResource(R.string.pinned_label),
                                 modifier = Modifier.size(16.dp),
-                                tint = Color.Black.copy(alpha = 0.7f)
+                                tint = Color.Black.copy(alpha = 0.7f),
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                         }
@@ -135,7 +139,7 @@ fun NoteCard(
                                 imageVector = Icons.Default.Lock,
                                 contentDescription = stringResource(R.string.locked_label),
                                 modifier = Modifier.size(16.dp),
-                                tint = Color.Black.copy(alpha = 0.7f)
+                                tint = Color.Black.copy(alpha = 0.7f),
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                         }
@@ -144,44 +148,56 @@ fun NoteCard(
                             style = MaterialTheme.typography.titleMedium,
                             color = Color.Black,
                             maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                     Row {
                         IconButton(
                             onClick = onPinClick,
-                            modifier = Modifier.size(36.dp)
+                            modifier = Modifier.size(36.dp),
                         ) {
                             Icon(
-                                imageVector = if (note.isPinned) Icons.Default.PushPin
-                                else Icons.Outlined.PushPin,
+                                imageVector =
+                                    if (note.isPinned) {
+                                        Icons.Default.PushPin
+                                    } else {
+                                        Icons.Outlined.PushPin
+                                    },
                                 contentDescription = stringResource(R.string.pin_note),
                                 modifier = Modifier.size(18.dp),
-                                tint = Color.Black.copy(alpha = 0.6f)
+                                tint = Color.Black.copy(alpha = 0.6f),
                             )
                         }
                         IconButton(
                             onClick = onFavoriteClick,
-                            modifier = Modifier.size(36.dp)
+                            modifier = Modifier.size(36.dp),
                         ) {
                             Icon(
-                                imageVector = if (note.isFavorite) Icons.Default.Favorite
-                                else Icons.Outlined.FavoriteBorder,
+                                imageVector =
+                                    if (note.isFavorite) {
+                                        Icons.Default.Favorite
+                                    } else {
+                                        Icons.Outlined.FavoriteBorder
+                                    },
                                 contentDescription = stringResource(R.string.favorite),
                                 modifier = Modifier.size(18.dp),
-                                tint = if (note.isFavorite) Color(0xFFE91E63)
-                                else Color.Black.copy(alpha = 0.6f)
+                                tint =
+                                    if (note.isFavorite) {
+                                        Color(0xFFE91E63)
+                                    } else {
+                                        Color.Black.copy(alpha = 0.6f)
+                                    },
                             )
                         }
                         IconButton(
                             onClick = onDeleteClick,
-                            modifier = Modifier.size(36.dp)
+                            modifier = Modifier.size(36.dp),
                         ) {
                             Icon(
                                 imageVector = Icons.Default.Delete,
                                 contentDescription = stringResource(R.string.delete_note),
                                 modifier = Modifier.size(18.dp),
-                                tint = Color.Black.copy(alpha = 0.6f)
+                                tint = Color.Black.copy(alpha = 0.6f),
                             )
                         }
                     }
@@ -191,12 +207,16 @@ fun NoteCard(
 
                 // Content preview (stripped of markdown for display)
                 Text(
-                    text = if (note.isLocked) stringResource(R.string.this_note_is_locked)
-                    else stripMarkdown(note.content),
+                    text =
+                        if (note.isLocked) {
+                            stringResource(R.string.this_note_is_locked)
+                        } else {
+                            stripMarkdown(note.content)
+                        },
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.Black.copy(alpha = if (note.isLocked) 0.4f else 0.7f),
                     maxLines = 3,
-                    overflow = TextOverflow.Ellipsis
+                    overflow = TextOverflow.Ellipsis,
                 )
 
                 Spacer(modifier = Modifier.height(8.dp))
@@ -205,41 +225,43 @@ fun NoteCard(
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Text(
                             text = note.category.displayName,
                             style = MaterialTheme.typography.labelSmall,
                             color = Color(note.category.colorHex),
-                            modifier = Modifier
-                                .clip(RoundedCornerShape(4.dp))
-                                .background(Color(note.category.colorHex).copy(alpha = 0.15f))
-                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                            modifier =
+                                Modifier
+                                    .clip(RoundedCornerShape(4.dp))
+                                    .background(Color(note.category.colorHex).copy(alpha = 0.15f))
+                                    .padding(horizontal = 6.dp, vertical = 2.dp),
                         )
                         // Checklist progress badge
                         if (checklistTotal > 0) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(4.dp))
-                                    .background(Color.Black.copy(alpha = 0.08f))
-                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                                modifier =
+                                    Modifier
+                                        .clip(RoundedCornerShape(4.dp))
+                                        .background(Color.Black.copy(alpha = 0.08f))
+                                        .padding(horizontal = 6.dp, vertical = 2.dp),
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.CheckBox,
                                     contentDescription = stringResource(R.string.checklist),
                                     modifier = Modifier.size(12.dp),
-                                    tint = Color.Black.copy(alpha = 0.5f)
+                                    tint = Color.Black.copy(alpha = 0.5f),
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
                                     text = stringResource(R.string.checklist_progress, checklistChecked, checklistTotal),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = Color.Black.copy(alpha = 0.5f)
+                                    color = Color.Black.copy(alpha = 0.5f),
                                 )
                             }
                         }
@@ -247,22 +269,23 @@ fun NoteCard(
                         if (note.reminderTime != null) {
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier
-                                    .clip(RoundedCornerShape(4.dp))
-                                    .background(Color(0xFFFFF3E0))
-                                    .padding(horizontal = 6.dp, vertical = 2.dp)
+                                modifier =
+                                    Modifier
+                                        .clip(RoundedCornerShape(4.dp))
+                                        .background(Color(0xFFFFF3E0))
+                                        .padding(horizontal = 6.dp, vertical = 2.dp),
                             ) {
                                 Icon(
                                     imageVector = Icons.Default.Notifications,
                                     contentDescription = stringResource(R.string.reminder_set),
                                     modifier = Modifier.size(12.dp),
-                                    tint = Color(0xFFE65100)
+                                    tint = Color(0xFFE65100),
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
                                     text = formatTimestamp(note.reminderTime!!),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = Color(0xFFE65100)
+                                    color = Color(0xFFE65100),
                                 )
                             }
                         }
@@ -270,7 +293,7 @@ fun NoteCard(
                     Text(
                         text = formatTimestamp(note.timestamp),
                         style = MaterialTheme.typography.labelSmall,
-                        color = Color.Black.copy(alpha = 0.5f)
+                        color = Color.Black.copy(alpha = 0.5f),
                     )
                 }
             }
@@ -283,9 +306,8 @@ private fun formatTimestamp(timestamp: Long): String {
     return sdf.format(Date(timestamp))
 }
 
-private fun stripMarkdown(text: String): String {
-    return text
+private fun stripMarkdown(text: String): String =
+    text
         .replace(Regex("\\*\\*(.+?)\\*\\*"), "$1")
         .replace(Regex("\\*(.+?)\\*"), "$1")
         .replace(Regex("<u>(.+?)</u>"), "$1")
-}

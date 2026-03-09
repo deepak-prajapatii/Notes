@@ -9,45 +9,50 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
-class GetNotesUseCase @Inject constructor(
-    private val repository: NoteRepository
-) {
-    operator fun invoke(
-        noteOrder: NoteOrder = NoteOrder.Date(OrderType.Descending),
-        filter: NoteFilter = NoteFilter.All
-    ): Flow<List<Note>> {
-        val source = when (filter) {
-            is NoteFilter.Trash -> repository.getTrashNotes()
-            else -> repository.getNotes()
-        }
-
-        return source.map { notes ->
-            val filtered = when (filter) {
-                is NoteFilter.All -> notes
-                is NoteFilter.Favorites -> notes.filter { it.isFavorite }
-                is NoteFilter.ByCategory -> notes.filter { it.category == filter.category }
-                is NoteFilter.Trash -> notes
-            }
-
-            val sorted = when (noteOrder.orderType) {
-                is OrderType.Ascending -> {
-                    when (noteOrder) {
-                        is NoteOrder.Title -> filtered.sortedBy { it.title.lowercase() }
-                        is NoteOrder.Date -> filtered.sortedBy { it.timestamp }
-                    }
+class GetNotesUseCase
+    @Inject
+    constructor(
+        private val repository: NoteRepository,
+    ) {
+        operator fun invoke(
+            noteOrder: NoteOrder = NoteOrder.Date(OrderType.Descending),
+            filter: NoteFilter = NoteFilter.All,
+        ): Flow<List<Note>> {
+            val source =
+                when (filter) {
+                    is NoteFilter.Trash -> repository.getTrashNotes()
+                    else -> repository.getNotes()
                 }
-                is OrderType.Descending -> {
-                    when (noteOrder) {
-                        is NoteOrder.Title -> filtered.sortedByDescending { it.title.lowercase() }
-                        is NoteOrder.Date -> filtered.sortedByDescending { it.timestamp }
-                    }
-                }
-            }
 
-            // Pinned notes always come first
-            val pinned = sorted.filter { it.isPinned }
-            val unpinned = sorted.filter { !it.isPinned }
-            pinned + unpinned
+            return source.map { notes ->
+                val filtered =
+                    when (filter) {
+                        is NoteFilter.All -> notes
+                        is NoteFilter.Favorites -> notes.filter { it.isFavorite }
+                        is NoteFilter.ByCategory -> notes.filter { it.category == filter.category }
+                        is NoteFilter.Trash -> notes
+                    }
+
+                val sorted =
+                    when (noteOrder.orderType) {
+                        is OrderType.Ascending -> {
+                            when (noteOrder) {
+                                is NoteOrder.Title -> filtered.sortedBy { it.title.lowercase() }
+                                is NoteOrder.Date -> filtered.sortedBy { it.timestamp }
+                            }
+                        }
+                        is OrderType.Descending -> {
+                            when (noteOrder) {
+                                is NoteOrder.Title -> filtered.sortedByDescending { it.title.lowercase() }
+                                is NoteOrder.Date -> filtered.sortedByDescending { it.timestamp }
+                            }
+                        }
+                    }
+
+                // Pinned notes always come first
+                val pinned = sorted.filter { it.isPinned }
+                val unpinned = sorted.filter { !it.isPinned }
+                pinned + unpinned
+            }
         }
     }
-}

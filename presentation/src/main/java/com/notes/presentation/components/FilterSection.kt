@@ -24,24 +24,28 @@ import com.notes.presentation.R
 fun FilterSection(
     activeFilter: NoteFilter,
     onFilterChange: (NoteFilter) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     LazyRow(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         item {
             FilterChip(
                 selected = activeFilter is NoteFilter.All,
                 onClick = { onFilterChange(NoteFilter.All) },
                 label = { Text(stringResource(R.string.all)) },
-                leadingIcon = if (activeFilter is NoteFilter.All) {
-                    { Icon(Icons.Default.SelectAll, contentDescription = null, tint = Color.White) }
-                } else null,
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = MaterialTheme.colorScheme.primary,
-                    selectedLabelColor = Color.White
-                )
+                leadingIcon =
+                    if (activeFilter is NoteFilter.All) {
+                        { Icon(Icons.Default.SelectAll, contentDescription = null, tint = Color.White) }
+                    } else {
+                        null
+                    },
+                colors =
+                    FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = MaterialTheme.colorScheme.primary,
+                        selectedLabelColor = Color.White,
+                    ),
             )
         }
         item {
@@ -49,26 +53,32 @@ fun FilterSection(
                 selected = activeFilter is NoteFilter.Favorites,
                 onClick = { onFilterChange(NoteFilter.Favorites) },
                 label = { Text(stringResource(R.string.favorites)) },
-                leadingIcon = if (activeFilter is NoteFilter.Favorites) {
-                    { Icon(Icons.Default.Favorite, contentDescription = null, tint = Color.White) }
-                } else null,
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = Color(0xFFE91E63),
-                    selectedLabelColor = Color.White
-                )
+                leadingIcon =
+                    if (activeFilter is NoteFilter.Favorites) {
+                        { Icon(Icons.Default.Favorite, contentDescription = null, tint = Color.White) }
+                    } else {
+                        null
+                    },
+                colors =
+                    FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = Color(0xFFE91E63),
+                        selectedLabelColor = Color.White,
+                    ),
             )
         }
         items(NoteCategory.entries) { category ->
-            val isSelected = activeFilter is NoteFilter.ByCategory &&
-                (activeFilter as NoteFilter.ByCategory).category == category
+            val isSelected =
+                activeFilter is NoteFilter.ByCategory &&
+                    (activeFilter as NoteFilter.ByCategory).category == category
             FilterChip(
                 selected = isSelected,
                 onClick = { onFilterChange(NoteFilter.ByCategory(category)) },
                 label = { Text(category.displayName) },
-                colors = FilterChipDefaults.filterChipColors(
-                    selectedContainerColor = Color(category.colorHex),
-                    selectedLabelColor = Color.White
-                )
+                colors =
+                    FilterChipDefaults.filterChipColors(
+                        selectedContainerColor = Color(category.colorHex),
+                        selectedLabelColor = Color.White,
+                    ),
             )
         }
     }

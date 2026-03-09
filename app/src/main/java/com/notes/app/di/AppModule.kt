@@ -24,70 +24,52 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 object AppModule {
-
     @Provides
     @Singleton
-    fun provideNoteDatabase(app: Application): NoteDatabase {
-        return Room.databaseBuilder(
-            app,
-            NoteDatabase::class.java,
-            NoteDatabase.DATABASE_NAME
-        )
-            .addMigrations(NoteDatabase.MIGRATION_1_2, NoteDatabase.MIGRATION_2_3)
+    fun provideNoteDatabase(app: Application): NoteDatabase =
+        Room
+            .databaseBuilder(
+                app,
+                NoteDatabase::class.java,
+                NoteDatabase.DATABASE_NAME,
+            ).addMigrations(NoteDatabase.MIGRATION_1_2, NoteDatabase.MIGRATION_2_3)
             .build()
-    }
 
     @Provides
     @Singleton
-    fun provideNetworkSimulator(): NetworkSimulator {
-        return NetworkSimulator()
-    }
+    fun provideNetworkSimulator(): NetworkSimulator = NetworkSimulator()
 
     @Provides
     @Singleton
     fun provideNoteRepository(
         db: NoteDatabase,
-        networkSimulator: NetworkSimulator
-    ): NoteRepository {
-        return NoteRepositoryImpl(db.noteDao, db.noteImageDao, db.checklistItemDao, networkSimulator)
-    }
+        networkSimulator: NetworkSimulator,
+    ): NoteRepository = NoteRepositoryImpl(db.noteDao, db.noteImageDao, db.checklistItemDao, networkSimulator)
 
     @Provides
     @Singleton
-    fun provideThemePreferences(app: Application): ThemePreferences {
-        return ThemePreferences(app)
-    }
+    fun provideThemePreferences(app: Application): ThemePreferences = ThemePreferences(app)
 
     @Provides
     @Singleton
     fun provideSettingsRepository(
         themePreferences: ThemePreferences,
-        networkSimulator: NetworkSimulator
-    ): SettingsRepository {
-        return SettingsRepositoryImpl(themePreferences, networkSimulator)
-    }
+        networkSimulator: NetworkSimulator,
+    ): SettingsRepository = SettingsRepositoryImpl(themePreferences, networkSimulator)
 
     @Provides
     @Singleton
-    fun provideNotificationHelper(app: Application): NotificationHelper {
-        return NotificationHelper(app)
-    }
+    fun provideNotificationHelper(app: Application): NotificationHelper = NotificationHelper(app)
 
     @Provides
     @Singleton
-    fun provideReminderScheduler(app: Application): ReminderScheduler {
-        return ReminderScheduler(app)
-    }
+    fun provideReminderScheduler(app: Application): ReminderScheduler = ReminderScheduler(app)
 
     @Provides
     @Singleton
-    fun provideReminderRepository(reminderScheduler: ReminderScheduler): ReminderRepository {
-        return ReminderRepositoryImpl(reminderScheduler)
-    }
+    fun provideReminderRepository(reminderScheduler: ReminderScheduler): ReminderRepository = ReminderRepositoryImpl(reminderScheduler)
 
     @Provides
     @Singleton
-    fun provideDispatcherProvider(): DispatcherProvider {
-        return DefaultDispatcherProvider()
-    }
+    fun provideDispatcherProvider(): DispatcherProvider = DefaultDispatcherProvider()
 }

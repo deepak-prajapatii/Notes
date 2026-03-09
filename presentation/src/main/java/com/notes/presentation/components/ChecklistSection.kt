@@ -38,7 +38,7 @@ fun ChecklistSection(
     onToggleItem: (ChecklistItem) -> Unit,
     onUpdateItemText: (ChecklistItem, String) -> Unit,
     onRemoveItem: (ChecklistItem) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val checkedCount = items.count { it.isChecked }
     val totalCount = items.size
@@ -48,18 +48,18 @@ fun ChecklistSection(
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(
                 text = stringResource(R.string.checklist),
                 style = MaterialTheme.typography.titleSmall,
-                color = Color.Black.copy(alpha = 0.7f)
+                color = Color.Black.copy(alpha = 0.7f),
             )
             if (totalCount > 0) {
                 Text(
                     text = stringResource(R.string.checklist_done, checkedCount, totalCount),
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color.Black.copy(alpha = 0.5f)
+                    color = Color.Black.copy(alpha = 0.5f),
                 )
             }
         }
@@ -81,19 +81,19 @@ fun ChecklistSection(
                 item = item,
                 onToggle = { onToggleItem(item) },
                 onTextChange = { text -> onUpdateItemText(item, text) },
-                onRemove = { onRemoveItem(item) }
+                onRemove = { onRemoveItem(item) },
             )
         }
 
         // Add button
         OutlinedButton(
             onClick = onAddItem,
-            modifier = Modifier.fillMaxWidth()
+            modifier = Modifier.fillMaxWidth(),
         ) {
             Icon(
                 imageVector = Icons.Default.Add,
                 contentDescription = stringResource(R.string.add_checklist_item),
-                modifier = Modifier.size(18.dp)
+                modifier = Modifier.size(18.dp),
             )
             Spacer(modifier = Modifier.width(8.dp))
             Text(stringResource(R.string.add_item))
@@ -106,50 +106,53 @@ private fun ChecklistItemRow(
     item: ChecklistItem,
     onToggle: () -> Unit,
     onTextChange: (String) -> Unit,
-    onRemove: () -> Unit
+    onRemove: () -> Unit,
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = 2.dp),
-        verticalAlignment = Alignment.CenterVertically
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .padding(vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Checkbox(
             checked = item.isChecked,
-            onCheckedChange = { onToggle() }
+            onCheckedChange = { onToggle() },
         )
         TextField(
             value = item.text,
             onValueChange = onTextChange,
             modifier = Modifier.weight(1f),
-            textStyle = MaterialTheme.typography.bodyMedium.copy(
-                textDecoration = if (item.isChecked) TextDecoration.LineThrough else TextDecoration.None,
-                color = if (item.isChecked) Color.Black.copy(alpha = 0.4f) else Color.Black.copy(alpha = 0.8f)
-            ),
+            textStyle =
+                MaterialTheme.typography.bodyMedium.copy(
+                    textDecoration = if (item.isChecked) TextDecoration.LineThrough else TextDecoration.None,
+                    color = if (item.isChecked) Color.Black.copy(alpha = 0.4f) else Color.Black.copy(alpha = 0.8f),
+                ),
             placeholder = {
                 Text(
                     stringResource(R.string.item_hint),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = Color.Black.copy(alpha = 0.3f)
+                    color = Color.Black.copy(alpha = 0.3f),
                 )
             },
             singleLine = true,
-            colors = TextFieldDefaults.colors(
-                focusedContainerColor = Color.Transparent,
-                unfocusedContainerColor = Color.Transparent,
-                focusedIndicatorColor = Color.Transparent,
-                unfocusedIndicatorColor = Color.Transparent
-            )
+            colors =
+                TextFieldDefaults.colors(
+                    focusedContainerColor = Color.Transparent,
+                    unfocusedContainerColor = Color.Transparent,
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent,
+                ),
         )
         IconButton(
             onClick = onRemove,
-            modifier = Modifier.size(32.dp)
+            modifier = Modifier.size(32.dp),
         ) {
             Icon(
                 imageVector = Icons.Default.Close,
                 contentDescription = stringResource(R.string.remove_item),
                 modifier = Modifier.size(16.dp),
-                tint = Color.Black.copy(alpha = 0.4f)
+                tint = Color.Black.copy(alpha = 0.4f),
             )
         }
     }

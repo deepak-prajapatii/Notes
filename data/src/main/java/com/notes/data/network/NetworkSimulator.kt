@@ -7,40 +7,40 @@ import javax.inject.Singleton
 import kotlin.random.Random
 
 @Singleton
-class NetworkSimulator @Inject constructor() {
+class NetworkSimulator
+    @Inject
+    constructor() {
+        var minDelayMs: Long = 500L
+        var maxDelayMs: Long = 1500L
+        var errorRate: Float = 0.05f
 
-    var minDelayMs: Long = 500L
-    var maxDelayMs: Long = 1500L
-    var errorRate: Float = 0.05f
+        suspend fun <T> simulateNetworkCall(block: suspend () -> T): T {
+            val delayMs = Random.nextLong(minDelayMs, maxDelayMs + 1)
+            delay(delayMs)
 
-    suspend fun <T> simulateNetworkCall(block: suspend () -> T): T {
-        val delayMs = Random.nextLong(minDelayMs, maxDelayMs + 1)
-        delay(delayMs)
+            if (Random.nextFloat() < errorRate) {
+                throw randomNetworkError()
+            }
 
-        if (Random.nextFloat() < errorRate) {
-            throw randomNetworkError()
+            return block()
         }
 
-        return block()
-    }
+        suspend fun simulateNetworkDelay() {
+            val delayMs = Random.nextLong(minDelayMs, maxDelayMs + 1)
+            delay(delayMs)
 
-    suspend fun simulateNetworkDelay() {
-        val delayMs = Random.nextLong(minDelayMs, maxDelayMs + 1)
-        delay(delayMs)
-
-        if (Random.nextFloat() < errorRate) {
-            throw randomNetworkError()
+            if (Random.nextFloat() < errorRate) {
+                throw randomNetworkError()
+            }
         }
-    }
 
-    private fun randomNetworkError(): NetworkException {
-        return when (Random.nextInt(6)) {
-            0 -> NetworkException.TimeoutException()
-            1 -> NetworkException.ServerException()
-            2 -> NetworkException.NoInternetException()
-            3 -> NetworkException.UnauthorizedException()
-            4 -> NetworkException.NotFoundException()
-            else -> NetworkException.UnknownException()
-        }
+        private fun randomNetworkError(): NetworkException =
+            when (Random.nextInt(6)) {
+                0 -> NetworkException.TimeoutException()
+                1 -> NetworkException.ServerException()
+                2 -> NetworkException.NoInternetException()
+                3 -> NetworkException.UnauthorizedException()
+                4 -> NetworkException.NotFoundException()
+                else -> NetworkException.UnknownException()
+            }
     }
-}

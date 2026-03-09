@@ -10,10 +10,12 @@ import com.notes.domain.analytics.AnalyticsTracker
  * 2. Add it to the [trackers] list via AnalyticsModule in the app layer
  */
 class CompositeAnalyticsTracker(
-    private val trackers: List<AnalyticsTracker>
+    private val trackers: List<AnalyticsTracker>,
 ) : AnalyticsTracker {
-
-    override fun trackEvent(eventName: String, params: Map<String, Any?>) {
+    override fun trackEvent(
+        eventName: String,
+        params: Map<String, Any?>,
+    ) {
         trackers.forEach { it.trackEvent(eventName, params) }
     }
 
@@ -21,7 +23,10 @@ class CompositeAnalyticsTracker(
         trackers.forEach { it.trackScreen(screenName) }
     }
 
-    override fun setUserProperty(key: String, value: String) {
+    override fun setUserProperty(
+        key: String,
+        value: String,
+    ) {
         trackers.forEach { it.setUserProperty(key, value) }
     }
 

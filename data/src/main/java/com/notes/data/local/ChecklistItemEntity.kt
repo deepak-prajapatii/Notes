@@ -13,10 +13,10 @@ import androidx.room.PrimaryKey
             entity = NoteEntity::class,
             parentColumns = ["id"],
             childColumns = ["note_id"],
-            onDelete = ForeignKey.CASCADE
-        )
+            onDelete = ForeignKey.CASCADE,
+        ),
     ],
-    indices = [Index(value = ["note_id"])]
+    indices = [Index(value = ["note_id"])],
 )
 data class ChecklistItemEntity(
     @PrimaryKey(autoGenerate = true)
@@ -24,5 +24,5 @@ data class ChecklistItemEntity(
     @ColumnInfo(name = "note_id") val noteId: Long,
     val text: String,
     @ColumnInfo(name = "is_checked") val isChecked: Boolean = false,
-    val position: Int
+    val position: Int,
 )

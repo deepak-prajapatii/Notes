@@ -2,7 +2,6 @@ package com.notes.benchmark
 
 import androidx.benchmark.macro.CompilationMode
 import androidx.benchmark.macro.FrameTimingMetric
-import androidx.benchmark.macro.MacrobenchmarkScope
 import androidx.benchmark.macro.StartupMode
 import androidx.benchmark.macro.junit4.MacrobenchmarkRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -24,34 +23,34 @@ import org.junit.runner.RunWith
  */
 @RunWith(AndroidJUnit4::class)
 class ScrollBenchmark {
-
     @get:Rule
     val benchmarkRule = MacrobenchmarkRule()
 
     @Test
-    fun scrollNoteList() = benchmarkRule.measureRepeated(
-        packageName = PACKAGE_NAME,
-        metrics = listOf(FrameTimingMetric()),
-        iterations = 5,
-        startupMode = StartupMode.WARM,
-        compilationMode = CompilationMode.DEFAULT,
-        setupBlock = {
-            pressHome()
-            startActivityAndWait()
-            // Wait for the note list to be visible
-            device.wait(Until.hasObject(By.res("note_list")), 5_000)
+    fun scrollNoteList() =
+        benchmarkRule.measureRepeated(
+            packageName = PACKAGE_NAME,
+            metrics = listOf(FrameTimingMetric()),
+            iterations = 5,
+            startupMode = StartupMode.WARM,
+            compilationMode = CompilationMode.DEFAULT,
+            setupBlock = {
+                pressHome()
+                startActivityAndWait()
+                // Wait for the note list to be visible
+                device.wait(Until.hasObject(By.res("note_list")), 5_000)
+            },
+        ) {
+            val noteList = device.findObject(By.res("note_list"))
+            noteList?.let {
+                // Scroll down then back up to measure frame timing
+                it.setGestureMargin(device.displayWidth / 5)
+                it.fling(Direction.DOWN)
+                device.waitForIdle()
+                it.fling(Direction.UP)
+                device.waitForIdle()
+            }
         }
-    ) {
-        val noteList = device.findObject(By.res("note_list"))
-        noteList?.let {
-            // Scroll down then back up to measure frame timing
-            it.setGestureMargin(device.displayWidth / 5)
-            it.fling(Direction.DOWN)
-            device.waitForIdle()
-            it.fling(Direction.UP)
-            device.waitForIdle()
-        }
-    }
 
     companion object {
         private const val PACKAGE_NAME = "com.notes.app"

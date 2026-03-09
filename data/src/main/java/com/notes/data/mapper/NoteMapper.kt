@@ -4,8 +4,8 @@ import com.notes.data.local.NoteEntity
 import com.notes.domain.model.Note
 import com.notes.domain.model.NoteCategory
 
-fun NoteEntity.toDomain(): Note {
-    return Note(
+fun NoteEntity.toDomain(): Note =
+    Note(
         id = id,
         title = title,
         content = content,
@@ -17,12 +17,11 @@ fun NoteEntity.toDomain(): Note {
         isLocked = isLocked,
         isDeleted = isDeleted,
         deletedAt = deletedAt,
-        reminderTime = reminderTime
+        reminderTime = reminderTime,
     )
-}
 
-fun Note.toEntity(): NoteEntity {
-    return NoteEntity(
+fun Note.toEntity(): NoteEntity =
+    NoteEntity(
         id = id,
         title = title,
         content = content,
@@ -34,6 +33,5 @@ fun Note.toEntity(): NoteEntity {
         isLocked = isLocked,
         isDeleted = isDeleted,
         deletedAt = deletedAt,
-        reminderTime = reminderTime
+        reminderTime = reminderTime,
     )
-}

@@ -12,12 +12,17 @@ package com.notes.domain.analytics
  * 1. Swap the implementation in AnalyticsModule
  */
 interface AnalyticsTracker {
-
-    fun trackEvent(eventName: String, params: Map<String, Any?> = emptyMap())
+    fun trackEvent(
+        eventName: String,
+        params: Map<String, Any?> = emptyMap(),
+    )
 
     fun trackScreen(screenName: String)
 
-    fun setUserProperty(key: String, value: String)
+    fun setUserProperty(
+        key: String,
+        value: String,
+    )
 
     fun setUserId(userId: String?)
 }

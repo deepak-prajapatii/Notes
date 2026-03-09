@@ -36,59 +36,62 @@ fun ImageAttachmentSection(
     images: List<NoteImage>,
     onAddImage: () -> Unit,
     onRemoveImage: (Long) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Column(modifier = modifier) {
         Text(
             text = stringResource(R.string.attachments),
             style = MaterialTheme.typography.labelLarge,
-            color = Color.Black.copy(alpha = 0.7f)
+            color = Color.Black.copy(alpha = 0.7f),
         )
         Spacer(modifier = Modifier.height(8.dp))
         LazyRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = PaddingValues(end = 8.dp)
+            contentPadding = PaddingValues(end = 8.dp),
         ) {
             item {
                 Box(
-                    modifier = Modifier
-                        .size(80.dp)
-                        .clip(RoundedCornerShape(12.dp))
-                        .background(Color.Black.copy(alpha = 0.1f))
-                        .clickable { onAddImage() },
-                    contentAlignment = Alignment.Center
+                    modifier =
+                        Modifier
+                            .size(80.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(Color.Black.copy(alpha = 0.1f))
+                            .clickable { onAddImage() },
+                    contentAlignment = Alignment.Center,
                 ) {
                     Icon(
                         imageVector = Icons.Default.AddPhotoAlternate,
                         contentDescription = stringResource(R.string.add_image),
                         tint = Color.Black.copy(alpha = 0.5f),
-                        modifier = Modifier.size(32.dp)
+                        modifier = Modifier.size(32.dp),
                     )
                 }
             }
             items(images, key = { it.id }) { image ->
                 Box(
-                    modifier = Modifier
-                        .size(80.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                    modifier =
+                        Modifier
+                            .size(80.dp)
+                            .clip(RoundedCornerShape(12.dp)),
                 ) {
                     AsyncImage(
                         model = image.imagePath,
                         contentDescription = stringResource(R.string.attached_image),
                         modifier = Modifier.matchParentSize(),
-                        contentScale = ContentScale.Crop
+                        contentScale = ContentScale.Crop,
                     )
                     IconButton(
                         onClick = { onRemoveImage(image.id) },
-                        modifier = Modifier
-                            .align(Alignment.TopEnd)
-                            .size(24.dp)
+                        modifier =
+                            Modifier
+                                .align(Alignment.TopEnd)
+                                .size(24.dp),
                     ) {
                         Icon(
                             imageVector = Icons.Default.Close,
                             contentDescription = stringResource(R.string.remove_image),
                             tint = Color.White,
-                            modifier = Modifier.size(16.dp)
+                            modifier = Modifier.size(16.dp),
                         )
                     }
                 }

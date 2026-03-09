@@ -43,7 +43,7 @@ import com.notes.presentation.R
 @Composable
 fun SettingsScreen(
     onNavigateBack: () -> Unit,
-    viewModel: SettingsViewModel = hiltViewModel()
+    viewModel: SettingsViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
@@ -53,52 +53,56 @@ fun SettingsScreen(
                 title = {
                     Text(
                         text = stringResource(R.string.settings),
-                        style = MaterialTheme.typography.titleLarge
+                        style = MaterialTheme.typography.titleLarge,
                     )
                 },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = stringResource(R.string.back)
+                            contentDescription = stringResource(R.string.back),
                         )
                     }
                 },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
-                )
+                colors =
+                    TopAppBarDefaults.topAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.background,
+                    ),
             )
-        }
+        },
     ) { paddingValues ->
         if (state.isLoading) {
             Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues),
-                contentAlignment = Alignment.Center
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .padding(paddingValues),
+                contentAlignment = Alignment.Center,
             ) {
                 CircularProgressIndicator()
             }
         } else {
             Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(paddingValues)
-                    .padding(16.dp)
+                modifier =
+                    Modifier
+                        .fillMaxSize()
+                        .padding(paddingValues)
+                        .padding(16.dp),
             ) {
                 Text(
                     text = stringResource(R.string.appearance),
                     style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.primary
+                    color = MaterialTheme.colorScheme.primary,
                 )
 
                 Spacer(modifier = Modifier.height(12.dp))
 
                 Card(
                     modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
-                    )
+                    colors =
+                        CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f),
+                        ),
                 ) {
                     Column(modifier = Modifier.padding(8.dp)) {
                         ThemeOption(
@@ -106,21 +110,21 @@ fun SettingsScreen(
                             description = stringResource(R.string.follow_device_theme),
                             icon = Icons.Default.BrightnessAuto,
                             isSelected = state.themeMode == ThemeMode.SYSTEM,
-                            onClick = { viewModel.onEvent(SettingsEvent.ChangeTheme(ThemeMode.SYSTEM)) }
+                            onClick = { viewModel.onEvent(SettingsEvent.ChangeTheme(ThemeMode.SYSTEM)) },
                         )
                         ThemeOption(
                             title = stringResource(R.string.light),
                             description = stringResource(R.string.always_light_theme),
                             icon = Icons.Default.LightMode,
                             isSelected = state.themeMode == ThemeMode.LIGHT,
-                            onClick = { viewModel.onEvent(SettingsEvent.ChangeTheme(ThemeMode.LIGHT)) }
+                            onClick = { viewModel.onEvent(SettingsEvent.ChangeTheme(ThemeMode.LIGHT)) },
                         )
                         ThemeOption(
                             title = stringResource(R.string.dark),
                             description = stringResource(R.string.always_dark_theme),
                             icon = Icons.Default.DarkMode,
                             isSelected = state.themeMode == ThemeMode.DARK,
-                            onClick = { viewModel.onEvent(SettingsEvent.ChangeTheme(ThemeMode.DARK)) }
+                            onClick = { viewModel.onEvent(SettingsEvent.ChangeTheme(ThemeMode.DARK)) },
                         )
                     }
                 }
@@ -135,37 +139,42 @@ private fun ThemeOption(
     description: String,
     icon: ImageVector,
     isSelected: Boolean,
-    onClick: () -> Unit
+    onClick: () -> Unit,
 ) {
     Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 8.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .padding(horizontal = 8.dp, vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
             imageVector = icon,
             contentDescription = null,
-            tint = if (isSelected) MaterialTheme.colorScheme.primary
-            else MaterialTheme.colorScheme.onSurfaceVariant
+            tint =
+                if (isSelected) {
+                    MaterialTheme.colorScheme.primary
+                } else {
+                    MaterialTheme.colorScheme.onSurfaceVariant
+                },
         )
         Spacer(modifier = Modifier.width(16.dp))
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurface
+                color = MaterialTheme.colorScheme.onSurface,
             )
             Text(
                 text = description,
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         RadioButton(
             selected = isSelected,
-            onClick = onClick
+            onClick = onClick,
         )
     }
 }

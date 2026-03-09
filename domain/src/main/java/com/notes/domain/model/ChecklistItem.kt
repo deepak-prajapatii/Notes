@@ -5,5 +5,5 @@ data class ChecklistItem(
     val noteId: Long,
     val text: String,
     val isChecked: Boolean = false,
-    val position: Int
+    val position: Int,
 )

@@ -5,22 +5,28 @@ import com.google.firebase.analytics.FirebaseAnalytics
 import com.notes.domain.analytics.AnalyticsTracker
 
 class FirebaseAnalyticsTracker(
-    private val firebaseAnalytics: FirebaseAnalytics
+    private val firebaseAnalytics: FirebaseAnalytics,
 ) : AnalyticsTracker {
-
-    override fun trackEvent(eventName: String, params: Map<String, Any?>) {
+    override fun trackEvent(
+        eventName: String,
+        params: Map<String, Any?>,
+    ) {
         val bundle = params.toBundle()
         firebaseAnalytics.logEvent(eventName, bundle)
     }
 
     override fun trackScreen(screenName: String) {
-        val bundle = Bundle().apply {
-            putString(FirebaseAnalytics.Param.SCREEN_NAME, screenName)
-        }
+        val bundle =
+            Bundle().apply {
+                putString(FirebaseAnalytics.Param.SCREEN_NAME, screenName)
+            }
         firebaseAnalytics.logEvent(FirebaseAnalytics.Event.SCREEN_VIEW, bundle)
     }
 
-    override fun setUserProperty(key: String, value: String) {
+    override fun setUserProperty(
+        key: String,
+        value: String,
+    ) {
         firebaseAnalytics.setUserProperty(key, value)
     }
 
@@ -28,8 +34,8 @@ class FirebaseAnalyticsTracker(
         firebaseAnalytics.setUserId(userId)
     }
 
-    private fun Map<String, Any?>.toBundle(): Bundle {
-        return Bundle().apply {
+    private fun Map<String, Any?>.toBundle(): Bundle =
+        Bundle().apply {
             for ((key, value) in this@toBundle) {
                 when (value) {
                     is String -> putString(key, value)
@@ -42,5 +48,4 @@ class FirebaseAnalyticsTracker(
                 }
             }
         }
-    }
 }

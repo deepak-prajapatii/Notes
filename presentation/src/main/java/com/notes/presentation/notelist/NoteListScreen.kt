@@ -73,7 +73,7 @@ fun NoteListScreen(
     onNavigateToEditNote: (Long, Int) -> Unit,
     onNavigateToTrash: () -> Unit,
     onNavigateToSettings: () -> Unit = {},
-    viewModel: NoteListViewModel = hiltViewModel()
+    viewModel: NoteListViewModel = hiltViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -81,14 +81,15 @@ fun NoteListScreen(
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     val context = LocalContext.current
 
-    val filteredNotes = if (state.searchQuery.isBlank()) {
-        state.notes
-    } else {
-        state.notes.filter { note ->
-            note.title.contains(state.searchQuery, ignoreCase = true) ||
-                note.content.contains(state.searchQuery, ignoreCase = true)
+    val filteredNotes =
+        if (state.searchQuery.isBlank()) {
+            state.notes
+        } else {
+            state.notes.filter { note ->
+                note.title.contains(state.searchQuery, ignoreCase = true) ||
+                    note.content.contains(state.searchQuery, ignoreCase = true)
+            }
         }
-    }
 
     val pinnedNotes = filteredNotes.filter { it.isPinned }
     val unpinnedNotes = filteredNotes.filter { !it.isPinned }
@@ -104,67 +105,69 @@ fun NoteListScreen(
                 title = {
                     Text(
                         text = stringResource(R.string.my_notes),
-                        style = MaterialTheme.typography.headlineLarge
+                        style = MaterialTheme.typography.headlineLarge,
                     )
                 },
                 actions = {
                     IconButton(onClick = { viewModel.onEvent(NoteListEvent.ToggleFilterSection) }) {
                         Icon(
                             imageVector = Icons.Default.FilterList,
-                            contentDescription = stringResource(R.string.filter_notes)
+                            contentDescription = stringResource(R.string.filter_notes),
                         )
                     }
                     IconButton(onClick = { viewModel.onEvent(NoteListEvent.ToggleOrderSection) }) {
                         Icon(
                             imageVector = Icons.Outlined.Sort,
-                            contentDescription = stringResource(R.string.sort_notes)
+                            contentDescription = stringResource(R.string.sort_notes),
                         )
                     }
                     IconButton(onClick = onNavigateToTrash) {
                         Icon(
                             imageVector = Icons.Default.DeleteSweep,
-                            contentDescription = stringResource(R.string.trash)
+                            contentDescription = stringResource(R.string.trash),
                         )
                     }
                     IconButton(onClick = onNavigateToSettings) {
                         Icon(
                             imageVector = Icons.Default.Settings,
-                            contentDescription = stringResource(R.string.settings)
+                            contentDescription = stringResource(R.string.settings),
                         )
                     }
                 },
                 scrollBehavior = scrollBehavior,
-                colors = TopAppBarDefaults.largeTopAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background,
-                    scrolledContainerColor = MaterialTheme.colorScheme.surface
-                )
+                colors =
+                    TopAppBarDefaults.largeTopAppBarColors(
+                        containerColor = MaterialTheme.colorScheme.background,
+                        scrolledContainerColor = MaterialTheme.colorScheme.surface,
+                    ),
             )
         },
         floatingActionButton = {
             FloatingActionButton(
                 onClick = onNavigateToAddNote,
                 containerColor = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
-                    contentDescription = stringResource(R.string.add_note)
+                    contentDescription = stringResource(R.string.add_note),
                 )
             }
         },
-        snackbarHost = { SnackbarHost(hostState = snackbarHostState) }
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     ) { paddingValues ->
         Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(paddingValues)
-                .padding(horizontal = 16.dp)
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
+                    .padding(horizontal = 16.dp),
         ) {
             NoteSearchBar(
                 query = state.searchQuery,
                 onQueryChange = {
                     viewModel.onEvent(NoteListEvent.SearchQueryChanged(it))
-                }
+                },
             )
             Spacer(modifier = Modifier.height(8.dp))
 
@@ -172,14 +175,15 @@ fun NoteListScreen(
             AnimatedVisibility(
                 visible = state.isFilterSectionVisible,
                 enter = fadeIn() + expandVertically(),
-                exit = fadeOut() + shrinkVertically()
+                exit = fadeOut() + shrinkVertically(),
             ) {
                 FilterSection(
                     activeFilter = state.activeFilter,
                     onFilterChange = { viewModel.onEvent(NoteListEvent.FilterChanged(it)) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 8.dp)
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp),
                 )
             }
 
@@ -187,14 +191,15 @@ fun NoteListScreen(
             AnimatedVisibility(
                 visible = state.isOrderSectionVisible,
                 enter = fadeIn() + expandVertically(),
-                exit = fadeOut() + shrinkVertically()
+                exit = fadeOut() + shrinkVertically(),
             ) {
                 OrderSection(
                     noteOrder = state.noteOrder,
                     onOrderChange = { viewModel.onEvent(NoteListEvent.Order(it)) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(vertical = 8.dp)
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 8.dp),
                 )
             }
 
@@ -204,7 +209,7 @@ fun NoteListScreen(
                 state.isLoading -> {
                     Box(
                         modifier = Modifier.fillMaxSize(),
-                        contentAlignment = Alignment.Center
+                        contentAlignment = Alignment.Center,
                     ) {
                         CircularProgressIndicator()
                     }
@@ -213,23 +218,24 @@ fun NoteListScreen(
                     ErrorContent(
                         error = state.error!!,
                         onRetry = { viewModel.onEvent(NoteListEvent.Retry) },
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier.fillMaxSize(),
                     )
                 }
                 filteredNotes.isEmpty() -> {
                     EmptyNotesContent(
                         isSearching = state.searchQuery.isNotBlank(),
                         isFiltering = state.activeFilter !is NoteFilter.All,
-                        modifier = Modifier.fillMaxSize()
+                        modifier = Modifier.fillMaxSize(),
                     )
                 }
                 else -> {
                     LazyColumn(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .semantics { testTag = "note_list" },
+                        modifier =
+                            Modifier
+                                .fillMaxSize()
+                                .semantics { testTag = "note_list" },
                         verticalArrangement = Arrangement.spacedBy(12.dp),
-                        contentPadding = PaddingValues(bottom = 80.dp)
+                        contentPadding = PaddingValues(bottom = 80.dp),
                     ) {
                         // Pinned section
                         if (pinnedNotes.isNotEmpty()) {
@@ -238,12 +244,12 @@ fun NoteListScreen(
                                     text = stringResource(R.string.pinned),
                                     style = MaterialTheme.typography.labelLarge,
                                     color = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.padding(vertical = 4.dp)
+                                    modifier = Modifier.padding(vertical = 4.dp),
                                 )
                             }
                             items(
                                 items = pinnedNotes,
-                                key = { "pinned_${it.id}" }
+                                key = { "pinned_${it.id}" },
                             ) { note ->
                                 NoteCardItem(
                                     note = note,
@@ -253,7 +259,7 @@ fun NoteListScreen(
                                     noteMovedToTrash = noteMovedToTrash,
                                     undoLabel = undoLabel,
                                     authFailedTemplate = authFailedTemplate,
-                                    modifier = Modifier.animateItem()
+                                    modifier = Modifier.animateItem(),
                                 )
                             }
                         }
@@ -265,13 +271,13 @@ fun NoteListScreen(
                                     text = stringResource(R.string.others),
                                     style = MaterialTheme.typography.labelLarge,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.padding(top = 8.dp, bottom = 4.dp)
+                                    modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
                                 )
                             }
                         }
                         items(
                             items = unpinnedNotes,
-                            key = { "note_${it.id}" }
+                            key = { "note_${it.id}" },
                         ) { note ->
                             NoteCardItem(
                                 note = note,
@@ -280,7 +286,7 @@ fun NoteListScreen(
                                 onNavigateToEditNote = onNavigateToEditNote,
                                 noteMovedToTrash = noteMovedToTrash,
                                 undoLabel = undoLabel,
-                                authFailedTemplate = authFailedTemplate
+                                authFailedTemplate = authFailedTemplate,
                             )
                         }
                     }
@@ -299,7 +305,7 @@ private fun NoteCardItem(
     noteMovedToTrash: String,
     undoLabel: String,
     authFailedTemplate: String,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -309,11 +315,12 @@ private fun NoteCardItem(
         onDeleteClick = {
             viewModel.onEvent(NoteListEvent.DeleteNote(note))
             scope.launch {
-                val result = snackbarHostState.showSnackbar(
-                    message = noteMovedToTrash,
-                    actionLabel = undoLabel,
-                    duration = SnackbarDuration.Short
-                )
+                val result =
+                    snackbarHostState.showSnackbar(
+                        message = noteMovedToTrash,
+                        actionLabel = undoLabel,
+                        duration = SnackbarDuration.Short,
+                    )
                 if (result == SnackbarResult.ActionPerformed) {
                     viewModel.onEvent(NoteListEvent.RestoreNote)
                 }
@@ -330,10 +337,10 @@ private fun NoteCardItem(
                             scope.launch {
                                 snackbarHostState.showSnackbar(
                                     message = String.format(authFailedTemplate, errorMsg),
-                                    duration = SnackbarDuration.Short
+                                    duration = SnackbarDuration.Short,
                                 )
                             }
-                        }
+                        },
                     )
                 } else {
                     onNavigateToEditNote(note.id, note.color)
@@ -348,7 +355,7 @@ private fun NoteCardItem(
         onPinClick = {
             viewModel.onEvent(NoteListEvent.TogglePin(note))
         },
-        modifier = modifier
+        modifier = modifier,
     )
 }
 
@@ -356,25 +363,25 @@ private fun NoteCardItem(
 private fun ErrorContent(
     error: String,
     onRetry: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Box(
         modifier = modifier,
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(
                 imageVector = Icons.Default.ErrorOutline,
                 contentDescription = null,
                 modifier = Modifier.size(80.dp),
-                tint = MaterialTheme.colorScheme.error.copy(alpha = 0.6f)
+                tint = MaterialTheme.colorScheme.error.copy(alpha = 0.6f),
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
                 text = error,
                 style = MaterialTheme.typography.titleMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
             Spacer(modifier = Modifier.height(12.dp))
             OutlinedButton(onClick = onRetry) {
@@ -388,39 +395,41 @@ private fun ErrorContent(
 private fun EmptyNotesContent(
     isSearching: Boolean,
     isFiltering: Boolean = false,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Box(
         modifier = modifier,
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.Center,
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Icon(
                 imageVector = Icons.Default.NoteAlt,
                 contentDescription = null,
                 modifier = Modifier.size(80.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f)
+                tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
             )
             Spacer(modifier = Modifier.height(16.dp))
             Text(
-                text = when {
-                    isSearching -> stringResource(R.string.no_notes_found)
-                    isFiltering -> stringResource(R.string.no_notes_in_filter)
-                    else -> stringResource(R.string.no_notes_yet)
-                },
+                text =
+                    when {
+                        isSearching -> stringResource(R.string.no_notes_found)
+                        isFiltering -> stringResource(R.string.no_notes_in_filter)
+                        else -> stringResource(R.string.no_notes_yet)
+                    },
                 style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
-                text = when {
-                    isSearching -> stringResource(R.string.try_different_search)
-                    isFiltering -> stringResource(R.string.try_different_filter)
-                    else -> stringResource(R.string.tap_to_create)
-                },
+                text =
+                    when {
+                        isSearching -> stringResource(R.string.try_different_search)
+                        isFiltering -> stringResource(R.string.try_different_filter)
+                        else -> stringResource(R.string.tap_to_create)
+                    },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.4f),
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
             )
         }
     }

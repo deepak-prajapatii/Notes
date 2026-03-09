@@ -8,19 +8,19 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.onStart
 import javax.inject.Inject
 
-class SettingsRepositoryImpl @Inject constructor(
-    private val themePreferences: ThemePreferences,
-    private val networkSimulator: NetworkSimulator
-) : SettingsRepository {
+class SettingsRepositoryImpl
+    @Inject
+    constructor(
+        private val themePreferences: ThemePreferences,
+        private val networkSimulator: NetworkSimulator,
+    ) : SettingsRepository {
+        override fun getThemeMode(): Flow<ThemeMode> =
+            themePreferences.themeMode
+                .onStart { networkSimulator.simulateNetworkDelay() }
 
-    override fun getThemeMode(): Flow<ThemeMode> {
-        return themePreferences.themeMode
-            .onStart { networkSimulator.simulateNetworkDelay() }
-    }
-
-    override suspend fun setThemeMode(themeMode: ThemeMode) {
-        networkSimulator.simulateNetworkCall {
-            themePreferences.setThemeMode(themeMode)
+        override suspend fun setThemeMode(themeMode: ThemeMode) {
+            networkSimulator.simulateNetworkCall {
+                themePreferences.setThemeMode(themeMode)
+            }
         }
     }
-}

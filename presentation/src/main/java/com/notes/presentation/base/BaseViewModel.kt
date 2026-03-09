@@ -24,9 +24,8 @@ import kotlinx.coroutines.launch
  * @param EFFECT The one-time side-effect type (snackbar, navigation). Use [Nothing] if not needed.
  */
 abstract class BaseViewModel<STATE, EVENT, EFFECT>(
-    initialState: STATE
+    initialState: STATE,
 ) : ViewModel() {
-
     private val _state = MutableStateFlow(initialState)
     val state: StateFlow<STATE> = _state.asStateFlow()
 
@@ -60,9 +59,7 @@ abstract class BaseViewModel<STATE, EVENT, EFFECT>(
      * Launch a coroutine in [viewModelScope].
      * Convenience wrapper for common async operations.
      */
-    protected fun launch(block: suspend () -> Unit): Job {
-        return viewModelScope.launch { block() }
-    }
+    protected fun launch(block: suspend () -> Unit): Job = viewModelScope.launch { block() }
 
     /**
      * Collect a Flow and update state with each emission.
@@ -78,17 +75,17 @@ abstract class BaseViewModel<STATE, EVENT, EFFECT>(
         flow: Flow<T>,
         jobHolder: JobHolder,
         onError: (STATE.(Throwable) -> STATE)? = null,
-        onEach: STATE.(T) -> STATE
+        onEach: STATE.(T) -> STATE,
     ) {
         jobHolder.cancel()
-        jobHolder.job = flow
-            .onEach { value -> updateState { onEach(value) } }
-            .catch { throwable ->
-                if (onError != null) {
-                    updateState { onError(throwable) }
-                }
-            }
-            .launchIn(viewModelScope)
+        jobHolder.job =
+            flow
+                .onEach { value -> updateState { onEach(value) } }
+                .catch { throwable ->
+                    if (onError != null) {
+                        updateState { onError(throwable) }
+                    }
+                }.launchIn(viewModelScope)
     }
 
     /**

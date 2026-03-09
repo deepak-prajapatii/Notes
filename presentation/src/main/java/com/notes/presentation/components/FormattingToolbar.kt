@@ -26,52 +26,67 @@ fun FormattingToolbar(
     onBoldClick: () -> Unit,
     onItalicClick: () -> Unit,
     onUnderlineClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
 ) {
     Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(4.dp)
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         IconButton(
             onClick = onBoldClick,
-            colors = IconButtonDefaults.iconButtonColors(
-                containerColor = if (isBold) MaterialTheme.colorScheme.primaryContainer
-                else Color.Transparent
-            )
+            colors =
+                IconButtonDefaults.iconButtonColors(
+                    containerColor =
+                        if (isBold) {
+                            MaterialTheme.colorScheme.primaryContainer
+                        } else {
+                            Color.Transparent
+                        },
+                ),
         ) {
             Icon(
                 imageVector = Icons.Default.FormatBold,
                 contentDescription = stringResource(R.string.bold),
                 modifier = Modifier.size(20.dp),
-                tint = Color.Black.copy(alpha = 0.7f)
+                tint = Color.Black.copy(alpha = 0.7f),
             )
         }
         IconButton(
             onClick = onItalicClick,
-            colors = IconButtonDefaults.iconButtonColors(
-                containerColor = if (isItalic) MaterialTheme.colorScheme.primaryContainer
-                else Color.Transparent
-            )
+            colors =
+                IconButtonDefaults.iconButtonColors(
+                    containerColor =
+                        if (isItalic) {
+                            MaterialTheme.colorScheme.primaryContainer
+                        } else {
+                            Color.Transparent
+                        },
+                ),
         ) {
             Icon(
                 imageVector = Icons.Default.FormatItalic,
                 contentDescription = stringResource(R.string.italic),
                 modifier = Modifier.size(20.dp),
-                tint = Color.Black.copy(alpha = 0.7f)
+                tint = Color.Black.copy(alpha = 0.7f),
             )
         }
         IconButton(
             onClick = onUnderlineClick,
-            colors = IconButtonDefaults.iconButtonColors(
-                containerColor = if (isUnderline) MaterialTheme.colorScheme.primaryContainer
-                else Color.Transparent
-            )
+            colors =
+                IconButtonDefaults.iconButtonColors(
+                    containerColor =
+                        if (isUnderline) {
+                            MaterialTheme.colorScheme.primaryContainer
+                        } else {
+                            Color.Transparent
+                        },
+                ),
         ) {
             Icon(
                 imageVector = Icons.Default.FormatUnderlined,
                 contentDescription = stringResource(R.string.underline),
                 modifier = Modifier.size(20.dp),
-                tint = Color.Black.copy(alpha = 0.7f)
+                tint = Color.Black.copy(alpha = 0.7f),
             )
         }
     }

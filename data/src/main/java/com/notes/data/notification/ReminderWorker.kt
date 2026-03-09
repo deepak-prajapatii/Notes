@@ -6,9 +6,8 @@ import androidx.work.WorkerParameters
 
 class ReminderWorker(
     appContext: Context,
-    workerParams: WorkerParameters
+    workerParams: WorkerParameters,
 ) : CoroutineWorker(appContext, workerParams) {
-
     companion object {
         const val KEY_NOTE_ID = "note_id"
         const val KEY_TITLE = "title"
@@ -27,7 +26,7 @@ class ReminderWorker(
             noteId = noteId,
             title = title,
             content = content,
-            defaultTitle = "Note Reminder"
+            defaultTitle = "Note Reminder",
         )
 
         return Result.success()
