@@ -12,19 +12,54 @@ import org.junit.runner.RunWith
 /**
  * Generates Baseline Profiles for the Notes app.
  *
- * Baseline Profiles improve startup and runtime performance by pre-compiling
- * critical user paths (hot code) with AOT compilation.
+ * ### What are Baseline Profiles?
+ * Baseline Profiles are a list of classes and methods that the ART runtime should
+ * compile ahead-of-time (AOT) during app installation or first launch. Without them,
+ * code is interpreted or JIT-compiled on first use, causing visible jank and slower
+ * startup. With Baseline Profiles, critical code paths are pre-compiled to native
+ * machine code, improving startup by 20-40% and eliminating first-run jank.
  *
- * The generated profile is placed in `app/src/main/baseline-prof.txt`.
+ * ### How this generator works
+ * The [BaselineProfileRule] instruments the app and records which classes and methods
+ * are loaded during the test. It iterates until the profile stabilizes
+ * ([stableIterations] = 2, [maxIterations] = 8). The generator walks through every
+ * critical user journey so the profile captures all hot code paths:
  *
- * Run with: ./gradlew :benchmark:pixel6Api33BenchmarkAndroidTest
- *           -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.enabledRules=BaselineProfile
+ * 1. **App startup** — Covers `Application.onCreate()`, Hilt DI graph construction,
+ *    `Activity.onCreate()`, and initial Compose layout/measure/draw.
+ * 2. **Scroll through notes** — Covers `LazyColumn` item composition, `NoteCard`
+ *    rendering, and recycling behavior.
+ * 3. **Navigate to Add/Edit Note** — Covers navigation transitions, `AddEditNoteScreen`
+ *    composition with color picker, formatting toolbar, and text fields.
+ * 4. **Open filter and sort sections** — Covers `FilterSection` and `OrderSection`
+ *    composables with animated visibility.
+ * 5. **Navigate to Trash** — Covers `TrashScreen` composition and swipe-to-delete
+ *    item rendering.
+ *
+ * ### Output
+ * The generated profile is placed at `app/src/main/baseline-prof.txt`. The
+ * `profileinstaller` library (included in the `:app` module) ensures the profile
+ * is applied on first app install or update.
+ *
+ * ### How to run
+ * ```bash
+ * ./gradlew :benchmark:pixel6Api33BenchmarkAndroidTest \
+ *   -Pandroid.testInstrumentationRunnerArguments.androidx.benchmark.enabledRules=BaselineProfile
+ * ```
+ *
+ * @see StartupBenchmark for measuring the impact of Baseline Profiles on startup
  */
 @RunWith(AndroidJUnit4::class)
 class BaselineProfileGenerator {
     @get:Rule
     val baselineProfileRule = BaselineProfileRule()
 
+    /**
+     * Walks through all critical user journeys to generate a comprehensive profile.
+     *
+     * Each journey section is annotated with comments. The [BaselineProfileRule.collect]
+     * method records all class/method accesses and outputs the profile when stable.
+     */
     @Test
     fun generateBaselineProfile() =
         baselineProfileRule.collect(

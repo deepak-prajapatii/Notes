@@ -6,6 +6,14 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.random.Random
 
+/**
+ * Development utility that injects configurable latency and random errors into
+ * repository operations, simulating real network conditions without a live server.
+ *
+ * @property minDelayMs minimum simulated delay in milliseconds.
+ * @property maxDelayMs maximum simulated delay in milliseconds.
+ * @property errorRate probability (0.0–1.0) that a call throws a random [NetworkException].
+ */
 @Singleton
 class NetworkSimulator
     @Inject

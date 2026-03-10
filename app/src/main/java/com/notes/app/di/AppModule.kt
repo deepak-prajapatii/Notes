@@ -21,6 +21,10 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
 
+/**
+ * Hilt module providing core singletons: Room database, local repositories,
+ * preferences, notification helpers, and coroutine dispatchers.
+ */
 @Module
 @InstallIn(SingletonComponent::class)
 object AppModule {

@@ -13,6 +13,9 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
+/**
+ * ViewModel for the trash screen. Manages restore, permanent delete, and empty-all operations.
+ */
 @HiltViewModel
 class TrashViewModel
     @Inject

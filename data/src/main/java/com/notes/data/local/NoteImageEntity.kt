@@ -6,6 +6,7 @@ import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
 
+/** Room entity for image attachments. CASCADE-deletes when the parent [NoteEntity] is removed. */
 @Entity(
     tableName = "note_images",
     foreignKeys = [

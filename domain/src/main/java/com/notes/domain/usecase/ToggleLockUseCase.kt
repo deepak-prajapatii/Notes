@@ -4,6 +4,7 @@ import com.notes.domain.model.Note
 import com.notes.domain.repository.NoteRepository
 import javax.inject.Inject
 
+/** Flips [Note.isLocked] and persists the change. Locked notes require biometric auth. */
 class ToggleLockUseCase
     @Inject
     constructor(

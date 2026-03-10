@@ -11,6 +11,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
+/** ViewModel for the settings screen. Manages theme mode selection and persistence. */
 @HiltViewModel
 class SettingsViewModel
     @Inject

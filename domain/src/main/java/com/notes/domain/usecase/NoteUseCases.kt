@@ -2,6 +2,12 @@ package com.notes.domain.usecase
 
 import javax.inject.Inject
 
+/**
+ * Aggregate container for all note-related use cases.
+ *
+ * Injected as a single dependency into ViewModels so that constructors stay readable.
+ * Hilt resolves each use case transitively.
+ */
 data class NoteUseCases
     @Inject
     constructor(

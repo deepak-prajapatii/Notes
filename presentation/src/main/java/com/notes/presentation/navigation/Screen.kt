@@ -1,5 +1,6 @@
 package com.notes.presentation.navigation
 
+/** Navigation route definitions for the Compose NavGraph. */
 sealed class Screen(
     val route: String,
 ) {

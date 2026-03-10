@@ -5,6 +5,7 @@ import com.notes.domain.repository.NoteRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
+/** Observes all checklist items for the given [noteId]. */
 class GetChecklistItemsUseCase
     @Inject
     constructor(

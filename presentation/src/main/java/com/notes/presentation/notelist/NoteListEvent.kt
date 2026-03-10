@@ -4,6 +4,7 @@ import com.notes.domain.model.Note
 import com.notes.domain.model.NoteFilter
 import com.notes.domain.model.NoteOrder
 
+/** User actions dispatched from the note list screen to [NoteListViewModel]. */
 sealed class NoteListEvent {
     data class Order(
         val noteOrder: NoteOrder,

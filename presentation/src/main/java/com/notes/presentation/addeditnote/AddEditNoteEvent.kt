@@ -4,6 +4,7 @@ import androidx.compose.ui.focus.FocusState
 import com.notes.domain.model.ChecklistItem
 import com.notes.domain.model.NoteCategory
 
+/** User actions dispatched from the add/edit note screen to [AddEditNoteViewModel]. */
 sealed class AddEditNoteEvent {
     data class EnteredTitle(
         val value: String,

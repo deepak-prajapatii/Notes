@@ -14,14 +14,36 @@ import org.junit.runner.RunWith
 /**
  * Measures frame timing during screen navigation transitions.
  *
- * Tests the critical user flow: NoteList → AddEditNote → back to NoteList.
- * Captures frame timing metrics for the animated transitions.
+ * Navigation transitions involve animated content changes (slide/fade) that are
+ * particularly sensitive to frame drops. This benchmark captures [FrameTimingMetric]
+ * during two critical navigation flows:
+ *
+ * 1. **NoteList → AddEditNote → Back**: Tests the primary creation flow. The transition
+ *    involves composing the AddEditNote screen with color picker, category picker,
+ *    formatting toolbar, and multiple text fields.
+ *
+ * 2. **NoteList → Trash → Back**: Tests the trash management flow. The Trash screen
+ *    loads a separate list of deleted notes with swipe-to-delete animations.
+ *
+ * Both tests use UI Automator to find elements by content description (accessibility
+ * labels) and simulate real user taps. The [FrameTimingMetric] records frame durations
+ * during the entire measure block, including the animated transitions.
+ *
+ * @see StartupBenchmark for startup latency
+ * @see ScrollBenchmark for scroll frame timing
  */
 @RunWith(AndroidJUnit4::class)
 class NavigationBenchmark {
     @get:Rule
     val benchmarkRule = MacrobenchmarkRule()
 
+    /**
+     * Measures frame timing for NoteList → AddEditNote → back navigation.
+     *
+     * Taps the floating action button ("Add note"), waits for the AddEditNote screen
+     * to appear (identified by the "Save note" content description), then navigates
+     * back and waits for the note list to reappear.
+     */
     @Test
     fun navigateToAddNote() =
         benchmarkRule.measureRepeated(
@@ -52,6 +74,12 @@ class NavigationBenchmark {
             device.wait(Until.hasObject(By.desc("Add note")), 3_000)
         }
 
+    /**
+     * Measures frame timing for NoteList → Trash → back navigation.
+     *
+     * Taps the "Trash" icon in the top bar, waits for the Trash screen to load
+     * (identified by the "Trash" text), then navigates back to the note list.
+     */
     @Test
     fun navigateToTrash() =
         benchmarkRule.measureRepeated(

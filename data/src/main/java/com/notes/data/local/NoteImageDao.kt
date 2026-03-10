@@ -7,6 +7,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
+/** Data access object for [NoteImageEntity] operations. */
 @Dao
 interface NoteImageDao {
     @Query("SELECT * FROM note_images WHERE note_id = :noteId ORDER BY position ASC")

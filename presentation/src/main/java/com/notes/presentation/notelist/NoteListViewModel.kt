@@ -11,6 +11,12 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
+/**
+ * ViewModel for the note list screen following MVI pattern.
+ *
+ * Manages note retrieval with filtering/sorting, trash operations with undo support,
+ * and favorite/pin toggles. Analytics events are tracked for each user action.
+ */
 @HiltViewModel
 class NoteListViewModel
     @Inject

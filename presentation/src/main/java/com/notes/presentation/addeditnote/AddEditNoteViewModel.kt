@@ -20,6 +20,7 @@ import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import javax.inject.Inject
 
+/** State for a single text field (title or content) with hint visibility tracking. */
 @Immutable
 data class NoteTextFieldState(
     val text: String = "",
@@ -27,6 +28,7 @@ data class NoteTextFieldState(
     val isHintVisible: Boolean = true,
 )
 
+/** Tracks bold/italic/underline toggle state for the formatting toolbar. */
 @Immutable
 data class FormattingState(
     val isBold: Boolean = false,
@@ -34,6 +36,12 @@ data class FormattingState(
     val isUnderline: Boolean = false,
 )
 
+/**
+ * UI state for the add/edit note screen.
+ *
+ * Annotated with [@Immutable] to optimize Compose recomposition. See [NoteListState] for
+ * a detailed explanation of how `@Immutable` impacts the Compose compiler.
+ */
 @Immutable
 data class AddEditNoteState(
     val title: NoteTextFieldState = NoteTextFieldState(hintResId = R.string.hint_title),
@@ -50,6 +58,7 @@ data class AddEditNoteState(
     val error: String? = null,
 )
 
+/** One-time side effects emitted by [AddEditNoteViewModel]. */
 sealed class UiEffect {
     data object SaveNote : UiEffect()
 

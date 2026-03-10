@@ -7,6 +7,7 @@ import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import kotlinx.coroutines.flow.Flow
 
+/** Data access object for [NoteEntity] CRUD and soft-delete operations. */
 @Dao
 interface NoteDao {
     @Query("SELECT * FROM notes WHERE is_deleted = 0")

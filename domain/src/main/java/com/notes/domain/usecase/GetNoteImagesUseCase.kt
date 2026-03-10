@@ -5,6 +5,7 @@ import com.notes.domain.repository.NoteRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
+/** Observes all image attachments for the given [noteId]. */
 class GetNoteImagesUseCase
     @Inject
     constructor(

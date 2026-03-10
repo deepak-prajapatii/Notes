@@ -9,11 +9,22 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 
+/**
+ * Retrieves notes from the local database, applying filtering and sorting.
+ *
+ * Pinned notes always appear before unpinned notes regardless of the sort order.
+ * The returned [Flow] re-emits whenever the underlying Room data changes.
+ */
 class GetNotesUseCase
     @Inject
     constructor(
         private val repository: NoteRepository,
     ) {
+        /**
+         * @param noteOrder sort field and direction (default: date descending).
+         * @param filter subset of notes to return (default: all non-deleted).
+         * @return a reactive [Flow] of filtered, sorted notes.
+         */
         operator fun invoke(
             noteOrder: NoteOrder = NoteOrder.Date(OrderType.Descending),
             filter: NoteFilter = NoteFilter.All,

@@ -4,6 +4,7 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
+/** Room entity for the `notes` table. Mapped to/from [com.notes.domain.model.Note] via [com.notes.data.mapper.NoteMapper]. */
 @Entity(tableName = "notes")
 data class NoteEntity(
     @PrimaryKey(autoGenerate = true)

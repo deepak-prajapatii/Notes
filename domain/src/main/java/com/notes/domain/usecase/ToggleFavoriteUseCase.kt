@@ -4,6 +4,7 @@ import com.notes.domain.model.Note
 import com.notes.domain.repository.NoteRepository
 import javax.inject.Inject
 
+/** Flips [Note.isFavorite] and persists the change. */
 class ToggleFavoriteUseCase
     @Inject
     constructor(

@@ -13,6 +13,11 @@ import javax.inject.Inject
 
 private val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
 
+/**
+ * Persists the user's [ThemeMode] selection using Jetpack DataStore.
+ *
+ * Falls back to [ThemeMode.SYSTEM] if the stored value is missing or invalid.
+ */
 class ThemePreferences
     @Inject
     constructor(

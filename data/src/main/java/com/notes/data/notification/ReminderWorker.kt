@@ -4,6 +4,12 @@ import android.content.Context
 import androidx.work.CoroutineWorker
 import androidx.work.WorkerParameters
 
+/**
+ * [CoroutineWorker] that fires a reminder notification when its scheduled delay elapses.
+ *
+ * Input data keys: [KEY_NOTE_ID], [KEY_TITLE], [KEY_CONTENT].
+ * Returns [Result.failure] if `noteId` is missing.
+ */
 class ReminderWorker(
     appContext: Context,
     workerParams: WorkerParameters,

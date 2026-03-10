@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.onStart
 import javax.inject.Inject
 
+/** DataStore-backed implementation of [SettingsRepository] for theme preference persistence. */
 class SettingsRepositoryImpl
     @Inject
     constructor(

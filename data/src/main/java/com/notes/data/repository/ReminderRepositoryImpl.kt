@@ -4,6 +4,7 @@ import com.notes.data.notification.ReminderScheduler
 import com.notes.domain.repository.ReminderRepository
 import javax.inject.Inject
 
+/** Delegates reminder scheduling to [ReminderScheduler] (WorkManager). */
 class ReminderRepositoryImpl
     @Inject
     constructor(

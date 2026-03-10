@@ -9,6 +9,12 @@ import androidx.core.app.NotificationCompat
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/**
+ * Creates the notification channel on app startup and displays reminder notifications.
+ *
+ * The notification channel is created once in [com.notes.app.NotesApp.onCreate] with
+ * [IMPORTANCE_HIGH][android.app.NotificationManager] so reminders are shown as heads-up.
+ */
 @Singleton
 class NotificationHelper
     @Inject

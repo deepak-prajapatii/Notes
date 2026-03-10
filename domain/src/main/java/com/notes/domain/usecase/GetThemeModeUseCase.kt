@@ -5,6 +5,7 @@ import com.notes.domain.repository.SettingsRepository
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 
+/** Observes the user's preferred [ThemeMode], re-emitting on changes. */
 class GetThemeModeUseCase
     @Inject
     constructor(

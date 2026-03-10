@@ -1,5 +1,15 @@
 package com.notes.domain.model
 
+/**
+ * Typed exception hierarchy for network failures.
+ *
+ * [BaseRepository][com.notes.data.remote.BaseRepository] maps raw exceptions and HTTP
+ * status codes into these subtypes inside `safeApiCall()`. The presentation layer's
+ * `ErrorMapper` then converts each subtype into a user-friendly string.
+ *
+ * This sealed class lives in the `:domain` module (pure Kotlin) so that use cases and
+ * ViewModels can pattern-match on error types without depending on Retrofit or OkHttp.
+ */
 sealed class NetworkException(
     message: String,
     cause: Throwable? = null,

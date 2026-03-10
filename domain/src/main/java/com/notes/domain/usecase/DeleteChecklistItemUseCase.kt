@@ -4,6 +4,7 @@ import com.notes.domain.model.ChecklistItem
 import com.notes.domain.repository.NoteRepository
 import javax.inject.Inject
 
+/** Removes a checklist item from a note. */
 class DeleteChecklistItemUseCase
     @Inject
     constructor(

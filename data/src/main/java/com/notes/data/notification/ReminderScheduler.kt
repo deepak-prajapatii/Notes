@@ -9,6 +9,13 @@ import java.util.concurrent.TimeUnit
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/**
+ * Schedules and cancels note reminders using [WorkManager].
+ *
+ * Each reminder is a [OneTimeWorkRequest][androidx.work.OneTimeWorkRequest] with an initial
+ * delay calculated from the target trigger time. Work is enqueued with
+ * [ExistingWorkPolicy.REPLACE] so re-scheduling the same note ID updates the existing reminder.
+ */
 @Singleton
 class ReminderScheduler
     @Inject

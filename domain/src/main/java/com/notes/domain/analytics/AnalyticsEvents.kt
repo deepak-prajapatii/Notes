@@ -1,5 +1,11 @@
 package com.notes.domain.analytics
 
+/**
+ * Centralized registry of analytics event names and parameter keys.
+ *
+ * Keeps event strings in one place so that ViewModels and the analytics
+ * implementation always use consistent identifiers. Group events by feature area.
+ */
 object AnalyticsEvents {
     // Screen names
     object Screen {

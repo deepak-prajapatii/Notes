@@ -5,6 +5,14 @@ import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 
+/**
+ * Room database for local note persistence.
+ *
+ * Schema version history:
+ * - **v1**: Base notes table (id, title, content, timestamp, color).
+ * - **v2**: Added category, favorite, pin, lock, soft-delete columns + note_images table.
+ * - **v3**: Added reminder_time column + checklist_items table.
+ */
 @Database(
     entities = [NoteEntity::class, NoteImageEntity::class, ChecklistItemEntity::class],
     version = 3,

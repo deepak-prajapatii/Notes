@@ -6,6 +6,17 @@ import com.notes.domain.model.NoteFilter
 import com.notes.domain.model.NoteOrder
 import com.notes.domain.model.OrderType
 
+/**
+ * UI state for the note list screen.
+ *
+ * Annotated with [@Immutable] to signal the Compose compiler that all properties are
+ * deeply immutable after construction. This enables the compiler to perform reference
+ * equality (`===`) checks instead of structural comparisons, allowing composables to
+ * be **skipped** when the state reference hasn't changed — dramatically reducing
+ * unnecessary recompositions during scroll and filter operations.
+ *
+ * @see com.notes.presentation.notelist.NoteListViewModel
+ */
 @Immutable
 data class NoteListState(
     val notes: List<Note> = emptyList(),

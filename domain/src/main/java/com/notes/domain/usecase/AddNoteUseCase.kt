@@ -5,6 +5,11 @@ import com.notes.domain.model.Note
 import com.notes.domain.repository.NoteRepository
 import javax.inject.Inject
 
+/**
+ * Validates and persists a new note.
+ *
+ * @throws InvalidNoteException if the title or content is blank.
+ */
 class AddNoteUseCase
     @Inject
     constructor(

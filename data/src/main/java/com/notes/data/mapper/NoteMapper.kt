@@ -4,6 +4,7 @@ import com.notes.data.local.NoteEntity
 import com.notes.domain.model.Note
 import com.notes.domain.model.NoteCategory
 
+/** Converts a Room [NoteEntity] to a domain [Note]. */
 fun NoteEntity.toDomain(): Note =
     Note(
         id = id,
@@ -20,6 +21,7 @@ fun NoteEntity.toDomain(): Note =
         reminderTime = reminderTime,
     )
 
+/** Converts a domain [Note] to a Room [NoteEntity] for persistence. */
 fun Note.toEntity(): NoteEntity =
     NoteEntity(
         id = id,

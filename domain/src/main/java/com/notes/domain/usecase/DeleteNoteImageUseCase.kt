@@ -4,6 +4,7 @@ import com.notes.domain.model.NoteImage
 import com.notes.domain.repository.NoteRepository
 import javax.inject.Inject
 
+/** Removes an image attachment from a note. */
 class DeleteNoteImageUseCase
     @Inject
     constructor(

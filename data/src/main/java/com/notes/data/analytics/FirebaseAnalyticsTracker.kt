@@ -4,6 +4,7 @@ import android.os.Bundle
 import com.google.firebase.analytics.FirebaseAnalytics
 import com.notes.domain.analytics.AnalyticsTracker
 
+/** Firebase Analytics implementation of [AnalyticsTracker]. Converts [Map] params to [Bundle]. */
 class FirebaseAnalyticsTracker(
     private val firebaseAnalytics: FirebaseAnalytics,
 ) : AnalyticsTracker {

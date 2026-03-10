@@ -19,6 +19,12 @@ import com.notes.presentation.theme.NotesAppTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
+/**
+ * Single-activity host for the Compose UI.
+ *
+ * Observes [ThemeMode] from DataStore and applies the appropriate light/dark theme.
+ * Uses edge-to-edge display for modern system bar integration.
+ */
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     @Inject

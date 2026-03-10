@@ -2,6 +2,7 @@ package com.notes.presentation.trash
 
 import com.notes.domain.model.Note
 
+/** User actions dispatched from the trash screen to [TrashViewModel]. */
 sealed class TrashEvent {
     data class RestoreNote(
         val note: Note,

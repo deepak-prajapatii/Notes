@@ -5,6 +5,9 @@ import com.notes.data.notification.NotificationHelper
 import dagger.hilt.android.HiltAndroidApp
 import javax.inject.Inject
 
+/**
+ * Application entry point. Initializes Hilt DI and creates the reminder notification channel.
+ */
 @HiltAndroidApp
 class NotesApp : Application() {
     @Inject

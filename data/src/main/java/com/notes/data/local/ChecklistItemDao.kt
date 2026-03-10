@@ -8,6 +8,7 @@ import androidx.room.Query
 import androidx.room.Update
 import kotlinx.coroutines.flow.Flow
 
+/** Data access object for [ChecklistItemEntity] operations, ordered by position. */
 @Dao
 interface ChecklistItemDao {
     @Query("SELECT * FROM checklist_items WHERE note_id = :noteId ORDER BY position ASC")

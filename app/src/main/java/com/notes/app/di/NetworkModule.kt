@@ -17,6 +17,10 @@ import retrofit2.converter.moshi.MoshiConverterFactory
 import java.util.concurrent.TimeUnit
 import javax.inject.Singleton
 
+/**
+ * Hilt module providing networking singletons: Moshi, OkHttpClient (30s timeouts, body logging),
+ * Retrofit, [NoteApiService], and [NoteRemoteRepository].
+ */
 @Module
 @InstallIn(SingletonComponent::class)
 object NetworkModule {

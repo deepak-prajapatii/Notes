@@ -4,6 +4,7 @@ import com.notes.domain.model.Note
 import com.notes.domain.repository.NoteRepository
 import javax.inject.Inject
 
+/** Retrieves a single [Note] by its [id][Note.id], returning `null` if not found. */
 class GetNoteByIdUseCase
     @Inject
     constructor(

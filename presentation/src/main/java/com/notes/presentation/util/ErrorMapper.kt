@@ -5,6 +5,12 @@ import com.notes.domain.model.InvalidNoteException
 import com.notes.domain.model.NetworkException
 import com.notes.presentation.R
 
+/**
+ * Maps domain exceptions to user-friendly error messages.
+ *
+ * Translates [NetworkException] subtypes and [InvalidNoteException] into localized
+ * strings from the presentation module's string resources.
+ */
 object ErrorMapper {
     fun mapToMessage(
         throwable: Throwable,

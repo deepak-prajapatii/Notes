@@ -15,6 +15,13 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import javax.inject.Inject
 
+/**
+ * Room-backed implementation of [NoteRepository].
+ *
+ * All write operations are wrapped with [NetworkSimulator] to simulate latency and
+ * error conditions during development. Reactive queries use `onStart` to inject
+ * simulated delays before the first emission.
+ */
 class NoteRepositoryImpl
     @Inject
     constructor(

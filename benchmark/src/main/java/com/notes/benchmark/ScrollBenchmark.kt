@@ -13,19 +13,42 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 /**
- * Measures frame timing while scrolling the notes LazyColumn.
+ * Measures frame timing (jank) while scrolling the notes [LazyColumn][androidx.compose.foundation.lazy.LazyColumn].
  *
- * This benchmark targets the LazyColumn with testTag("note_list")
- * and measures jank (dropped frames) during vertical scrolling.
+ * Scroll performance is one of the most user-visible performance characteristics.
+ * This benchmark uses [FrameTimingMetric] to capture per-frame durations during
+ * fling gestures on the main note list. Frames that exceed the 16.6 ms budget
+ * (60 fps) are counted as "janky" in the benchmark output.
  *
- * Note: Requires existing notes in the app's database for meaningful results.
- * Consider pre-populating data in the setup block.
+ * ### How it works
+ * 1. **Setup**: Launches the app and waits for the `note_list` test tag to appear.
+ * 2. **Measure**: Finds the `note_list` element via UI Automator, then performs
+ *    a fling down followed by a fling up. [FrameTimingMetric] records every frame
+ *    duration during the measure block.
+ * 3. **Report**: Outputs P50, P90, P95, P99 frame durations and total janky frame count.
+ *
+ * ### Compose stability impact
+ * If domain model classes are not marked as stable (via `@Immutable` or the stability
+ * config file), each `NoteCard` composable will recompose on every frame during scroll,
+ * causing severe jank. The stability configuration in `presentation/stability-config.txt`
+ * ensures that `Note`, `NoteCategory`, and other domain types are treated as stable,
+ * allowing Compose to skip recomposition for cards whose data hasn't changed.
+ *
+ * @see StartupBenchmark for startup latency
+ * @see NavigationBenchmark for transition frame timing
  */
 @RunWith(AndroidJUnit4::class)
 class ScrollBenchmark {
     @get:Rule
     val benchmarkRule = MacrobenchmarkRule()
 
+    /**
+     * Scrolls the note list down and back up, measuring frame timing throughout.
+     *
+     * Uses [StartupMode.WARM] so the process is alive and the list is populated.
+     * The gesture margin is set to 1/5 of the display width to avoid triggering
+     * edge gestures (system back navigation).
+     */
     @Test
     fun scrollNoteList() =
         benchmarkRule.measureRepeated(

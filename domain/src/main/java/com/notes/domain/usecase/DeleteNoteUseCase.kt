@@ -4,6 +4,7 @@ import com.notes.domain.model.Note
 import com.notes.domain.repository.NoteRepository
 import javax.inject.Inject
 
+/** Deletes a note from the local database entirely. */
 class DeleteNoteUseCase
     @Inject
     constructor(
