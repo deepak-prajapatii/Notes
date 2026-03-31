@@ -1,9 +1,9 @@
 package com.notes.presentation.addeditnote
 
-import android.content.Context
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.notes.core.common.text.UiText
 import com.notes.domain.analytics.AnalyticsEvents
 import com.notes.domain.analytics.AnalyticsTracker
 import com.notes.domain.model.ChecklistItem
@@ -15,7 +15,6 @@ import com.notes.presentation.R
 import com.notes.presentation.base.BaseViewModel
 import com.notes.presentation.util.ErrorMapper
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 import javax.inject.Inject
@@ -55,7 +54,7 @@ data class AddEditNoteState(
     val reminderTime: Long? = null,
     val isLoading: Boolean = false,
     val isSaving: Boolean = false,
-    val error: String? = null,
+    val error: UiText? = null,
 )
 
 /** One-time side effects emitted by [AddEditNoteViewModel]. */
@@ -63,7 +62,7 @@ sealed class UiEffect {
     data object SaveNote : UiEffect()
 
     data class ShowSnackbar(
-        val message: String,
+        val message: UiText,
     ) : UiEffect()
 }
 
@@ -74,7 +73,6 @@ class AddEditNoteViewModel
         private val noteUseCases: NoteUseCases,
         private val analyticsTracker: AnalyticsTracker,
         savedStateHandle: SavedStateHandle,
-        @ApplicationContext private val context: Context,
     ) : BaseViewModel<AddEditNoteState, AddEditNoteEvent, UiEffect>(AddEditNoteState()) {
         private var currentNoteId: Long? = null
         private var existingIsFavorite: Boolean = false
@@ -124,7 +122,7 @@ class AddEditNoteViewModel
                             updateState {
                                 copy(
                                     isLoading = false,
-                                    error = ErrorMapper.mapToMessage(e, context),
+                                    error = ErrorMapper.mapToUiText(e),
                                 )
                             }
                         }
@@ -201,7 +199,7 @@ class AddEditNoteViewModel
                                 mapOf(AnalyticsEvents.Param.NOTE_ID to noteId),
                             )
                         } catch (e: Exception) {
-                            emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToMessage(e, context)))
+                            emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToUiText(e)))
                         }
                     }
                 }
@@ -212,7 +210,7 @@ class AddEditNoteViewModel
                                 noteUseCases.deleteNoteImage(image)
                             }
                         } catch (e: Exception) {
-                            emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToMessage(e, context)))
+                            emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToUiText(e)))
                         }
                     }
                 }
@@ -234,7 +232,7 @@ class AddEditNoteViewModel
                                 mapOf(AnalyticsEvents.Param.NOTE_ID to noteId),
                             )
                         } catch (e: Exception) {
-                            emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToMessage(e, context)))
+                            emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToUiText(e)))
                         }
                     }
                 }
@@ -243,7 +241,7 @@ class AddEditNoteViewModel
                         try {
                             noteUseCases.deleteChecklistItem(event.item)
                         } catch (e: Exception) {
-                            emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToMessage(e, context)))
+                            emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToUiText(e)))
                         }
                     }
                 }
@@ -252,7 +250,7 @@ class AddEditNoteViewModel
                         try {
                             noteUseCases.toggleChecklistItem(event.item)
                         } catch (e: Exception) {
-                            emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToMessage(e, context)))
+                            emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToUiText(e)))
                         }
                     }
                 }
@@ -261,7 +259,7 @@ class AddEditNoteViewModel
                         try {
                             noteUseCases.saveChecklistItem(event.item.copy(text = event.text))
                         } catch (e: Exception) {
-                            emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToMessage(e, context)))
+                            emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToUiText(e)))
                         }
                     }
                 }
@@ -319,7 +317,7 @@ class AddEditNoteViewModel
                             emitEffect(UiEffect.SaveNote)
                         } catch (e: Exception) {
                             updateState { copy(isSaving = false) }
-                            emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToMessage(e, context)))
+                            emitEffect(UiEffect.ShowSnackbar(ErrorMapper.mapToUiText(e)))
                         }
                     }
                 }

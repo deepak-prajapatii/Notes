@@ -1,6 +1,7 @@
 package com.notes.presentation.notelist
 
 import androidx.compose.runtime.Immutable
+import com.notes.core.common.text.UiText
 import com.notes.domain.model.Note
 import com.notes.domain.model.NoteFilter
 import com.notes.domain.model.NoteOrder
@@ -26,5 +27,5 @@ data class NoteListState(
     val isFilterSectionVisible: Boolean = false,
     val searchQuery: String = "",
     val isLoading: Boolean = true,
-    val error: String? = null,
+    val error: UiText? = null,
 )

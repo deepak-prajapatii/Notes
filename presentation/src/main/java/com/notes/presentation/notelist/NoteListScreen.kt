@@ -64,6 +64,7 @@ import com.notes.presentation.components.FilterSection
 import com.notes.presentation.components.NoteCard
 import com.notes.presentation.components.NoteSearchBar
 import com.notes.presentation.components.OrderSection
+import com.notes.presentation.util.asString
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -216,7 +217,7 @@ fun NoteListScreen(
                 }
                 state.error != null -> {
                     ErrorContent(
-                        error = state.error!!,
+                        error = state.error!!.asString(),
                         onRetry = { viewModel.onEvent(NoteListEvent.Retry) },
                         modifier = Modifier.fillMaxSize(),
                     )

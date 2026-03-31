@@ -1,8 +1,8 @@
 package com.notes.presentation.notelist
 
-import android.content.Context
 import app.cash.turbine.test
 import com.google.common.truth.Truth.assertThat
+import com.notes.domain.analytics.AnalyticsTracker
 import com.notes.domain.model.Note
 import com.notes.domain.usecase.AddNoteUseCase
 import com.notes.domain.usecase.DeleteNoteUseCase
@@ -35,7 +35,7 @@ class NoteListViewModelTest {
     private lateinit var addNoteUseCase: AddNoteUseCase
     private lateinit var moveToTrashUseCase: MoveToTrashUseCase
     private lateinit var restoreFromTrashUseCase: RestoreFromTrashUseCase
-    private lateinit var context: Context
+    private lateinit var analyticsTracker: AnalyticsTracker
 
     private val testNotes =
         listOf(
@@ -46,9 +46,7 @@ class NoteListViewModelTest {
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        context = mockk(relaxed = true)
-        every { context.getString(any()) } returns "mocked string"
-        every { context.getString(any(), any()) } returns "mocked string"
+        analyticsTracker = mockk(relaxed = true)
         getNotesUseCase = mockk()
         deleteNoteUseCase = mockk(relaxed = true)
         addNoteUseCase = mockk(relaxed = true)
@@ -80,7 +78,7 @@ class NoteListViewModelTest {
                 setReminder = mockk(relaxed = true),
                 cancelReminder = mockk(relaxed = true),
             )
-        viewModel = NoteListViewModel(noteUseCases, context)
+        viewModel = NoteListViewModel(noteUseCases, analyticsTracker)
     }
 
     @After

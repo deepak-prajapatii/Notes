@@ -1,14 +1,13 @@
 package com.notes.presentation.addeditnote
 
-import android.content.Context
 import androidx.lifecycle.SavedStateHandle
 import app.cash.turbine.test
 import com.google.common.truth.Truth.assertThat
+import com.notes.domain.analytics.AnalyticsTracker
 import com.notes.domain.model.InvalidNoteException
 import com.notes.domain.usecase.AddNoteUseCase
 import com.notes.domain.usecase.NoteUseCases
 import io.mockk.coEvery
-import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -27,14 +26,12 @@ class AddEditNoteViewModelTest {
     private lateinit var viewModel: AddEditNoteViewModel
     private lateinit var noteUseCases: NoteUseCases
     private lateinit var addNoteUseCase: AddNoteUseCase
-    private lateinit var context: Context
+    private lateinit var analyticsTracker: AnalyticsTracker
 
     @Before
     fun setUp() {
         Dispatchers.setMain(testDispatcher)
-        context = mockk(relaxed = true)
-        every { context.getString(any()) } returns "mocked string"
-        every { context.getString(any(), any()) } returns "mocked string"
+        analyticsTracker = mockk(relaxed = true)
         addNoteUseCase = mockk(relaxed = true)
         noteUseCases =
             NoteUseCases(
@@ -63,7 +60,7 @@ class AddEditNoteViewModelTest {
                 set("noteId", -1L)
                 set("noteColor", -1)
             }
-        viewModel = AddEditNoteViewModel(noteUseCases, savedStateHandle, context)
+        viewModel = AddEditNoteViewModel(noteUseCases, analyticsTracker, savedStateHandle)
     }
 
     @After

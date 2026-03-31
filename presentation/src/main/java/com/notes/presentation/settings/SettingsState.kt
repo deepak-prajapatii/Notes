@@ -1,6 +1,7 @@
 package com.notes.presentation.settings
 
 import androidx.compose.runtime.Immutable
+import com.notes.core.common.text.UiText
 import com.notes.domain.model.ThemeMode
 
 /**
@@ -12,5 +13,5 @@ import com.notes.domain.model.ThemeMode
 data class SettingsState(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val isLoading: Boolean = true,
-    val error: String? = null,
+    val error: UiText? = null,
 )

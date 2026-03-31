@@ -1,6 +1,5 @@
 package com.notes.presentation.trash
 
-import android.content.Context
 import com.notes.domain.analytics.AnalyticsEvents
 import com.notes.domain.analytics.AnalyticsTracker
 import com.notes.domain.model.NoteFilter
@@ -10,7 +9,6 @@ import com.notes.domain.usecase.NoteUseCases
 import com.notes.presentation.base.BaseViewModel
 import com.notes.presentation.util.ErrorMapper
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 /**
@@ -22,7 +20,6 @@ class TrashViewModel
     constructor(
         private val noteUseCases: NoteUseCases,
         private val analyticsTracker: AnalyticsTracker,
-        @ApplicationContext private val context: Context,
     ) : BaseViewModel<TrashState, TrashEvent, Nothing>(TrashState()) {
         private val getTrashNotesJob = JobHolder()
 
@@ -41,7 +38,7 @@ class TrashViewModel
                                 mapOf(AnalyticsEvents.Param.NOTE_ID to event.note.id),
                             )
                         } catch (e: Exception) {
-                            updateState { copy(error = ErrorMapper.mapToMessage(e, context)) }
+                            updateState { copy(error = ErrorMapper.mapToUiText(e)) }
                         }
                     }
                 }
@@ -54,7 +51,7 @@ class TrashViewModel
                                 mapOf(AnalyticsEvents.Param.NOTE_ID to event.note.id),
                             )
                         } catch (e: Exception) {
-                            updateState { copy(error = ErrorMapper.mapToMessage(e, context)) }
+                            updateState { copy(error = ErrorMapper.mapToUiText(e)) }
                         }
                     }
                 }
@@ -66,7 +63,7 @@ class TrashViewModel
                             }
                             analyticsTracker.trackEvent(AnalyticsEvents.TRASH_EMPTIED)
                         } catch (e: Exception) {
-                            updateState { copy(error = ErrorMapper.mapToMessage(e, context)) }
+                            updateState { copy(error = ErrorMapper.mapToUiText(e)) }
                         }
                     }
                 }
@@ -85,7 +82,7 @@ class TrashViewModel
                     ),
                 jobHolder = getTrashNotesJob,
                 onError = { throwable ->
-                    copy(isLoading = false, error = ErrorMapper.mapToMessage(throwable, context))
+                    copy(isLoading = false, error = ErrorMapper.mapToUiText(throwable))
                 },
             ) { notes -> copy(notes = notes, isLoading = false, error = null) }
         }

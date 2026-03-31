@@ -57,6 +57,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -68,6 +69,7 @@ import com.notes.presentation.components.ChecklistSection
 import com.notes.presentation.components.DateTimePickerDialog
 import com.notes.presentation.components.FormattingToolbar
 import com.notes.presentation.components.ImageAttachmentSection
+import com.notes.presentation.util.asString
 import kotlinx.coroutines.flow.collectLatest
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -98,11 +100,12 @@ fun AddEditNoteScreen(
             }
         }
 
+    val context = LocalContext.current
     LaunchedEffect(true) {
         viewModel.effect.collectLatest { effect ->
             when (effect) {
                 is UiEffect.ShowSnackbar -> {
-                    snackbarHostState.showSnackbar(effect.message)
+                    snackbarHostState.showSnackbar(effect.message.asString(context))
                 }
                 is UiEffect.SaveNote -> {
                     onNavigateBack()
